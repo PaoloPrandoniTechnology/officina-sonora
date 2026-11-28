@@ -173,6 +173,36 @@
       "peso": 1,
       "attivo": false,
       "note": []
+    },
+    "Floyd-psichedelico": {
+      "peso": 1,
+      "attivo": false,
+      "note": []
+    },
+    "Floyd-psichedelico-cantato": {
+      "peso": 1,
+      "attivo": false,
+      "note": []
+    },
+    "Floyd-classico": {
+      "peso": 1,
+      "attivo": false,
+      "note": []
+    },
+    "Floyd-classico-cantato": {
+      "peso": 1,
+      "attivo": false,
+      "note": []
+    },
+    "Floyd-Gilmour": {
+      "peso": 1,
+      "attivo": false,
+      "note": []
+    },
+    "Floyd-Gilmour-cantato": {
+      "peso": 1,
+      "attivo": false,
+      "note": []
     }
   },
   "messaggi": {

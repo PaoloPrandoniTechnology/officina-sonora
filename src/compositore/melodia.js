@@ -21,9 +21,38 @@ const LICK = [
   ['4 -4 4 4 -4 4 8', 'xxrsxax'], ['12 4 4 4 4 4', 'xcxaap'], ['2 2 2 2 4 4 -4 4 8', 'xpppxaxcx'], ['4 4 4 4 16', 'xssnx'], ['-8 4 4 4 4 8', 'xxapac'], ['16 -8 2 2 4', 'xxppc'], ['4 2 2 4 4 4 4 4 4', 'xnnxaxpxc'],
 ];
 
-function leggiMotivo(testo) {
+// ---- stili Floyd: motivi, chiusure e frasi d'assolo originali ----
+Object.assign(MOTIVI, {
+  // psichedelico: cellule ostinate che girano, strappi, silenzi
+  floydpsy: ['4 4 4 4 8 8 | 4 4 4 4 16', '-8 6 2 16 | 6 2 8 -16', '8 2 2 4 8 2 2 4 | 24 -8', '12 4 12 4~ | 16 -16',
+    '-4 4 4 4 -4 4 4 4 | 16 16', 'v16 8 8 | -8 8 4 4 8', '2 2 2 2 8 -16 | -8 2 2 4 16~', '6 6 4 6 6 4 | 32'],
+  // classico: note lunghe e cantate, molto respiro
+  floyd: ['-8 8 16~ | 24 -8', 'v16 12 4 | 32', '-16 4 4 8~ | 16 -8 8', '24 4 4~ | 20 -4 8', '-4 4 8 v16 | -8 24',
+    '16 -8 4 4~ | 12 4 16', '-8 4 4 4 12~ | 28 -4', 'v24 8 | -16 8 8~'],
+  // Gilmour: arcate ampie, pochi passaggi
+  floydgil: ['v16 8 8~ | 24 -8', '-8 8 8 4 4~ | 16 16', '12 4 16 | -8 v16 8', '-4 4 8 8 8~ | 20 4 8',
+    '24 8 | v12 4 16', '-16 8 8 | 8 4 4 16~', '8 12 4 8 | 32', 'v8 8 12 4~ | 24 -8'],
+});
+const CADENZE_DI = {
+  floydpsy: ['16 -16 | 32', '4 4 4 4 16 | -16 16', 'v16 16 | 24 -8', '-8 8 16 | 32', '8 8 8 8 | 28 -4'],
+  floyd: ['24 8 | 32', 'v16 16 | 28 -4', '-8 8 16~ | 24 -8', '16 12 4 | 32', '-16 v16 | 32'],
+  floydgil: ['v24 8 | 32', '12 4 16 | 28 -4', '-8 16 8~ | 32', '16 8 8 | v16 16', '-4 4 8 16 | 24 -8'],
+};
+const LICK_DI = {
+  floydpsy: [['16 -16', 'xx'], ['8 8 16', 'xrx'], ['4 4 4 4 16', 'xnnnx'], ['-8 4 4 16', 'xxcx'], ['2 2 4 8 16', 'xppax'],
+    ['6 2 6 2 16', 'xnxnx'], ['4 4 4 4 4 4 4 4', 'xrnrxrnc'], ['12 4 12 4', 'xcxc'], ['-4 4 8 -4 4 8', 'xxsxxa'],
+    ['2 2 2 2 2 2 2 2 16', 'xppppppcx'], ['8 -8 4 4 8', 'xxrcx'], ['24 4 4', 'xpc']],
+  floyd: [['32', 'x'], ['-8 24', 'xx'], ['24 8', 'xp'], ['16 16', 'xa'], ['-4 4 8 16', 'xxpx'], ['12 4 16', 'xpx'],
+    ['8 8 4 4 8', 'xsppx'], ['-8 4 4 16', 'xxcx'], ['4 4 8 8 8', 'xaxsr'], ['6 2 8 4 4 8', 'xpxppx'],
+    ['4 4 4 4 8 8', 'xpapxn'], ['2 2 4 4 4 16', 'xpppcx']],
+  floydgil: [['32', 'x'], ['16 16', 'xs'], ['-16 16', 'xx'], ['20 4 8', 'xpx'], ['8 16 8', 'xsp'], ['-8 8 16', 'xax'],
+    ['12 4 8 8', 'xpxa'], ['4 4 24', 'xps'], ['-4 4 8 8 8', 'xxapx'], ['6 2 8 16', 'xpax'],
+    ['4 4 4 4 16', 'xaapx'], ['8 4 4 4 4 8', 'xppaxc']],
+};
+
+function leggiMotivo(testo, lunghezza = 32) {
   return testo.split('|').flatMap((battuta, b) => {
-    let pos = b * 32;
+    let pos = b * lunghezza;
     return battuta.trim().split(/\s+/).map((t) => {
       const durata = Math.abs(parseInt(t.replace('v', ''), 10));
       const e = { inizio: pos, durata, pausa: t.startsWith('-'), appoggia: t.startsWith('v'), anticipo: t.endsWith('~') };
@@ -38,6 +67,28 @@ function motivo(r, testo) {
   const note = leggiMotivo(testo);
   const gesto = () => { let x = r() * 100; return (PESI_GESTI.find(([, p]) => (x -= p) < 0) || PESI_GESTI[0])[0]; };
   return { testo, note, gesti: note.map(gesto), verso: note.map(() => (r() < 0.5 ? 1 : -1)) };
+}
+
+// metà della battuta, dove cade il secondo appoggio: in 7/4 il metro si sente 4+3
+const appoggio = (lunghezza) => (lunghezza === 56 ? 32 : lunghezza / 2);
+
+// Un motivo scritto in 4/4 portato in un altro metro: ogni battuta si riempie ripartendo dalle proprie figure,
+// tagliate sugli appoggi
+function adatta(m, lunghezza) {
+  const note = [], gesti = [], verso = [];
+  for (let b = 0; b < 2; b++) {
+    const suoi = m.note.map((e, k) => k).filter((k) => Math.floor(m.note[k].inizio / 32) === b);
+    for (let pos = 0, i = 0; suoi.length && pos < lunghezza; i++) {
+      const k = suoi[i % suoi.length];
+      const confine = pos < appoggio(lunghezza) ? appoggio(lunghezza) : lunghezza;
+      const durata = Math.min(m.note[k].durata, confine - pos);
+      note.push({ ...m.note[k], inizio: b * lunghezza + pos, durata, anticipo: m.note[k].anticipo && pos + durata === lunghezza });
+      gesti.push(m.gesti[k]);
+      verso.push(m.verso[k]);
+      pos += durata;
+    }
+  }
+  return { testo: `${m.testo}@${lunghezza}`, note, gesti, verso };
 }
 
 const vicino = (midi, ammesse) => ammesse.reduce((a, b) => (Math.abs(b - midi) < Math.abs(a - midi) ? b : a));
@@ -59,8 +110,8 @@ function scalaDi(scala, tonica, accordo, basso, alto) {
 const COSTO_SALTO = [1.4, 0, 0, 0.4, 0.5, 1.3, 2.4, 2.8, 4.5, 5, 7, 8, 9];
 
 // Arrivi: uno ogni mezza battuta. cadenza = classi di altezza gradite per l'ultimo (finale di frase)
-function scheletro(r, { battute, centro, basso, alto, daNota, cadenza, salita = 7 }) {
-  const slot = battute.flatMap((accordi) => [0, 16].map((pos) => accordoA(accordi, pos)));
+function scheletro(r, { battute, centro, basso, alto, daNota, cadenza, salita = 7, lunghezza = 32 }) {
+  const slot = battute.flatMap((accordi) => [0, appoggio(lunghezza)].map((pos) => accordoA(accordi, pos)));
   const percorso = (t) => (t < 0.7 ? centro - 3 + (salita * t) / 0.7 : centro - 3 + salita - ((salita - 1) * (t - 0.7)) / 0.3);
   let strati = [{ midi: daNota ?? Math.round(percorso(0)), costo: 0, da: null }];
   slot.forEach((accordo, i) => {
@@ -88,12 +139,13 @@ function scheletro(r, { battute, centro, basso, alto, daNota, cadenza, salita = 
 }
 
 // Due battute di melodia: motivo + arrivi. dopo = l'arrivo successivo, verso cui puntare in fondo
-function frase({ battute, m, arrivi, dopo, scala, tonica, basso, alto }) {
+function frase({ battute, m, arrivi, dopo, scala, tonica, basso, alto, lunghezza = 32 }) {
+  const mezzoDi = (inizio) => Math.floor(inizio / lunghezza) * 2 + (inizio % lunghezza >= appoggio(lunghezza) ? 1 : 0);
   const scaleDi = battute.map((accordi) => accordi.map((a) => ({ pos: a.pos, accordo: a, note: scalaDi(scala, tonica, a, basso, alto) })));
-  const qui = (inizio) => accordoA(scaleDi[Math.floor(inizio / 32)].map((x) => ({ ...x, pos: x.pos })), inizio % 32);
-  const note = m.note.filter((e) => e.inizio < battute.length * 32);
-  const arrivoDi = (inizio) => arrivi[Math.floor(inizio / 16)] ?? dopo ?? arrivi[arrivi.length - 1];
-  const prossimo = (inizio) => arrivi[Math.floor(inizio / 16) + 1] ?? dopo ?? arrivi[arrivi.length - 1];
+  const qui = (inizio) => accordoA(scaleDi[Math.floor(inizio / lunghezza)].map((x) => ({ ...x, pos: x.pos })), inizio % lunghezza);
+  const note = m.note.filter((e) => e.inizio < battute.length * lunghezza);
+  const arrivoDi = (inizio) => arrivi[mezzoDi(inizio)] ?? dopo ?? arrivi[arrivi.length - 1];
+  const prossimo = (inizio) => arrivi[mezzoDi(inizio) + 1] ?? dopo ?? arrivi[arrivi.length - 1];
   let ultima = arrivi[0];
   let risolvi = null;
   let coperto = -1; // ultimo arrivo già suonato
@@ -101,7 +153,7 @@ function frase({ battute, m, arrivi, dopo, scala, tonica, basso, alto }) {
     if (e.pausa) return null;
     const fine = e.inizio + e.durata;
     const { note: scalaQui, accordo } = qui(e.inizio);
-    const mezzo = Math.floor(e.inizio / 16);
+    const mezzo = mezzoDi(e.inizio);
     const seguente = note.slice(k + 1).find((x) => !x.pausa);
     let midi;
     if (risolvi !== null) { midi = risolvi; risolvi = null; coperto = mezzo; }
@@ -119,7 +171,7 @@ function frase({ battute, m, arrivi, dopo, scala, tonica, basso, alto }) {
       const verso = meta > ultima ? 1 : meta < ultima ? -1 : m.verso[k];
       const passo = (da, d) => { const i = scalaQui.indexOf(vicino(da, scalaQui)); return scalaQui[Math.max(0, Math.min(scalaQui.length - 1, i + d))]; };
       const accordali = scalaQui.filter((x) => accordo.pcs.includes(x % 12));
-      const ultimaPrimaDellArrivo = !seguente || Math.floor(seguente.inizio / 16) > mezzo || fine % 16 === 0;
+      const ultimaPrimaDellArrivo = !seguente || mezzoDi(seguente.inizio) > mezzo || fine % lunghezza === 0 || fine % lunghezza === appoggio(lunghezza);
       let g = m.gesti[k];
       if (g === 'c') midi = meta - 1;
       // l'ultima nota prima di un arrivo lo prepara per grado
@@ -133,12 +185,12 @@ function frase({ battute, m, arrivi, dopo, scala, tonica, basso, alto }) {
     // dopo un salto largo si torna indietro per grado
     midi = Math.max(basso, Math.min(alto, midi));
     ultima = midi;
-    return { midi, anticipo: e.anticipo && fine % 32 === 0 };
+    return { midi, anticipo: e.anticipo && fine % lunghezza === 0 };
   });
   return battute.map((_, b) => {
     const eventi = [];
     note.forEach((e, k) => {
-      if (Math.floor(e.inizio / 32) !== b) return;
+      if (Math.floor(e.inizio / lunghezza) !== b) return;
       const s = suono[k];
       eventi.push(s ? { midi: s.midi, durata: e.durata, ...(s.anticipo ? { lega: true } : {}) } : { midi: null, durata: e.durata });
     });
@@ -148,7 +200,7 @@ function frase({ battute, m, arrivi, dopo, scala, tonica, basso, alto }) {
 
 // Salda gli anticipi: la nota legata prosegue nella battuta dopo; se lì non c'è una nota, la legatura si toglie
 function salda(battute) {
-  const eventi = battute.flatMap((b) => b.ins || [{ midi: null, durata: 32 }]);
+  const eventi = battute.flatMap((b) => b.ins || [{ midi: null, durata: b.lunghezza || 32 }]);
   eventi.forEach((e, i) => {
     if (!e.lega) return;
     const poi = eventi[i + 1];
@@ -158,4 +210,4 @@ function salda(battute) {
   return battute;
 }
 
-if (typeof module !== 'undefined') module.exports = { MOTIVI, CADENZE, LICK, motivo, leggiMotivo, scalaDi, scheletro, frase, salda };
+if (typeof module !== 'undefined') module.exports = { MOTIVI, CADENZE, LICK, CADENZE_DI, LICK_DI, motivo, leggiMotivo, adatta, appoggio, scalaDi, scheletro, frase, salda };

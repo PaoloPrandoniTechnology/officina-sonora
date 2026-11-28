@@ -66,7 +66,7 @@ Niente nomi di artisti o marchi.`;
   const hint = { ...base.durata_hint };
   for (const [cat, range] of Object.entries(j.durata_hint || {})) {
     const m = /^(\d+)\s*-\s*(\d+)$/.exec(String(range));
-    if (names.includes(cat) && m) hint[cat] = `${clampDur(m[1])}-${clampDur(m[2])}`;
+    if (names.includes(cat) && m) hint[cat] = `${clampDur(m[1], tettoDi(cat))}-${clampDur(m[2], tettoDi(cat))}`;
   }
   // bpm_range: solo intervalli validi e dentro la fascia di energia della categoria (+/- 15)
   const bpmRange = { ...(base.bpm_range || {}) };

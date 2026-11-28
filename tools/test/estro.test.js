@@ -39,7 +39,7 @@ test('ogni genere creativo, per molti semi: valido, in durata, in estensione, nÃ
       assert.ok(a.score.sezioni.every((s) => s.battute.every((b) => b.accordi.length)), `${chi}: battuta senza accordo`);
       assert.ok(a.score.sezioni.some((s) => ['interlude', 'bridge'].includes(s.nome)), `${chi}: nessuno stacco`);
       assert.ok(r.lyrics.split('\n\n').every((t) => A.TAG.includes(t.slice(1, -1))), chi);
-      assert.ok(a.score.sezioni.every((s) => !s.metro), chi);
+      if (!cat.carattere.startsWith('floyd')) assert.ok(a.score.sezioni.every((s) => !s.metro), chi);
     }
   }
 });

@@ -177,3 +177,11 @@ weightless|senza peso, fluttuante
 沟通|tag cinese: comunicativo
 浪漫|tag cinese: romantico
 黑暗|tag cinese: oscuro
+catchy chorus|ritornello che resta in testa
+cosmic|cosmico
+long slow build|crescita lunga e lenta
+mysterious|misterioso
+soaring|che si alza in volo
+sweeping chorus|ritornello ampio e travolgente
+trance like|ipnotico, quasi in trance
+vast|vasto, sconfinato

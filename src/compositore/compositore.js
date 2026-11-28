@@ -38,6 +38,9 @@ const ARMONIE = {
   folk: { m: ['0:m 10: 0:m 10:', '0:m 3: 10: 0:m', '8: 3: 10: 0:m'], M: ['0: 5: 0: 7:', '0: 10: 5: 0:', '9:m 5: 0: 7:sus4'] },
   balcanico: { m: ['0:m 5:m 7:7 0:m', '5:m 0:m 7:7 0:m', '8: 7:7 8: 7:7'], M: ['0: 1: 0: 10:m', '5:m 1: 0: 0:'] },
   flamenco: { m: ['5:m 3: 1: 0:', '0: 1: 0: 10:m', '8:7 7: 1:maj7 0:'], M: ['0: 1: 0: 1:', '5:m 3: 1: 0:'] },
+  'floyd-psy': { m: ['0:m 0:m 1: 0:m', '0:m 10: 8: 10:'], M: ['0: 10: 0: 3:', '0: 1: 0: 5:'] },
+  'floyd-classico': { m: ['0:m7 5:7 0:m7 5:7', '8:maj7 10: 0:m 0:m'], M: ['0:sus2 5:maj7 0:sus2 5:maj7', '10: 5: 0: 0:'] },
+  'floyd-gilmour': { m: ['0:m 8: 5:m 10:', '8: 3: 10: 0:m'], M: ['0: 9:m 5: 7:sus4', '5: 7: 0: 9:m'] },
 };
 
 // Il carattere (progressioni e andamento) e' scritto nel genere; senza, lo suggerisce la famiglia

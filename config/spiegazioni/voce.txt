@@ -226,3 +226,5 @@ youthful vocal|voce giovanile
 童声 vocal|tag cinese: voce di bambino
 轻盈 vocal|tag cinese: voce leggera
 青春 vocal|tag cinese: voce adolescenziale
+clean modern mix with the vocal up front|missaggio moderno e pulito, voce in primo piano
+close warm vocal with natural reverb|voce calda e vicina con riverbero naturale

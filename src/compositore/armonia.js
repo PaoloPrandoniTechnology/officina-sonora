@@ -148,6 +148,52 @@ const G = {
   },
 };
 
+// ---- stili Floyd: vamp lenti, accordi sospesi, bVI-bVII, bII; periodi originali ----
+Object.assign(G, {
+  'floyd-psy': {
+    m: {
+      strofa: ['i | i | i | bII | i | i | bVII | bII', 'i | i | bII | bII | i | i | bIII | bII', 'i | i | bVII | bVI | i | i | bVI | bVII', 'i | bII | i | bVII | i | bII | bIII | bII'],
+      pre: ['bVI | bVI | bII | bII', 'bIII | bII | bIII | bVII', 'iv | iv | bII | V'],
+      rit: ['bVI | bII | i | i | bIII | bII | bII | i', 'iv | bIII | bII | i | iv | bIII | bII | i', 'bIII | bVII | bII | i | bVI | bVII | bII | i'],
+      ponte: ['bV | bV | IV | IV | III | III | bIII | II', 'bII | bII | VII | VII | bVII | bVII | VI | bVI'],
+    },
+    M: {
+      strofa: ['I | I | bVII | bVII | I | I | bIII | II', 'I | bII | I | bII | I | I | bVII | IV', 'I | I | III | III | IV | IV | bIII | bVII', 'I | bVII | I | bVII | VI | bVI | V | bV'],
+      pre: ['bIII | bIII | IV | V', 'II | II | bIII | bVII', 'bVI | bVI | bVII | bVII'],
+      rit: ['IV | bVII | I | I | IV | bVII | bII | I', 'bIII | IV | I | I | bVI | bVII | bVII | I', 'V | bV | IV | IV | bIII | II | bII | I'],
+      ponte: ['bVI | bVI | III | III | bII | bII | VI | V', 'bV | IV | III | bIII | II | bII | bVII | V'],
+    },
+  },
+  'floyd-classico': {
+    m: {
+      strofa: ['isus2 | isus2 | IV | IV | isus2 | isus2 | IV | bVII', 'i7 | i7 | IV7 | IV7 | bVImaj7 | bVImaj7 | v7 | bVII', 'i | i/bVII | IV/VI | bVImaj7 | i | i/bVII | iv | bVII', 'i | i | bVII | bVII | bVI | bVI | iv | Vsus4'],
+      pre: ['bVImaj7 | bVImaj7 | bVIIsus2 | bVII', 'iv7 | bVII | bIIImaj7 | Vsus4 V', 'bII | bII | bVIImaj7 | bVII'],
+      rit: ['bVImaj7 | bVII | i | i | bVImaj7 | bVII | iv | i', 'bIII | bVII | iv | i | bVI | bVII | bVII | i', 'iv | iv | i | i | bVImaj7 | bVIIsus2 | bIImaj7 | i'],
+      ponte: ['bIIImaj7 | bIIImaj7 | iisus4 | iisus4 | bVImaj7 | bVImaj7 | Vsus4 | V7', 'iv7 | iv7 | bIImaj7 | bIImaj7 | bVImaj7 | bVII | v7 | Vsus4'],
+    },
+    M: {
+      strofa: ['Isus2 | Isus2 | IVmaj7 | IVmaj7 | Isus2 | Isus2 | bVII | IV', 'Imaj7 | Imaj7 | ii7/I | ii7/I | Imaj7 | iii7 | IVmaj7 | Vsus4', 'I | I/VII | vi7 | IVmaj7 | I | iii | bVII | IV', 'I | bVII | IV | IV | I | bVII | ii7 | Vsus4'],
+      pre: ['ii7 | ii7 | IVmaj7 | Vsus4 V', 'vi7 | vi7/V | IVmaj7 | iv', 'bIIImaj7 | bVImaj7 | bVII | Vsus4'],
+      rit: ['IVmaj7 | IVmaj7 | I | I | bVII | IV | Vsus4 | I', 'I | iii | IVmaj7 | iv | I | bVII | IV | I', 'bVImaj7 | bVII | I | I | bVImaj7 | bVII | IV | I'],
+      ponte: ['vi7 | vi7 | IIsus4 | II | IVmaj7 | iv6 | Isus2 | Vsus4', 'bIIImaj7 | bIIImaj7 | bVImaj7 | bVImaj7 | iv7 | iv7 | Vsus4 | V7'],
+    },
+  },
+  'floyd-gilmour': {
+    m: {
+      strofa: ['i | i | bVI | bVI | iv | iv | i | bVII', 'i | bVII/I | bVI/I | bVII/I | i | bVII | bVI | Vsus4', 'i | i | bIII | bVII | iv | iv | bVI | V', 'isus2 | bVImaj7 | bIII | bVII | isus2 | bVImaj7 | iv | bVII'],
+      pre: ['bVI | bVII | bVI | bVII', 'iv | bIII | bVI | Vsus4 V', 'bIII | bIII | iv | bVII'],
+      rit: ['bVI | bIII | bVII | i | bVI | bIII | bVII | i', 'i | bIII | bVII | iv | bVI | bVII | iv | i', 'iv | bVI | bIII | bVII | iv | bVI | V | i'],
+      ponte: ['bIIImaj7 | bIIImaj7 | bVII | bVII | bVI | iv | Vsus4 | V', 'bII | bII | bVI | bVI | iv | iv | Vsus4 | V7'],
+    },
+    M: {
+      strofa: ['I | I | vi | vi | IVsus2 | IVsus2 | I | Vsus4', 'I | V/VII | vi | IV | I | V/VII | IV | V', 'I | iii | IV | iv | I | vi | bVII | IV', 'Isus2 | bVII/I | IV/I | Isus2 | vi | iii | IV | V'],
+      pre: ['vi | IV | vi | V', 'ii7 | iii | IV | Vsus4', 'bVI | bVII | IV | V'],
+      rit: ['IV | V | I | vi | IV | V | I | I', 'I | V | vi | IV | I | bVII | IV | I', 'IVmaj7 | I/III | ii7 | V | bVI | bVII | IV | I'],
+      ponte: ['vi | vi | iii | iii | IV | IV | bVII | Vsus4', 'bVI | bIII | bVII | IV | bVI | bIII | Vsus4 | V'],
+    },
+  },
+});
+
 const ARMONIA = Object.fromEntries(Object.entries(G).map(([stile, modi]) => [stile, Object.fromEntries(Object.entries(modi).map(([modo, ruoli]) =>
   [modo, Object.fromEntries(Object.entries(ruoli).map(([ruolo, voci]) => [ruolo, voci.map(periodo)]))]))]));
 ARMONIA.drone = ARMONIA.cine;

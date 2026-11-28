@@ -4190,6 +4190,584 @@
         "space": "clean modern mix with the vocal up front",
         "influences": {}
       }
+    },
+    {
+      "name": "Floyd-psichedelico",
+      "genere": "Floyd psichedelico",
+      "raccolta": "Floyd",
+      "famiglia": "rock",
+      "voce": "strumentale",
+      "energia": 3,
+      "estro": 2,
+      "carattere": "floyd-psy",
+      "bpm": [
+        70,
+        110
+      ],
+      "durata": "300-355",
+      "attivita": "ascolto attento",
+      "strutture": [
+        "arco",
+        "crescendo"
+      ],
+      "stile": "1960s psychedelic space rock, cosmic, mysterious, trance like",
+      "tonalita": [
+        "Mi minore",
+        "La minore",
+        "Mi maggiore"
+      ],
+      "strumenti": [
+        "organo a transistor",
+        "chitarra con eco a nastro",
+        "basso ostinato",
+        "batteria con tom",
+        "vibrafono",
+        "rumori di nastro",
+        "gong"
+      ],
+      "organico": {
+        "fissi": [
+          "organo a transistor",
+          "chitarra con eco a nastro",
+          "basso ostinato",
+          "batteria con tom"
+        ],
+        "scelta": [
+          "vibrafono",
+          "rumori di nastro",
+          "gong"
+        ]
+      },
+      "vietati": [
+        "batteria elettronica da ballo",
+        "autotune",
+        "ritmo frenetico"
+      ],
+      "influenze": [],
+      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
+      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "accordi": "accordi tenuti, vamp e sospesi",
+      "ritmica": "tempo lento e spazioso",
+      "varianti": [
+        {
+          "nome": "base",
+          "keywords": "1960s psychedelic space rock, cosmic, mysterious, trance like"
+        }
+      ],
+      "colori": [
+        "#14062b",
+        "#7b2fbf",
+        "#f2a33a"
+      ],
+      "copertina": {
+        "font": "Georgia",
+        "corsivo": false,
+        "etichetta": "Floyd psichedelico",
+        "prompt": "swirling liquid light show nebula over a dark planet, 1960s psychedelic poster art, deep violet and orange, no text"
+      },
+      "en": {
+        "genre": "1960s psychedelic space rock",
+        "rhythm": "hypnotic ostinato groove, tom driven drums",
+        "mood": "cosmic, mysterious, trance like",
+        "space": "vintage tape echo, wide experimental stereo mix",
+        "instruments": {
+          "organo a transistor": "reedy transistor combo organ drones",
+          "chitarra con eco a nastro": "electric guitar with tape echo and slide",
+          "basso ostinato": "picked electric bass ostinato",
+          "batteria con tom": "tom heavy drums with mallets and cymbal swells",
+          "vibrafono": "shimmering vibraphone and celesta",
+          "rumori di nastro": "tape loops and eerie electronic swoops",
+          "gong": "deep gong and cymbal washes"
+        },
+        "influences": {}
+      }
+    },
+    {
+      "name": "Floyd-psichedelico-cantato",
+      "genere": "Floyd psichedelico cantato",
+      "raccolta": "Floyd",
+      "famiglia": "rock",
+      "voce": "testo",
+      "testi": "auto",
+      "lingua": "en",
+      "timbro": "maschile",
+      "temi": "distant planets, a childhood garden at night, strange machines dreaming, voices from the radio, getting lost on purpose",
+      "energia": 3,
+      "estro": 0,
+      "carattere": "floyd-psy",
+      "bpm": [
+        70,
+        110
+      ],
+      "durata": "300-355",
+      "attivita": "ascolto attento",
+      "strutture": [
+        "arco",
+        "crescendo"
+      ],
+      "stile": "1960s psychedelic space rock, cosmic, mysterious, trance like",
+      "tonalita": [
+        "Mi minore",
+        "La minore",
+        "Mi maggiore"
+      ],
+      "strumenti": [
+        "organo a transistor",
+        "chitarra con eco a nastro",
+        "basso ostinato",
+        "batteria con tom",
+        "vibrafono",
+        "rumori di nastro",
+        "gong"
+      ],
+      "organico": {
+        "fissi": [
+          "organo a transistor",
+          "chitarra con eco a nastro",
+          "basso ostinato",
+          "batteria con tom"
+        ],
+        "scelta": [
+          "vibrafono",
+          "rumori di nastro",
+          "gong"
+        ]
+      },
+      "vietati": [
+        "batteria elettronica da ballo",
+        "autotune",
+        "ritmo frenetico"
+      ],
+      "influenze": [],
+      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
+      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "accordi": "accordi tenuti, vamp e sospesi",
+      "ritmica": "tempo lento e spazioso",
+      "varianti": [
+        {
+          "nome": "base",
+          "keywords": "1960s psychedelic space rock, cosmic, mysterious, trance like"
+        }
+      ],
+      "colori": [
+        "#14062b",
+        "#7b2fbf",
+        "#f2a33a"
+      ],
+      "copertina": {
+        "font": "Georgia",
+        "corsivo": false,
+        "etichetta": "Floyd psichedelico cantato",
+        "prompt": "swirling liquid light show nebula over a dark planet, 1960s psychedelic poster art, deep violet and orange, no text"
+      },
+      "en": {
+        "genre": "1960s psychedelic space rock",
+        "rhythm": "hypnotic ostinato groove, tom driven drums",
+        "mood": "cosmic, mysterious, trance like",
+        "space": "vintage tape echo, wide experimental stereo mix",
+        "instruments": {
+          "organo a transistor": "reedy transistor combo organ drones",
+          "chitarra con eco a nastro": "electric guitar with tape echo and slide",
+          "basso ostinato": "picked electric bass ostinato",
+          "batteria con tom": "tom heavy drums with mallets and cymbal swells",
+          "vibrafono": "shimmering vibraphone and celesta",
+          "rumori di nastro": "tape loops and eerie electronic swoops",
+          "gong": "deep gong and cymbal washes"
+        },
+        "influences": {}
+      }
+    },
+    {
+      "name": "Floyd-classico",
+      "genere": "Floyd classico",
+      "raccolta": "Floyd",
+      "famiglia": "rock",
+      "voce": "strumentale",
+      "energia": 3,
+      "estro": 2,
+      "carattere": "floyd-classico",
+      "bpm": [
+        60,
+        80
+      ],
+      "durata": "300-355",
+      "attivita": "ascolto attento",
+      "strutture": [
+        "arco",
+        "crescendo"
+      ],
+      "stile": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build",
+      "tonalita": [
+        "Mi minore",
+        "Re minore",
+        "Sol minore",
+        "Si minore",
+        "Fa diesis minore",
+        "Re maggiore"
+      ],
+      "strumenti": [
+        "chitarra solista cantabile",
+        "organo Hammond",
+        "basso rotondo",
+        "batteria larga",
+        "piano elettrico",
+        "synth analogico",
+        "sassofono tenore",
+        "lap steel"
+      ],
+      "organico": {
+        "fissi": [
+          "chitarra solista cantabile",
+          "organo Hammond",
+          "basso rotondo",
+          "batteria larga"
+        ],
+        "scelta": [
+          "piano elettrico",
+          "synth analogico",
+          "sassofono tenore",
+          "lap steel"
+        ]
+      },
+      "vietati": [
+        "batteria elettronica da ballo",
+        "autotune",
+        "ritmo frenetico"
+      ],
+      "influenze": [],
+      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
+      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "accordi": "accordi tenuti, vamp e sospesi",
+      "ritmica": "tempo lento e spazioso",
+      "varianti": [
+        {
+          "nome": "base",
+          "keywords": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build"
+        }
+      ],
+      "colori": [
+        "#05070d",
+        "#1f6f8b",
+        "#f4d35e"
+      ],
+      "copertina": {
+        "font": "Georgia",
+        "corsivo": false,
+        "etichetta": "Floyd classico",
+        "prompt": "lone beam of light crossing a vast black space into a faint spectrum, surreal 1970s album art, minimal, no text"
+      },
+      "en": {
+        "genre": "1970s atmospheric progressive rock",
+        "rhythm": "slow spacious half time groove",
+        "mood": "melancholic, vast, introspective, long slow build",
+        "space": "warm analog 1970s studio, deep plate reverb, wide dynamic range",
+        "instruments": {
+          "chitarra solista cantabile": "expressive sustained lead guitar with wide bends and echo",
+          "organo Hammond": "warm Hammond organ pads",
+          "basso rotondo": "round melodic electric bass",
+          "batteria larga": "relaxed roomy drums with soft toms",
+          "piano elettrico": "mellow electric piano with jazz colored chords",
+          "synth analogico": "analog synth string pads and gliding lead",
+          "sassofono tenore": "breathy tenor saxophone solo",
+          "lap steel": "weeping lap steel guitar swells"
+        },
+        "influences": {}
+      }
+    },
+    {
+      "name": "Floyd-classico-cantato",
+      "genere": "Floyd classico cantato",
+      "raccolta": "Floyd",
+      "famiglia": "rock",
+      "voce": "testo",
+      "testi": "auto",
+      "lingua": "en",
+      "timbro": "maschile",
+      "temi": "the weight of passing time, an empty chair where a friend used to be, money and machines, a wall built one small refusal at a time, the quiet before a mind gives way",
+      "energia": 3,
+      "estro": 0,
+      "carattere": "floyd-classico",
+      "bpm": [
+        60,
+        80
+      ],
+      "durata": "300-355",
+      "attivita": "ascolto attento",
+      "strutture": [
+        "arco",
+        "crescendo"
+      ],
+      "stile": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build",
+      "tonalita": [
+        "Mi minore",
+        "Re minore",
+        "Sol minore",
+        "Si minore",
+        "Fa diesis minore",
+        "Re maggiore"
+      ],
+      "strumenti": [
+        "chitarra solista cantabile",
+        "organo Hammond",
+        "basso rotondo",
+        "batteria larga",
+        "piano elettrico",
+        "synth analogico",
+        "sassofono tenore",
+        "lap steel"
+      ],
+      "organico": {
+        "fissi": [
+          "chitarra solista cantabile",
+          "organo Hammond",
+          "basso rotondo",
+          "batteria larga"
+        ],
+        "scelta": [
+          "piano elettrico",
+          "synth analogico",
+          "sassofono tenore",
+          "lap steel"
+        ]
+      },
+      "vietati": [
+        "batteria elettronica da ballo",
+        "autotune",
+        "ritmo frenetico"
+      ],
+      "influenze": [],
+      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
+      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "accordi": "accordi tenuti, vamp e sospesi",
+      "ritmica": "tempo lento e spazioso",
+      "varianti": [
+        {
+          "nome": "base",
+          "keywords": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build"
+        }
+      ],
+      "colori": [
+        "#05070d",
+        "#1f6f8b",
+        "#f4d35e"
+      ],
+      "copertina": {
+        "font": "Georgia",
+        "corsivo": false,
+        "etichetta": "Floyd classico cantato",
+        "prompt": "lone beam of light crossing a vast black space into a faint spectrum, surreal 1970s album art, minimal, no text"
+      },
+      "en": {
+        "genre": "1970s atmospheric progressive rock",
+        "rhythm": "slow spacious half time groove",
+        "mood": "melancholic, vast, introspective, long slow build",
+        "space": "warm analog 1970s studio, deep plate reverb, wide dynamic range",
+        "instruments": {
+          "chitarra solista cantabile": "expressive sustained lead guitar with wide bends and echo",
+          "organo Hammond": "warm Hammond organ pads",
+          "basso rotondo": "round melodic electric bass",
+          "batteria larga": "relaxed roomy drums with soft toms",
+          "piano elettrico": "mellow electric piano with jazz colored chords",
+          "synth analogico": "analog synth string pads and gliding lead",
+          "sassofono tenore": "breathy tenor saxophone solo",
+          "lap steel": "weeping lap steel guitar swells"
+        },
+        "influences": {}
+      }
+    },
+    {
+      "name": "Floyd-Gilmour",
+      "genere": "Floyd Gilmour",
+      "raccolta": "Floyd",
+      "famiglia": "rock",
+      "voce": "strumentale",
+      "energia": 3,
+      "estro": 2,
+      "carattere": "floyd-gilmour",
+      "bpm": [
+        64,
+        92
+      ],
+      "durata": "300-355",
+      "attivita": "ascolto attento",
+      "strutture": [
+        "arco",
+        "crescendo"
+      ],
+      "stile": "cinematic atmospheric art rock, reflective, soaring, nostalgic",
+      "tonalita": [
+        "Do minore",
+        "Mi minore",
+        "Si minore",
+        "Re maggiore"
+      ],
+      "strumenti": [
+        "chitarra solista ampia",
+        "pad digitali",
+        "basso profondo",
+        "batteria ampia",
+        "chitarra classica",
+        "archi ampi",
+        "pianoforte",
+        "campane"
+      ],
+      "organico": {
+        "fissi": [
+          "chitarra solista ampia",
+          "pad digitali",
+          "basso profondo",
+          "batteria ampia"
+        ],
+        "scelta": [
+          "chitarra classica",
+          "archi ampi",
+          "pianoforte",
+          "campane"
+        ]
+      },
+      "vietati": [
+        "batteria elettronica da ballo",
+        "autotune",
+        "ritmo frenetico"
+      ],
+      "influenze": [],
+      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
+      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "accordi": "accordi tenuti, vamp e sospesi",
+      "ritmica": "tempo lento e spazioso",
+      "varianti": [
+        {
+          "nome": "base",
+          "keywords": "cinematic atmospheric art rock, reflective, soaring, nostalgic"
+        }
+      ],
+      "colori": [
+        "#0e2233",
+        "#4b8bbe",
+        "#f6e7c1"
+      ],
+      "copertina": {
+        "font": "Georgia",
+        "corsivo": false,
+        "etichetta": "Floyd Gilmour",
+        "prompt": "endless calm sea of clouds at dawn with a small boat, painterly surreal landscape, blue and pale gold, no text"
+      },
+      "en": {
+        "genre": "cinematic atmospheric art rock",
+        "rhythm": "broad steady mid slow groove",
+        "mood": "reflective, soaring, nostalgic",
+        "space": "lush polished mix, huge ambient reverb, spacious stereo",
+        "instruments": {
+          "chitarra solista ampia": "soaring clean to overdriven lead guitar with delay and vibrato",
+          "pad digitali": "lush digital synth pads",
+          "basso profondo": "deep sustained bass",
+          "batteria ampia": "big reverberant drums",
+          "chitarra classica": "nylon string guitar figures",
+          "archi ampi": "wide cinematic string section",
+          "pianoforte": "sparse reflective piano",
+          "campane": "distant tolling church bell"
+        },
+        "influences": {}
+      }
+    },
+    {
+      "name": "Floyd-Gilmour-cantato",
+      "genere": "Floyd Gilmour cantato",
+      "raccolta": "Floyd",
+      "famiglia": "rock",
+      "voce": "testo",
+      "testi": "auto",
+      "lingua": "en",
+      "timbro": "maschile",
+      "temi": "silence between two people, signals sent and never answered, the river of youth, starting again, high hills seen from far away",
+      "energia": 3,
+      "estro": 0,
+      "carattere": "floyd-gilmour",
+      "bpm": [
+        64,
+        92
+      ],
+      "durata": "300-355",
+      "attivita": "ascolto attento",
+      "strutture": [
+        "arco",
+        "crescendo"
+      ],
+      "stile": "cinematic atmospheric art rock, reflective, soaring, nostalgic",
+      "tonalita": [
+        "Do minore",
+        "Mi minore",
+        "Si minore",
+        "Re maggiore"
+      ],
+      "strumenti": [
+        "chitarra solista ampia",
+        "pad digitali",
+        "basso profondo",
+        "batteria ampia",
+        "chitarra classica",
+        "archi ampi",
+        "pianoforte",
+        "campane"
+      ],
+      "organico": {
+        "fissi": [
+          "chitarra solista ampia",
+          "pad digitali",
+          "basso profondo",
+          "batteria ampia"
+        ],
+        "scelta": [
+          "chitarra classica",
+          "archi ampi",
+          "pianoforte",
+          "campane"
+        ]
+      },
+      "vietati": [
+        "batteria elettronica da ballo",
+        "autotune",
+        "ritmo frenetico"
+      ],
+      "influenze": [],
+      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
+      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "accordi": "accordi tenuti, vamp e sospesi",
+      "ritmica": "tempo lento e spazioso",
+      "varianti": [
+        {
+          "nome": "base",
+          "keywords": "cinematic atmospheric art rock, reflective, soaring, nostalgic"
+        }
+      ],
+      "colori": [
+        "#0e2233",
+        "#4b8bbe",
+        "#f6e7c1"
+      ],
+      "copertina": {
+        "font": "Georgia",
+        "corsivo": false,
+        "etichetta": "Floyd Gilmour cantato",
+        "prompt": "endless calm sea of clouds at dawn with a small boat, painterly surreal landscape, blue and pale gold, no text"
+      },
+      "en": {
+        "genre": "cinematic atmospheric art rock",
+        "rhythm": "broad steady mid slow groove",
+        "mood": "reflective, soaring, nostalgic",
+        "space": "lush polished mix, huge ambient reverb, spacious stereo",
+        "instruments": {
+          "chitarra solista ampia": "soaring clean to overdriven lead guitar with delay and vibrato",
+          "pad digitali": "lush digital synth pads",
+          "basso profondo": "deep sustained bass",
+          "batteria ampia": "big reverberant drums",
+          "chitarra classica": "nylon string guitar figures",
+          "archi ampi": "wide cinematic string section",
+          "pianoforte": "sparse reflective piano",
+          "campane": "distant tolling church bell"
+        },
+        "influences": {}
+      }
     }
   ],
   "tipi": [
@@ -4294,6 +4872,10 @@
     {
       "nome": "Canzoni",
       "playlist": "Canzoni"
+    },
+    {
+      "nome": "Floyd",
+      "playlist": "Floyd"
     }
   ],
   "lingue": [

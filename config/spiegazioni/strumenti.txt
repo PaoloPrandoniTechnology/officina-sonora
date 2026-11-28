@@ -277,3 +277,32 @@ zither|cetra
 长笛|tag cinese: flauto
 风琴|tag cinese: organo
 鼓机|tag cinese: drum machine
+analog synth string pads and gliding lead|sintetizzatore analogico: tappeti d’archi e melodia che scivola
+big reverberant drums|batteria grande con molto riverbero
+breathy tenor saxophone solo|assolo di sax tenore soffiato
+bright piano|pianoforte brillante
+deep gong and cymbal washes|gong profondo e piatti in crescendo
+deep sustained bass|basso profondo a note tenute
+distant tolling church bell|campana di chiesa che rintocca lontano
+electric guitar with tape echo and slide|chitarra elettrica con eco a nastro e slide
+expressive piano|pianoforte espressivo
+expressive sustained lead guitar with wide bends and echo|chitarra solista a note lunghe, bending ampi ed eco
+lush digital synth pads|tappeti ricchi di sintetizzatore digitale
+mellow electric piano with jazz colored chords|piano elettrico morbido con accordi dal colore jazz
+nylon string guitar figures|figure di chitarra classica
+picked electric bass ostinato|basso elettrico a plettro che ripete una figura
+reedy transistor combo organ drones|organo a transistor, nasale, a note tenute
+relaxed roomy drums with soft toms|batteria rilassata e ariosa con tom morbidi
+round electric bass|basso elettrico rotondo
+round melodic electric bass|basso elettrico rotondo e melodico
+shimmering vibraphone and celesta|vibrafono e celesta luccicanti
+soft brushed drums|batteria leggera suonata con le spazzole
+soft synth pad|tappeto morbido di sintetizzatore
+sparse reflective piano|pianoforte rado e pensoso
+tape loops and eerie electronic swoops|anelli di nastro e scivolate elettroniche inquietanti
+tight pop drums|batteria pop asciutta
+tom heavy drums with mallets and cymbal swells|batteria sui tom, con mazze e piatti in crescendo
+warm electric bass|basso elettrico caldo
+warm hammond organ pads|tappeti caldi di organo Hammond
+weeping lap steel guitar swells|chitarra lap steel che piange in crescendo
+wide cinematic string section|sezione d’archi ampia da film

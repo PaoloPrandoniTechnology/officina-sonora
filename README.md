@@ -13,7 +13,7 @@ voto e, se vuoi, chiedi cambiamenti: il sistema ne tiene conto per i brani succe
 | Parola | Significato |
 |---|---|
 | **Brano** | un pezzo musicale prodotto dal sistema |
-| **Genere** | il tipo di musica (di serie 41; ne crei altri dalla dashboard) |
+| **Genere** | il tipo di musica (di serie 47; ne crei altri dalla dashboard) |
 | **Dashboard** | la pagina web da cui controlli tutto |
 | **Render** | il momento in cui il computer crea l'audio; dura alcuni minuti |
 | **YuE2** | il programma che **crea la musica** |
@@ -65,6 +65,7 @@ riavvia; se l'hai fermato tu, non lo riavvia. **Vota con regolarità**: senza vo
 | **Spegnere** tutto | doppio clic su `E:\n8n\ferma-automazione.vbs`; resta spento finché non riavvii tu (LM Studio resta acceso) |
 | Usare i **modelli di testo in rete**, gratis | [Controllo → Chiavi](#chiavi): crea le chiavi dai link e incollale |
 | Fare una **pausa** senza spegnere | *Metti in pausa* in alto a destra, in ogni pagina; su Telegram `/pausa` e `/riprendi` |
+| Musica **in stile Pink Floyd** | [Generi in stile Pink Floyd](#generi-in-stile-pink-floyd): sei generi, da accendere |
 | **Vedere se funziona** | [Panoramica](#panoramica): la riga delle fasi e gli eventuali avvisi |
 | **Ritrovare e riascoltare** un brano | [Libreria](#libreria) (tasto `/` per cercare) |
 | **Ascoltare** di seguito, in ordine o a caso | *Riproduci* o *Casuale* in [Libreria](#libreria) e [Playlist](#playlist); vedi [Il lettore](#il-lettore) |
@@ -261,7 +262,7 @@ modifica nella pagina [Composizione](#composizione):
 
 | Strato | Cosa fa | File in `src\compositore\` |
 |---|---|---|
-| **Armonia** | 165 periodi scritti a mano per genere (8 battute, 4 per il pre-ritornello) con cadenze, due accordi per battuta dove serve, rivolti, dominanti secondarie e accordi presi in prestito. La strofa resta aperta, il ritornello chiude, il ponte parte lontano; al ritorno il ritornello si arricchisce di una dominante | `armonia.js` |
+| **Armonia** | 237 periodi scritti a mano per genere (8 battute, 4 per il pre-ritornello) con cadenze, due accordi per battuta dove serve, rivolti, dominanti secondarie e accordi presi in prestito. La strofa resta aperta, il ritornello chiude, il ponte parte lontano; al ritorno il ritornello si arricchisce di una dominante | `armonia.js` |
 | **Scheletro** | sceglie una nota dell'accordo per ogni mezza battuta lungo un percorso che sale verso un apice e ridiscende, con movimenti piccoli | `melodia.js` |
 | **Superficie** | motivi di due battute con ritmo del genere: note di passaggio e di volta, arpeggi, appoggiature che risolvono, anticipi legati oltre la stanghetta | `melodia.js` |
 
@@ -270,7 +271,7 @@ modifica nella pagina [Composizione](#composizione):
 | **Forme** | *canzone, arena, viaggio* e, per jazz e blues, *jam*: sezioni scelte in base alla durata; la forma del brano precedente del genere non si ripete |
 | **Frasi** | domanda e risposta (A B A chiusura); il ritornello ripete il gancio e chiude sulla tonica; la strofa che ritorna cambia la risposta |
 | **Assolo** | frasi di un vocabolario proprio, sul giro di strofa o ritornello, con una citazione del gancio e un respiro finale |
-| **Tonalità** (pieno) | circa un brano su tre alza l'ultimo ritornello; il metro resta 4/4 |
+| **Tonalità** (pieno) | circa un brano su tre alza l'ultimo ritornello; il metro resta 4/4, salvo gli [stili Floyd](#generi-in-stile-pink-floyd) |
 | **Richiami** | 2-4 battute di un tema di **pubblico dominio** (Bach, Beethoven, Mozart, Grieg, Rossini, Bizet, Offenbach, canti tradizionali) in apertura o in chiusura, mai uno degli ultimi quattro. La descrizione del brano dice quale: *Richiamo nascosto: …* |
 | **Revisore** | tra 30 candidati sceglie quello che si muove soprattutto per grado, compensa i salti, risolve le note estranee e ha l'apice dopo la metà |
 
@@ -334,6 +335,8 @@ Questi sono i comportamenti predefiniti: si cambiano, anche genere per genere, i
 ### Durata
 La decide lo score. Il render chiede il 15% in più e impone un minimo (`min_tokens`, 90% dello score) sotto il
 quale il motore non può chiudere il brano.
+Un genere che scrive la propria durata (campo *durata* della scheda) può superare *Durata massima* dei parametri,
+fino a 360 secondi.
 
 ### Mastering
 Il gateway (`gateway\master.js`, con ffmpeg) porta ogni brano a **-16 LUFS** con picco massimo -1 dB, aggiunge una
@@ -640,7 +643,7 @@ genere, i brani più apprezzati e quelli da rivedere.
 
 ### Generi
 
-Un **genere** è un tipo di musica (per esempio *Drone meditativo* o *Canzone italiana*): di serie sono 41 e ne
+Un **genere** è un tipo di musica (per esempio *Drone meditativo* o *Canzone italiana*): di serie sono 47 e ne
 [crei altri](#creare-o-modificare-un-genere) con *+ Nuovo genere*.
 
 Con **Riquadri** / **Elenco** scegli come vederli; la scelta resta memorizzata nel browser.
@@ -905,12 +908,12 @@ lo modifichi e ne crei di nuovo **senza scrivere codici**. Le modifiche valgono 
 
 | Scheda | Cosa contiene | Cosa scegli coi pulsanti |
 |---|---|---|
-| **Accordi** | 165 giri per stile, modo e parte del brano (8 battute, 4 il pre-ritornello) | grado, tipo, basso, due accordi in una battuta |
-| **Motivi** | 30 ritmi di due battute per andamento | nota o pausa, durata, appoggiatura, anticipo |
-| **Chiusure** | 5 ritmi con cui si chiude una frase | come i motivi |
-| **Assoli** | 12 frasi di una battuta | durata e movimento di ogni nota: arrivo, passo, volta, arpeggio, salto, cromatica, ripetuta |
-| **Richiami** | 15 temi di pubblico dominio, in Do | note, ottave, durate e accordi; fino a 8 battute |
-| **Forme** | 4 successioni di sezioni | tipo e lunghezza di ogni sezione, ordine, se è sempre presente o *extra* |
+| **Accordi** | 237 giri per stile, modo e parte del brano (8 battute, 4 il pre-ritornello) | grado, tipo, basso, due accordi in una battuta |
+| **Motivi** | 54 ritmi di due battute per andamento | nota o pausa, durata, appoggiatura, anticipo |
+| **Chiusure** | 20 ritmi con cui si chiude una frase: 5 generali e 5 per ogni stile Floyd | come i motivi, più *Andamento* |
+| **Assoli** | 48 frasi di una battuta: 12 generali e 12 per ogni stile Floyd | *Andamento*, durata e movimento di ogni nota: arrivo, passo, volta, arpeggio, salto, cromatica, ripetuta |
+| **Richiami** | 15 temi di pubblico dominio e 12 motivi originali Floyd, in Do | note, ottave, durate e accordi; fino a 8 battute |
+| **Forme** | 16 successioni di sezioni | tipo, lunghezza e *Metro* (4/4, 6/8, 7/4) di ogni sezione, ordine, se è sempre presente o *extra* |
 
 Ogni voce dell'elenco ha una **mini timeline**: la riconosci a colpo d'occhio.
 
@@ -1152,8 +1155,8 @@ ricaricato (`ibroadcast.rimosso` nella scheda). Secondo iBroadcast i file svuota
 ## 9. Generi e libreria
 
 Tutti i generi sono trattati allo stesso modo: ciò che li distingue sta nella loro **scheda** in
-`config\catalogo.json`, non nel codice. Tre livelli: **raccolta** (di serie `Yoga`, `Sottofondo`, `Canzoni`; ne
-crei altre), **famiglia** (meditativo, rock, jazz…) e **categoria** (il genere preciso). Di serie ci sono **41 generi**.
+`config\catalogo.json`, non nel codice. Tre livelli: **raccolta** (di serie `Yoga`, `Sottofondo`, `Canzoni`, `Floyd`; ne
+crei altre), **famiglia** (meditativo, rock, jazz…) e **categoria** (il genere preciso). Di serie ci sono **47 generi**.
 
 ```
 E:\Musica di sottofondo\
@@ -1163,6 +1166,26 @@ E:\Musica di sottofondo\
 
 La raccolta decide solo **cartella, playlist iBroadcast e tag**. I brani già prodotti restano dove sono.
 I brani prodotti prima del salvataggio dello score non hanno il file `.abc`.
+
+### Generi in stile Pink Floyd
+
+Raccolta `Floyd`, sei generi che **nascono sospesi** (accendili in [Generi](#generi)). Nascono dalla
+[ricerca](docs/pink-floyd/LEGGIMI.md); accordi, motivi, assoli, richiami e forme sono **originali**: nessun riff,
+melodia o testo del gruppo.
+
+| Epoca | Strumentale (score nostro) | Cantato in inglese (score del motore) | BPM |
+|---|---|---|---|
+| 1967-70 | Floyd psichedelico | Floyd psichedelico cantato | 70-110 |
+| 1971-79 | Floyd classico | Floyd classico cantato | 60-80 |
+| 1987-2014 | Floyd Gilmour | Floyd Gilmour cantato | 64-92 |
+
+Solo per questi stili il compositore: usa sezioni in **6/8** e **7/4**; tiene gli accordi fermi, senza salti di
+tonalità; apre con una introduzione rada; fa **salire e infittire** gli assoli; riporta nel finale il **tema
+dell'apertura**. I brani strumentali durano 5-6 minuti. I cantati durano quanto le loro parole e usano solo i
+descrittori di stile: accordi e assoli della pagina Composizione non vi arrivano.
+
+La somiglianza dipende da YuE2, che non ha una LoRA dedicata: va giudicata **ascoltando**. *Cambi di metro* spento in
+[Come nascono](#come-nascono) riporta tutto in 4/4.
 
 ### Creare o modificare un genere
 
@@ -1263,7 +1286,7 @@ Log: `state\tick.log` (produzione), `state\watchdog.log` (servizi), `state\super
 | `tools\` | manutenzione (per esempio `modelli-brani.js`, che segna il modello sui brani vecchi), prove sul motore (`prove\`), test (`test\`) |
 | `docs\superpowers\` | documenti di progetto e piani |
 | `docs\ricerche\` · `docs\report\` | [ricerca sulla composizione](docs/ricerche/2026-11-28-composizione.md) · [report sui brani creativi](docs/report/2026-11-28-brani-creativi.md) |
-| `docs\pink-floyd\` | [ricerca sui Pink Floyd](docs/pink-floyd/LEGGIMI.md) e [progetto dei generi](docs/superpowers/specs/2026-11-28-pink-floyd-design.md) (non ancora realizzati) |
+| `docs\pink-floyd\` | [ricerca sui Pink Floyd](docs/pink-floyd/LEGGIMI.md) e [progetto dei generi](docs/superpowers/specs/2026-11-28-pink-floyd-design.md) (realizzati) |
 | `docs\skills\` | [skill di composizione](docs/skills/LEGGIMI.md) di terzi, solo da consultare, con le loro licenze |
 | `officina-sonora-workflow.json` | workflow generato |
 
@@ -1307,6 +1330,7 @@ In ordine di priorità. Il disegno completo è in
 
 | # | Miglioramento | Perché |
 |---|---|---|
+| 0 | **Ascoltare i generi Floyd**: votare i primi brani e correggere descrittori, forme e materiale | la somiglianza non è misurabile dai test |
 | 0 | **Provare il cantato**: approvare un testo, accendere un genere cantato e ascoltare; correggere descrittori, LoRA e stima della durata | l’italiano non è tra le lingue dichiarate da YuE2 e l’effetto non è misurabile dai test |
 | 0 | **Score cantato nostro**: far scrivere la melodia vocale al compositore, sillaba per sillaba | oggi nei brani con voci la melodia la decide il motore |
 | 0 | **Ascoltare i brani creativi** e votarli: correggere forme, richiami e organici che non convincono; valutare LoRA anche per i generi che non ne hanno | l'effetto sull'audio non è misurabile dai test; i voti pesano già su forme e richiami |

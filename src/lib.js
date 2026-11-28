@@ -415,10 +415,16 @@ function bpmRangeOf(guidance, category) {
   return m ? [Number(m[1]), Number(m[2])] : category.bpm;
 }
 
-function clampDur(v) {
+function clampDur(v, tetto = CFG.durMax) {
   const n = Math.round(Number(v));
   if (!Number.isFinite(n)) return CFG.durDefault;
-  return Math.min(CFG.durMax, Math.max(CFG.durMin, n));
+  return Math.min(tetto, Math.max(CFG.durMin, n));
+}
+
+// Un genere che scrive la propria durata può superare il «Durata massima» generale (fino al limite del motore, 360 s)
+function tettoDi(category) {
+  const sua = /-\s*(\d+)\s*$/.exec(genereDi(category).durata || '');
+  return Math.max(CFG.durMax, Math.min(360, sua ? Number(sua[1]) : 0));
 }
 
 // Intervallo "min-max" dal suggerimento di durata per categoria (default: intero range).
@@ -426,7 +432,8 @@ function durRange(guidance, category) {
   const h = (guidance.durata_hint || {})[category] || genereDi(category).durata;
   const m = /^(\d+)\s*-\s*(\d+)$/.exec(h || '');
   if (!m) return [CFG.durMin, CFG.durMax];
-  return [clampDur(m[1]), clampDur(m[2])];
+  const tetto = tettoDi(category);
+  return [clampDur(m[1], tetto), clampDur(m[2], tetto)];
 }
 
 // ---- Richieste al motore: prima il solo score (lo scrive il modello), poi il render dell'audio ----

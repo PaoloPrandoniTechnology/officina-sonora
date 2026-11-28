@@ -44,7 +44,7 @@ const ITALIANO = /\b(chitarra|basso|batteria|pianoforte|melodia|accordi?|modo|di
 const TONALITA = /\b[A-G](#|b)? (major|minor)\b/;
 
 test('stile: inglese, con bpm e tonalità, senza etichette né negazioni, per tutti i generi', () => {
-  assert.equal(CAT.categories.length, 41);
+  assert.equal(CAT.categories.length, 47);
   for (const c of CAT.categories) {
     for (const s of c.strumenti) assert.ok(c.en?.instruments?.[s], `${c.name}: manca la traduzione di "${s}"`);
     for (const v of c.varianti) {

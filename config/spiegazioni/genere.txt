@@ -199,3 +199,8 @@ world|mescolanza di musiche dal mondo
 民乐|tag cinese: musica per strumenti tradizionali
 民谣|tag cinese: folk
 流行|tag cinese: pop
+1960s psychedelic space rock|rock psichedelico spaziale degli anni Sessanta
+1970s atmospheric progressive rock|rock progressivo d’atmosfera degli anni Settanta
+cinematic atmospheric art rock|rock d’autore ampio, come da film
+italian pop ballad|canzone pop italiana lenta
+modern acoustic pop|pop moderno con strumenti acustici

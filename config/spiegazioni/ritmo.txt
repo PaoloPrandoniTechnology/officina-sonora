@@ -40,3 +40,9 @@ sustained tones|suoni tenuti a lungo
 swinging shuffle|ritmo ternario saltellante tipico del blues
 syncopated sixteenth note groove|sincopi fitte in sedicesimi, funky
 very slow|andamento molto lento
+broad steady mid slow groove|andamento ampio e regolare, medio lento
+hypnotic ostinato groove|ritmo ipnotico che si ripete
+slow spacious half time groove|ritmo lento e arioso a mezzo tempo
+slow steady beat|battito lento e regolare
+steady mid tempo beat|battito regolare a velocità media
+tom driven drums|batteria guidata dai tom

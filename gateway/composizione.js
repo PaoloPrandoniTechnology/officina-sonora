@@ -62,8 +62,8 @@ const NOMI = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 const sigla = (g, tonica) => NOMI[(tonica + g.semi) % 12] + g.tipo + (g.basso === null ? '' : `/${NOMI[(tonica + g.basso) % 12]}`);
 const accordiDi = (periodo, tonica) => periodo.map((b) => b.map((g, i) => ({ pos: i * 16, sigla: sigla(g, tonica), pcs: Abc.noteAccordo(NOMI[(tonica + g.semi) % 12] + g.tipo).note })));
 const scoreDi = (battute, tonalita, bpm) => Abc.scriviAbc({ bpm, metro: '4/4', tonalita, sezioni: [{ nome: 'verse', battute: battute.map((b) => ({ accordi: b.accordi.map(({ pos, sigla: s }) => ({ pos, sigla: s })), vocal: null, ins: b.ins })) }] });
-const BPM = { dritto: 116, swing: 108, sincopato: 100, ampio: 80, danza: 112 };
-const GIRO_PROVA = { dritto: 'i | bVI | bIII | bVII', swing: 'i7 | iv7 | iiø | V7', sincopato: 'i7 | IV7 | bVImaj7 | V7', ampio: 'i | bVI | iv | V', danza: 'i | bVII | bVI | V' };
+const BPM = { dritto: 116, swing: 108, sincopato: 100, ampio: 80, danza: 112, floydpsy: 96, floyd: 70, floydgil: 76 };
+const GIRO_PROVA = { dritto: 'i | bVI | bIII | bVII', swing: 'i7 | iv7 | iiø | V7', sincopato: 'i7 | IV7 | bVImaj7 | V7', ampio: 'i | bVI | iv | V', danza: 'i | bVII | bVI | V', floydpsy: 'i | i | bII | i', floyd: 'i7 | IV7 | i7 | IV7', floydgil: 'i | bVI | bIII | bVII' };
 
 function prova(campi, tipo) {
   const r = Base.casuale(7);
@@ -108,7 +108,7 @@ function provaForma(p, campi, genere) {
   materiale.forme.prova = Materiale.formaDi(campi.testo);
   const bpm = Math.round((cat.bpm[0] + cat.bpm[1]) / 2);
   // la durata è quella di tutta la forma: la prova ha una battuta per ogni battuta disegnata
-  const durata = (materiale.forme.prova.reduce((a, x) => a + x.battute, 0) * 240) / bpm;
+  const durata = (materiale.forme.prova.reduce((a, x) => a + (x.battute * Abc.unita(x.metro || '4/4')) / 32, 0) * 240) / bpm;
   const r = Estro.componi({ cat, bpm, tonalita: cat.tonalita[0], durata_s: durata, estro: cat.estro, seed: crypto.randomInt(1e9), materiale, formaForzata: 'prova', candidati: 4 });
   return { abc: r.abc, genere: scelto.etichetta };
 }

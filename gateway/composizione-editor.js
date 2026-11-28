@@ -91,8 +91,10 @@
 
   // ---------- forme ----------
   const SEZ = { gancio: 'Apertura', strofa: 'Strofa', pre: 'Pre-ritornello', rit: 'Ritornello', solo: 'Assolo', ponte: 'Ponte', finale: 'Finale' };
-  const leggiForma = (t) => String(t || '').split(/\s+/).filter(Boolean).map((x) => { const [ruolo, battute, priorita] = x.split(':'); return { ruolo, battute: Number(battute), priorita: Number(priorita) }; });
-  const scriviForma = (s) => s.map((x) => `${x.ruolo}:${x.battute}:${x.priorita}`).join(' ');
+  const leggiForma = (t) => String(t || '').split(/\s+/).filter(Boolean).map((x) => { const [ruolo, battute, priorita, metro] = x.split(':'); return { ruolo, battute: Number(battute), priorita: Number(priorita), ...(metro ? { metro } : {}) }; });
+  const scriviForma = (s) => s.map((x) => `${x.ruolo}:${x.battute}:${x.priorita}${x.metro ? `:${x.metro}` : ''}`).join(' ');
+  // quanto è lunga una battuta della sezione, in trentaduesimi
+  const lunghezzaSezione = (s) => ({ '6/8': 24, '7/4': 56 }[s.metro] || 32);
 
   // dal formato salvato al modello disegnabile
   function modelloDi(v) {
@@ -111,7 +113,7 @@
     return { testo: scriviForma(m.sezioni) };
   }
 
-  const modello = { NOTE, DURATE, MIN, MAX, GRADI, TIPI, SEZ, durataTesto, nomeNota, smonta, monta, nomeAccordo, noteAccordo, leggiAccordi, scriviAccordi, leggiRitmo, scriviRitmo, scriviGesti, leggiNote, scriviNote, inNote, inFigure, posa, leggiForma, scriviForma, modelloDi, campiDi };
+  const modello = { NOTE, DURATE, MIN, MAX, GRADI, TIPI, SEZ, durataTesto, nomeNota, smonta, monta, nomeAccordo, noteAccordo, leggiAccordi, scriviAccordi, leggiRitmo, scriviRitmo, scriviGesti, leggiNote, scriviNote, inNote, inFigure, posa, leggiForma, scriviForma, lunghezzaSezione, modelloDi, campiDi };
   if (typeof module !== 'undefined') module.exports = modello;
   if (!radice) return;
 
@@ -123,7 +125,7 @@
   // la mini timeline dell'elenco: { tipo, accordi?, figure?, sezioni? }
   function timeline(m, { tonica = 0, gesti = {} } = {}) {
     if (m.sezioni) {
-      return `<div class="tl tl-forma mini"><div class="tl-corsia">${m.sezioni.map((s) => blocco({ peso: s.battute, testo: SEZ[s.ruolo] || s.ruolo, sotto: `${s.battute} batt.${s.priorita ? ` · extra ${s.priorita}` : ''}`, classe: `ruolo-${s.ruolo}${s.priorita ? ' extra' : ''}`, etichetta: `${SEZ[s.ruolo] || s.ruolo}, ${s.battute} battute, ${s.priorita ? 'entra se la durata lo permette' : 'sempre presente'}` })).join('')}</div></div>`;
+      return `<div class="tl tl-forma mini"><div class="tl-corsia">${m.sezioni.map((s) => blocco({ peso: (s.battute * lunghezzaSezione(s)) / 32, testo: SEZ[s.ruolo] || s.ruolo, sotto: `${s.battute} batt.${s.metro ? ` in ${s.metro}` : ''}${s.priorita ? ` · extra ${s.priorita}` : ''}`, classe: `ruolo-${s.ruolo}${s.priorita ? ' extra' : ''}`, etichetta: `${SEZ[s.ruolo] || s.ruolo}, ${s.battute} battute, ${s.priorita ? 'entra se la durata lo permette' : 'sempre presente'}` })).join('')}</div></div>`;
     }
     const quante = Math.max(m.accordi ? m.accordi.length : 0, m.figure ? m.figure.length : 0);
     const colonne = Array.from({ length: quante }, (_, b) => {

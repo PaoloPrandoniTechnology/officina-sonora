@@ -11,7 +11,10 @@ const { casuale, tonica, profilo, somiglianza, peso, pesato, SCALE, DIESIS, BEMO
 const scegli = (r, v) => v[Math.floor(r() * v.length)];
 const mescola = (r, v) => { const resto = [...v]; return v.map(() => resto.splice(Math.floor(r() * resto.length), 1)[0]); };
 const BASSO = 55, ALTO = 84; // dopo la modulazione (massimo +2) si resta entro 55-86
-const FEEL = { rock: 'dritto', elettro: 'dritto', blues: 'swing', jazz: 'swing', funk: 'sincopato', cine: 'ampio', drone: 'ampio', folk: 'danza', balcanico: 'danza', flamenco: 'danza' };
+const FEEL = { rock: 'dritto', elettro: 'dritto', blues: 'swing', jazz: 'swing', funk: 'sincopato', cine: 'ampio', drone: 'ampio', folk: 'danza', balcanico: 'danza', flamenco: 'danza', 'floyd-psy': 'floydpsy', 'floyd-classico': 'floyd', 'floyd-gilmour': 'floydgil' };
+// battuta di una sezione in trentaduesimi, e quanto pesa rispetto a un 4/4
+const lunghezzaDi = (x) => (x.metro ? Abc.unita(x.metro) : 32);
+const pesoDi = (x) => lunghezzaDi(x) / 32;
 
 // Il materiale (accordi, motivi, assoli, richiami, forme) sta in materiale.js e si modifica dalla dashboard
 let serie = null;
@@ -24,15 +27,15 @@ const CENTRI = { gancio: 69, strofa: 67, pre: 70, rit: 73, solo: 73, ponte: 68, 
 
 function componiForma(tutte, totale) {
   const prese = new Set(tutte.filter((x) => x.priorita === 0));
-  const lunghezza = () => [...prese].reduce((a, x) => a + x.battute, 0);
-  for (const x of [...tutte].sort((a, b) => a.priorita - b.priorita)) if (!prese.has(x) && lunghezza() + x.battute <= totale + 2) prese.add(x);
+  const lunghezza = () => [...prese].reduce((a, x) => a + x.battute * pesoDi(x), 0);
+  for (const x of [...tutte].sort((a, b) => a.priorita - b.priorita)) if (!prese.has(x) && lunghezza() + x.battute * pesoDi(x) <= totale + 2) prese.add(x);
   const piano = tutte.filter((x) => prese.has(x)).map((x) => ({ ...x }));
   // brani lunghi: un altro assolo e un altro ritornello prima del finale
   let resto = totale - lunghezza();
   for (let i = 0; resto >= 8; i++, resto -= 8) piano.splice(piano.length - 1, 0, { ruolo: i % 2 ? 'rit' : 'solo', battute: 8 });
   // brani brevi: si accorciano le sezioni, partendo dal fondo
-  for (let i = piano.length - 2; i >= 1 && resto <= -4; i--) if (piano[i].battute === 8) { piano[i].battute = 4; resto += 4; }
-  piano[piano.length - 1].battute = Math.max(2, piano[piano.length - 1].battute + resto);
+  for (let i = piano.length - 2; i >= 1 && resto <= -4; i--) if (piano[i].battute === 8 || piano[i].battute === 16) { const meno = piano[i].battute / 2; piano[i].battute -= meno; resto += meno * pesoDi(piano[i]); }
+  piano[piano.length - 1].battute = Math.max(2, Math.round(piano[piano.length - 1].battute + resto));
   return piano;
 }
 
@@ -49,13 +52,15 @@ function formaScelta(sezioni, totale) {
   });
 }
 
-function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { nomeForma, idCameo, mat }) {
+function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2, metri }, { nomeForma, idCameo, mat }) {
   const t = tonica(tonalita);
   const p = profilo(cat, t);
   const pieno = estro >= 2;
   const modoM = t.minore ? 'm' : 'M';
+  // gli stili Floyd lavorano per atmosfera: armonia ferma, niente colpi di scena, l'apertura che ritorna
+  const floyd = p.stile.startsWith('floyd');
   const scala = p.stile === 'flamenco' ? SCALE.frigiaDominante : p.stile === 'balcanico' ? (t.minore ? SCALE.armonica : SCALE.frigiaDominante)
-    : t.minore ? (p.stile === 'funk' ? SCALE.dorico : SCALE.minore) : SCALE.maggiore;
+    : t.minore ? (p.stile === 'funk' || p.stile === 'floyd-classico' || p.stile === 'floyd-psy' ? SCALE.dorico : SCALE.minore) : SCALE.maggiore;
   const nomiAccordi = /b|^(F|Dm|Gm|Cm|Fm)$/.test(t.sigla) ? BEMOLLI : DIESIS;
   const nome = (semi) => ([1, 3, 8, 10].includes(semi) ? BEMOLLI : nomiAccordi)[(t.pc + semi) % 12];
   const accordo = ({ semi, tipo, basso }, pos = 0) => ({
@@ -67,7 +72,9 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
   const tonicaFinale = { semi: 0, tipo: p.stile === 'flamenco' || !t.minore ? '' : 'm', basso: null };
 
   const totale = Math.max(8, Math.round((durata_s * bpm) / 240));
-  const piano = sezioni ? formaScelta(sezioni, totale) : componiForma(mat.forme[nomeForma], totale);
+  const forma = sezioni ? null : mat.forme[nomeForma];
+  // «Cambi di metro» spento: la forma si suona tutta in 4/4
+  const piano = sezioni ? formaScelta(sezioni, totale) : componiForma(metri === false ? forma.map(({ metro, ...x }) => x) : forma, totale);
 
   // armonia: un periodo per ruolo, lo stesso a ogni ritorno
   const mio = mat.armonia[p.stile][modoM];
@@ -76,7 +83,7 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
   periodi.solo = r() < 0.5 ? periodi.strofa : periodi.rit;
 
   const ultimoRit = piano.map((x) => x.ruolo).lastIndexOf('rit');
-  const sale = pieno && ultimoRit > 0 && r() < 0.35 ? scegli(r, [1, 2]) : 0;
+  const sale = !floyd && pieno && ultimoRit > 0 && r() < 0.35 ? scegli(r, [1, 2]) : 0;
 
   // richiamo: il tema è scelto a monte; sta in apertura o in chiusura, dove non spezza il discorso
   let cameo = null;
@@ -88,7 +95,10 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
 
   // motivi: ritmo scritto a mano, gesti propri del brano
   const [a, b, h, h2, d, e] = mescola(r, mat.motivi[FEEL[p.stile]]).map((testo) => M.motivo(r, testo));
-  const cadenze = mescola(r, mat.cadenze).map((testo) => M.motivo(r, testo));
+  const cadenze = mescola(r, mat.cadenzeDi?.[FEEL[p.stile]] || mat.cadenze).map((testo) => M.motivo(r, testo));
+  const licks = mat.lickDi?.[FEEL[p.stile]] || mat.lick;
+  // per l'assolo che si infittisce: dalle frasi più rade alle più fitte
+  const perDensita = [...licks].sort((x, y) => x[1].length - y[1].length);
   const FRASI = {
     strofa: [a, b, a, cadenze[0]], pre: [b, cadenze[1]], rit: [h, h2, h, cadenze[2]], ponte: [d, d, e, cadenze[3]],
     gancio: [null, h], finale: [h, cadenze[2]], solo: [],
@@ -99,7 +109,9 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
   const trovate = new Set();
   const usate = new Set();
 
-  const scoreSezioni = piano.map(({ ruolo, battute: quante }, s) => {
+  const scoreSezioni = piano.map(({ ruolo, battute: quante, metro }, s) => {
+    const lunghezza = metro ? Abc.unita(metro) : 32;
+    const mezza = M.appoggio(lunghezza);
     const volta = (volte[ruolo] = (volte[ruolo] || 0) + 1) - 1;
     const centro = CENTRI[ruolo] + (ruolo === 'solo' ? volta * 2 : 0);
     const ultimaSezione = s === piano.length - 1;
@@ -109,14 +121,14 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
     const parti = quante < periodo.length && (ruolo === 'rit' || ruolo === 'strofa') ? periodo.slice(periodo.length - quante) : periodo;
     const gradi = Array.from({ length: quante }, (_, i) => parti[i % parti.length]);
     // al ritorno del ritornello la penultima battuta si arricchisce di una dominante verso l'ultima
-    if (ruolo === 'rit' && volta && quante >= 4) {
+    if (!floyd && ruolo === 'rit' && volta && quante >= 4) {
       const meta = gradi[quante - 1][0];
       gradi[quante - 2] = [gradi[quante - 2][0], { semi: (meta.semi + 7) % 12, tipo: '7', basso: null }];
       trovate.add('riarmonizzazione');
     }
     if (ruolo === 'pre') gradi[quante - 1] = [gradi[quante - 1][0].semi === 7 ? gradi[quante - 1][0] : gradi[quante - 1][0], ...gradi[quante - 1].slice(1)];
-    if (ultimaSezione) { gradi[quante - 1] = [tonicaFinale]; if (quante >= 2 && ruolo === 'finale') gradi[quante - 2] = [dom]; }
-    const accordi = gradi.map((g) => g.slice(0, 2).map((x, i) => accordo(x, i * 16)));
+    if (ultimaSezione) { gradi[quante - 1] = [tonicaFinale]; if (!floyd && quante >= 2 && ruolo === 'finale') gradi[quante - 2] = [dom]; }
+    const accordi = gradi.map((g) => g.slice(0, 2).map((x, i) => accordo(x, i * mezza)));
 
     const melodia = Array(quante).fill(null);
     const passi = Math.ceil(quante / 2);
@@ -132,7 +144,10 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
         if (finale) m = cadenze[4];
         else if (u % 4 === 2) m = h; // a metà l'assolo cita il gancio
         else {
-          const [x, y] = [scegli(r, mat.lick), scegli(r, mat.lick)];
+          const meta2 = Math.max(1, Math.ceil(perDensita.length / 2));
+          const da2 = Math.floor((u / passi) * (perDensita.length - meta2 + 1));
+          const scorta = floyd ? perDensita.slice(da2, da2 + meta2) : licks;
+          const [x, y] = [scegli(r, scorta), scegli(r, scorta)];
           const note = M.leggiMotivo(`${x[0]} | ${y[0]}`);
           const gesti = [...x[1], ...y[1]];
           m = { testo: x[0] + y[0], note, gesti: note.map((_, i) => gesti[i] || 'p'), verso: note.map(() => (r() < 0.5 ? 1 : -1)) };
@@ -143,10 +158,10 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
         m = finale && lista.length > 2 ? lista.at(-1) : lista[u % lista.length];
         // la strofa che ritorna cambia la risposta
         if (ruolo === 'strofa' && volta && u === 1) m = e;
-        if (ruolo === 'gancio') m = u === 0 && passi > 1 ? null : h;
+        if (ruolo === 'gancio') m = u < (floyd ? Math.floor(passi / 2) : 1) && passi > 1 ? null : h;
       }
       if (!m) continue;
-      const chiave = `${m.testo}|${qui.flat().map((x) => x.sigla).join()}|${finale}`;
+      const chiave = `${m.testo}|${qui.flat().map((x) => x.sigla).join()}|${finale}${metro || ''}`;
       const nota = memoria.get(chiave);
       if (nota && nota.volte < 2 && ruolo !== 'solo') {
         nota.volte++;
@@ -154,9 +169,9 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
         ultima = [...nota.battute.flat()].reverse().find((n) => n.midi !== null)?.midi ?? ultima;
       } else {
         const salita = ruolo === 'rit' || ruolo === 'solo' ? 9 : ruolo === 'pre' ? 8 : 6;
-        const arco = ruolo === 'solo' ? Math.round((u / passi) * 6) - 2 : (u === 2 ? 2 : 0);
-        const arrivi = M.scheletro(r, { battute: qui, centro: centro + arco, basso: BASSO, alto: ALTO, daNota: ultima, cadenza, salita });
-        const righe = M.frase({ battute: qui, m, arrivi, scala, tonica: t.pc, basso: BASSO, alto: ALTO });
+        const arco = ruolo === 'solo' ? Math.round((u / passi) * (floyd ? 12 : 6)) - (floyd ? 4 : 2) : (u === 2 ? 2 : 0);
+        const arrivi = M.scheletro(r, { battute: qui, centro: centro + arco, basso: BASSO, alto: ALTO, daNota: ultima, cadenza, salita, lunghezza });
+        const righe = M.frase({ battute: qui, m: metro ? M.adatta(m, lunghezza) : m, arrivi, scala, tonica: t.pc, basso: BASSO, alto: ALTO, lunghezza });
         righe.forEach((x, i) => { melodia[da + i] = x; });
         memoria.set(chiave, { volte: 1, battute: righe });
         ultima = arrivi.at(-1);
@@ -164,10 +179,10 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
       if ((ruolo === 'rit' || ruolo === 'finale') && m === h) usate.add(M.leggiMotivo(h.testo.split('|')[0]).map((x) => (x.pausa ? -x.durata : x.durata)).join());
     }
 
-    let battute = accordi.map((ac, i) => ({ accordi: ac.map(({ pos, sigla }) => ({ pos, sigla })), vocal: null, ins: melodia[i] }));
+    let battute = accordi.map((ac, i) => ({ accordi: ac.map(({ pos, sigla }) => ({ pos, sigla })), vocal: null, ins: melodia[i], ...(metro ? { lunghezza, mezza } : {}) }));
     if (ultimaSezione) {
       const midi = M.scalaDi(scala, t.pc, accordi[quante - 1][0], BASSO, ALTO).filter((x) => x % 12 === t.pc).reduce((x, y) => (Math.abs(y - ultima) < Math.abs(x - ultima) ? y : x));
-      battute[quante - 1].ins = [{ midi, durata: 32 }];
+      battute[quante - 1].ins = [{ midi, durata: lunghezza }];
     }
 
     // il richiamo sostituisce le battute della sezione scelta, trasportato nella tonalità o nella sua relativa
@@ -184,8 +199,17 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2 }, { no
       });
       cameo.battute = [inizio, inizio + c.note.length];
     }
-    return { nome: SEZIONE[ruolo], battute };
+    return { nome: SEZIONE[ruolo], ...(metro ? { metro } : {}), battute };
   });
+
+  // richiamo interno: il tema dell'apertura torna prima dell'accordo finale
+  if (floyd && !sezioni && cameo?.i !== piano.length - 1) {
+    const tema = scoreSezioni[0].battute.filter((b) => b.ins).slice(0, Math.min(4, scoreSezioni.at(-1).battute.length - 1));
+    if (scoreSezioni.length > 1 && tema.length) {
+      tema.forEach((b, i) => { scoreSezioni.at(-1).battute[i] = JSON.parse(JSON.stringify(b)); });
+      trovate.add('richiamo');
+    }
+  }
 
   if (cameo) trovate.add('cameo');
   const tutte = scoreSezioni.flatMap((x) => x.battute);
@@ -231,10 +255,11 @@ function revisiona(c, precedenti = []) {
   let accordoOra = null;
   for (const b of battute) {
     let pos = 0;
+    const forte = b.mezza || 16;
     for (const e of b.ins || []) {
       const cambio = [...(b.accordi || [])].reverse().find((a) => a.pos <= pos);
       if (cambio) accordoOra = Abc.noteAccordo(cambio.sigla).note;
-      if (e.midi !== null) note.push({ midi: e.midi, forte: pos % 16 === 0, dentro: accordoOra.includes(e.midi % 12) });
+      if (e.midi !== null) note.push({ midi: e.midi, forte: pos % forte === 0, dentro: accordoOra.includes(e.midi % 12) });
       pos += e.durata;
     }
     if (!b.ins) accordoOra = Abc.noteAccordo(b.accordi[0].sigla).note;

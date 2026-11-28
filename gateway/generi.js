@@ -7,7 +7,7 @@ const { scriviAtomico } = require('./disco');
 const BASE = path.join(__dirname, '..');
 const ADATTATORI = 'E:\\MusicAI\\YuE2 Studio\\data\\adapters';
 
-const CARATTERI = { drone: 'Quiete e bordoni', cine: 'Cinematico', folk: 'Folk', rock: 'Rock', blues: 'Blues', jazz: 'Jazz', funk: 'Funk e groove', elettro: 'Elettronica', balcanico: 'Balcanico', flamenco: 'Flamenco' };
+const CARATTERI = { drone: 'Quiete e bordoni', cine: 'Cinematico', folk: 'Folk', rock: 'Rock', blues: 'Blues', jazz: 'Jazz', funk: 'Funk e groove', elettro: 'Elettronica', balcanico: 'Balcanico', flamenco: 'Flamenco', 'floyd-psy': 'Floyd psichedelico', 'floyd-classico': 'Floyd classico', 'floyd-gilmour': 'Floyd Gilmour' };
 const VOCI = { strumentale: 'Strumentale', vocalizzi: 'Vocalizzi senza parole', testo: 'Testo cantato' };
 const TIMBRI = { femminile: 'Voce femminile', maschile: 'Voce maschile', duetto: 'Duetto', coro: 'Voce e coro' };
 const MODI_TESTI = { auto: 'Automatico', approvazione: 'Automatico con approvazione', miei: 'Solo parole mie' };

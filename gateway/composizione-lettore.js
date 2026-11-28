@@ -60,7 +60,9 @@
     const b = ev.battute[n];
     const quota = Math.max(0, Math.min(0.9999, (t - b.t) / b.durata));
     const dentro = (x) => t >= x.t - 1e-6 && t < x.t + x.durata - 1e-6;
-    return { battuta: n, quota, battito: Math.floor(quota * b.battiti), nota: ev.note.findIndex(dentro), accordo: ev.accordi.findIndex(dentro) };
+    // sull'ultimissimo istante resta acceso l'ultimo accordo
+    const ac = ev.accordi.findIndex(dentro);
+    return { battuta: n, quota, battito: Math.floor(quota * b.battiti), nota: ev.note.findIndex(dentro), accordo: ac < 0 && t >= ev.totale - 1e-3 ? ev.accordi.length - 1 : ac };
   }
 
   // I tasti da accendere: la melodia, e l'accordo come lo suona il sintetizzatore (basso e note)

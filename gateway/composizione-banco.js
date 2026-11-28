@@ -36,6 +36,7 @@ window.BancoComposizione = function (app) {
     Movimento: 'Come questa nota si muove rispetto alle altre quando il compositore le sceglie.',
     Colore: 'Piccoli accenti espressivi.',
     Battute: 'Quanto è lunga la sezione.',
+    Metro: 'Come si conta la battuta: 4/4 è il normale, 6/8 dondola, 7/4 zoppica di proposito. Apertura e finale restano in 4/4.',
     Quando: '«Sempre presente» c’è in ogni brano; le «extra» entrano solo se il brano è abbastanza lungo.',
   };
 
@@ -56,7 +57,14 @@ window.BancoComposizione = function (app) {
     let mossaUtente = 0;
 
     const battute = () => (stato.m.sezioni ? stato.m.sezioni.reduce((a, s) => a + s.battute, 0) : (stato.m.note || stato.m.accordi).length);
-    const unita = () => battute() * 32;
+    const lunga = (s) => s.battute * E.lunghezzaSezione(s);
+    const unita = () => (stato.m.sezioni ? stato.m.sezioni.reduce((a, s) => a + lunga(s), 0) : battute() * 32);
+    // [inizio, lunghezza] di ogni battuta: nelle forme dipende dal metro della sezione
+    const barre = () => {
+      if (!stato.m.sezioni) return Array.from({ length: battute() }, (_, b) => [b * 32, 32]);
+      let da = 0;
+      return stato.m.sezioni.flatMap((s) => Array.from({ length: s.battute }, () => { const l = E.lunghezzaSezione(s); da += l; return [da - l, l]; }));
+    };
     const tonica = () => (tipo === 'armonia' && stato.meta.modo === 'm' ? 9 : 0);
     const voce = () => {
       const m = stato.m;
@@ -110,7 +118,7 @@ window.BancoComposizione = function (app) {
       const pos = (u) => (u * p).toFixed(2);
       // righello: numeri di battuta e battiti
       const ogni = 32 * p < 34 ? 4 : 1;
-      const righello = Array.from({ length: battute() }, (_, b) => `<span style="left:${pos(b * 32)}px;width:${pos(32)}px">${b % ogni === 0 ? b + 1 : ''}</span>`).join('');
+      const righello = barre().map(([da, l], b) => `<span style="left:${pos(da)}px;width:${pos(l)}px">${b % ogni === 0 ? b + 1 : ''}</span>`).join('');
       let corsie = '';
       if (conAccordi) {
         corsie += `<div class="bn-accordi">${stato.m.accordi.map((bar, b) => bar.map((a, k) => {
@@ -131,9 +139,9 @@ window.BancoComposizione = function (app) {
       if (stato.m.sezioni) {
         let da = 0;
         corsie += `<div class="bn-sezioni">${stato.m.sezioni.map((s, i) => {
-          const x = da; da += s.battute * 32;
+          const x = da; da += lunga(s);
           const finale = i === stato.m.sezioni.length - 1;
-          return `<div class="bn-sezione ruolo-${s.ruolo}${s.priorita ? ' extra' : ''}" data-s="${i}" tabindex="0" role="button" aria-pressed="${sel.c === 's' && sel.i === i}" aria-label="${esc(E.SEZ[s.ruolo])}, ${s.battute} battute" style="left:${pos(x)}px;width:${pos(s.battute * 32)}px"><b>${esc(E.SEZ[s.ruolo])}</b><span>${s.battute} batt.</span><span>${s.priorita ? `extra ${s.priorita}` : 'sempre'}</span>${finale ? '' : '<i data-maniglia></i>'}</div>`;
+          return `<div class="bn-sezione ruolo-${s.ruolo}${s.priorita ? ' extra' : ''}" data-s="${i}" tabindex="0" role="button" aria-pressed="${sel.c === 's' && sel.i === i}" aria-label="${esc(E.SEZ[s.ruolo])}, ${s.battute} battute" style="left:${pos(x)}px;width:${pos(lunga(s))}px"><b>${esc(E.SEZ[s.ruolo])}</b><span>${s.battute} batt.${s.metro ? ` in ${s.metro}` : ''}</span><span>${s.priorita ? `extra ${s.priorita}` : 'sempre'}</span>${finale ? '' : '<i data-maniglia></i>'}</div>`;
         }).join('')}</div>`;
       }
       const etichette = conNote ? `<div class="bn-etichette" style="width:${ETICHETTE}px"><div class="bn-angolo"></div>${conAccordi ? '<div class="bn-nome-corsia">Accordi</div>' : ''}${righe.map((r) => `<div class="bn-etichetta${tipo === 'richiamo' && NERI.has(r % 12) ? ' nera' : ''}" data-r="${r}" style="height:${RIGA}px"${tipo === 'assolo' ? ` data-tip="${esc(GESTI[r].join(': '))}"` : ''}>${tipo === 'richiamo' ? E.nomeNota(r) : tipo === 'assolo' ? GESTI[r][0] : 'Ritmo'}</div>`).join('')}</div>` : '';
@@ -143,8 +151,8 @@ window.BancoComposizione = function (app) {
     function mostraCursore(u) {
       const testa = foglio.querySelector('.bn-testa');
       if (testa) testa.style.left = u * px() + 'px';
-      const b = Math.min(battute() - 1, Math.floor(u / 32));
-      q('#bnPosizione').textContent = `Battuta ${b + 1} · battito ${Math.min(4, Math.floor((u - b * 32) / 8) + 1)}`;
+      const tutte = barre(), b = Math.max(0, tutte.findLastIndex(([da]) => da <= u)), [da, l] = tutte[b];
+      q('#bnPosizione').textContent = `Battuta ${b + 1} · battito ${Math.min(Math.ceil(l / 8), Math.floor((u - da) / 8) + 1)}`;
     }
 
     // un gruppo di pulsanti: [chiave, etichetta, spiegazione, disattivato]
@@ -158,9 +166,9 @@ window.BancoComposizione = function (app) {
       if (tipo === 'armonia') { parti.push(tasti('Stile', 'm-stile', stili, x.stile), tasti('Parte', 'm-ruolo', Object.entries(d.ruoli), x.ruolo)); riassunto.push(nomeStile(x.stile), d.ruoli[x.ruolo]); }
       if (conAccordi) { parti.push(tasti('Modo', 'm-modo', MODI, x.modo)); riassunto.push(x.modo === 'm' ? 'Minore' : 'Maggiore'); }
       if (tipo === 'motivo') { parti.push(tasti('Andamento', 'm-andamento', Object.entries(d.andamenti), x.andamento)); riassunto.push(d.andamenti[x.andamento]); }
+      if (tipo === 'cadenza' || tipo === 'assolo') { parti.push(tasti('Andamento', 'm-andamento', [['', 'Tutti gli altri'], ...Object.entries(d.andamenti).filter(([k]) => k.startsWith('floyd'))], x.andamento || '')); riassunto.push(x.andamento ? d.andamenti[x.andamento] : 'tutti gli altri stili'); }
       if (tipo === 'richiamo' || tipo === 'forma') { parti.push(tasti('Stili (anche più di uno)', 'm-stili', stili, x.stili)); riassunto.push(x.stili.map(nomeStile).join(', ') || 'nessuno stile'); }
-      if (!parti.length) { parti.push('<p class="muted">Vale per tutti gli stili: non c’è niente da scegliere.</p>'); riassunto.push('tutti gli stili'); }
-      const usati = d.stili.filter((s) => (tipo === 'armonia' ? s.id === x.stile : tipo === 'motivo' ? s.andamento === x.andamento : tipo === 'richiamo' || tipo === 'forma' ? x.stili.includes(s.id) : true)).flatMap((s) => s.generi.map((g) => g.etichetta));
+      const usati = d.stili.filter((s) => (tipo === 'armonia' ? s.id === x.stile : tipo === 'motivo' ? s.andamento === x.andamento : tipo === 'richiamo' || tipo === 'forma' ? x.stili.includes(s.id) : x.andamento ? s.andamento === x.andamento : !s.andamento.startsWith('floyd'))).flatMap((s) => s.generi.map((g) => g.etichetta));
       parti.push(`<p class="muted cm-generi">Si sentirà in: ${esc([...new Set(usati)].join(', ') || 'nessun genere')}.</p>`);
       q('#bnRiassunto').textContent = `Dove si usa: ${riassunto.join(' · ')}`;
       q('#cmDove').innerHTML = parti.join('');
@@ -203,6 +211,7 @@ window.BancoComposizione = function (app) {
       return `<p class="cm-scelta">Sezione ${i + 1} di ${sez.length}: <b>${esc(E.SEZ[x.ruolo])}</b></p>`
         + (finale ? '<p class="muted cm-spiega">Il finale chiude sempre il brano: si può cambiare solo la sua lunghezza.</p>' : tasti('Tipo', 's-ruolo', Object.entries(E.SEZ).filter(([k]) => k !== 'finale'), x.ruolo))
         + tasti('Battute', 's-battute', [2, 4, 6, 8, 12, 16].map((n) => [n, String(n)]), x.battute)
+        + (finale || x.ruolo === 'gancio' ? '' : tasti('Metro', 's-metro', [['', '4/4'], ['6/8', '6/8'], ['7/4', '7/4']], x.metro || ''))
         + (finale ? '' : tasti('Quando', 's-priorita', [[0, 'Sempre presente'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [n, `extra ${n}`, 'Entra se la durata lo permette: prima le extra col numero più basso'])], x.priorita)
           + tasti('Ordine', 's-fai', [['prima', '◀ Prima', '', i === 0], ['dopo', 'Dopo ▶', '', i >= sez.length - 2], ['meno', 'Togli', '', sez.length <= 3]], []));
     }
@@ -315,7 +324,8 @@ window.BancoComposizione = function (app) {
       },
       s: (campo, v) => {
         const sez = stato.m.sezioni, i = sel.i;
-        if (campo === 'ruolo') sez[i].ruolo = v;
+        if (campo === 'ruolo') { sez[i].ruolo = v; if (v === 'gancio') delete sez[i].metro; }
+        else if (campo === 'metro') { if (v) sez[i].metro = v; else delete sez[i].metro; }
         else if (campo !== 'fai') sez[i][campo] = Number(v);
         else if (v === 'meno') sez.splice(i, 1);
         else { const j = i + (v === 'prima' ? -1 : 1); [sez[i], sez[j]] = [sez[j], sez[i]]; sel = { c: 's', i: j }; }
@@ -396,7 +406,7 @@ window.BancoComposizione = function (app) {
       if (i >= 0) q(`[data-n="${b}:${i}"]`)?.classList.add('suona');
       if (stato.m.sezioni) {
         let da = 0;
-        const s = stato.m.sezioni.findIndex((x) => { da += x.battute * 32; return punto < da; });
+        const s = stato.m.sezioni.findIndex((x) => { da += lunga(x); return punto < da; });
         q(`[data-s="${s}"]`)?.classList.add('suona');
       }
     }
@@ -478,14 +488,14 @@ window.BancoComposizione = function (app) {
         sposta(stato.m.note, t.da, { d: Math.max(t.minimo || Math.min(griglia, n.d), Math.min(32 - n.pos, fine - n.pos)) });
       } else if (t.modo === 'durata') {
         const s = stato.m.sezioni[t.i];
-        s.battute = Math.max(2, Math.min(16, aggancia(s.battute + (e.clientX - t.x) / (32 * px()), 2)));
+        s.battute = Math.max(2, Math.min(16, aggancia(s.battute + (e.clientX - t.x) / (E.lunghezzaSezione(s) * px()), 2)));
       } else if (t.modo === 'sezione') {
         // la sezione va dove si trova il puntatore; il finale resta in coda
         const sez = stato.m.sezioni;
         if (t.i === sez.length - 1) return;
         const u = unitaSotto(e);
         let da = 0, j = 0;
-        while (j < sez.length - 2 && u > da + sez[j].battute * 32) { da += sez[j].battute * 32; j++; }
+        while (j < sez.length - 2 && u > da + lunga(sez[j])) { da += lunga(sez[j]); j++; }
         sez.splice(j, 0, ...sez.splice(t.i, 1));
         sel = { c: 's', i: j };
       }

@@ -4,8 +4,9 @@ const Abc = typeof ScoreAbc !== 'undefined' ? ScoreAbc : require('./abc.js');
 const A = typeof Armonia !== 'undefined' ? Armonia : require('./armonia.js');
 const M = typeof Melodia !== 'undefined' ? Melodia : require('./melodia.js');
 
-const STILI = { rock: 'Rock', blues: 'Blues', jazz: 'Jazz', funk: 'Funk e groove', elettro: 'Elettronica', cine: 'Cinematico', folk: 'Folk', balcanico: 'Balcanico', flamenco: 'Flamenco' };
-const ANDAMENTI = { dritto: 'Dritto (rock, elettronica)', swing: 'Swing (blues, jazz)', sincopato: 'Sincopato (funk)', ampio: 'Ampio (cinematico)', danza: 'Danza (folk, balcanico, flamenco)' };
+const STILI = { rock: 'Rock', blues: 'Blues', jazz: 'Jazz', funk: 'Funk e groove', elettro: 'Elettronica', cine: 'Cinematico', folk: 'Folk', balcanico: 'Balcanico', flamenco: 'Flamenco', 'floyd-psy': 'Floyd psichedelico', 'floyd-classico': 'Floyd classico', 'floyd-gilmour': 'Floyd Gilmour' };
+const ANDAMENTI = { dritto: 'Dritto (rock, elettronica)', swing: 'Swing (blues, jazz)', sincopato: 'Sincopato (funk)', ampio: 'Ampio (cinematico)', danza: 'Danza (folk, balcanico, flamenco)', floydpsy: 'Ostinato (Floyd psichedelico)', floyd: 'Disteso (Floyd classico)', floydgil: 'Arioso (Floyd Gilmour)' };
+const METRI = ['6/8', '7/4'];
 const RUOLI = { strofa: 'Strofa', pre: 'Pre-ritornello', rit: 'Ritornello', ponte: 'Ponte' };
 const SEZIONI = ['gancio', 'strofa', 'pre', 'rit', 'solo', 'ponte', 'finale'];
 const GESTI = { x: 'nota d’arrivo o pausa', p: 'passaggio', n: 'volta', a: 'arpeggio', s: 'salto', c: 'cromatica d’approccio', r: 'ribattuta' };
@@ -27,6 +28,19 @@ const RICHIAMI = {
   habanera: ["Habanera dalla Carmen (Bizet)", "m", "i | V7", "Do5:6 Si4:2 Sib4:8 Sib4:8 Sib4:8 | La4:6 Lab4:2 Sol4:8 Sol4:8 Sol4:8", "blues jazz funk flamenco"],
   cancan: ["Can-can (Offenbach)", "M", "I | V7 | V7 | I", "Do4:16 Re4:4 Fa4:4 Mi4:4 Re4:4 | Sol4:8 Sol4:8 Sol4:4 La4:4 Mi4:4 Fa4:4 | Re4:8 Re4:8 Re4:4 Fa4:4 Mi4:4 Re4:4 | Do4:4 Do5:4 Si4:4 La4:4 Sol4:4 Fa4:4 Mi4:4 Re4:4", "balcanico"],
   scarborough: ["Scarborough Fair (tradizionale)", "m", "i | bVII | i", "Do4:16 Do4:8 Sol4:8 | Sol4:16 Re4:8 Mib4:4 Re4:4 | Do4:32", "blues folk"],
+  // motivi originali degli stili Floyd (nessuna citazione)
+  orbita: ["Orbita (motivo originale)", "m", "i | bII", "Sol4:8 Lab4:8 Sol4:16 | Fa4:8 Lab4:8 Reb4:16", "floyd-psy"],
+  segnale: ["Segnale (motivo originale)", "m", "i | i", "Do5:4 -:4 Do5:4 -:4 Sib4:16 | -:8 La4:4 Sol4:4 Mib4:16", "floyd-psy"],
+  spirale: ["Spirale (motivo originale)", "m", "i | bVII", "Do4:8 Re4:8 Mib4:8 Fa#4:8 | Fa4:16 Re4:16", "floyd-psy"],
+  eclisse: ["Fase lunare (motivo originale)", "M", "I | bVII", "Mi4:16 Sol4:8 Si4:8 | Sib4:24 Fa4:8", "floyd-psy"],
+  riva: ["Riva lontana (motivo originale)", "m", "i | IV", "-:8 Re4:8 Sol4:16 | La4:24 Mi4:8", "floyd-classico"],
+  orologio: ["Ore ferme (motivo originale)", "m", "i | bVI", "Sol4:12 Fa4:4 Mib4:16 | Do4:16 Sol3:16", "floyd-classico"],
+  stanza: ["Stanza vuota (motivo originale)", "m", "bVII | i", "Fa4:16 Re4:8 Fa4:8 | Mib4:32", "floyd-classico"],
+  marea: ["Marea (motivo originale)", "M", "I | IV", "Re4:8 Mi4:8 Si4:16 | La4:24 Fa4:8", "floyd-classico"],
+  campo: ["Campo aperto (motivo originale)", "m", "i | bVI", "Do4:8 Sol4:24 | Lab4:16 Mib4:16", "floyd-gilmour"],
+  corrente: ["Corrente (motivo originale)", "m", "iv | i", "Fa4:12 Sol4:4 Do5:16 | Sib4:8 Sol4:24", "floyd-gilmour"],
+  alba: ["Prima luce (motivo originale)", "M", "I | V", "Sol4:16 Do5:16 | Si4:24 Re4:8", "floyd-gilmour"],
+  ritorno: ["Ritorno a casa (motivo originale)", "M", "IV | I", "La4:8 Do5:8 Fa4:16 | Mi4:32", "floyd-gilmour"],
 };
 
 const FORME = {
@@ -34,6 +48,21 @@ const FORME = {
   arena: ['Arena', 'gancio:4:0 strofa:8:0 rit:8:0 strofa:8:3 rit:8:4 ponte:8:2 solo:8:1 rit:8:5 finale:4:0', 'rock funk elettro cine folk balcanico flamenco blues'],
   viaggio: ['Viaggio', 'gancio:4:0 rit:8:0 strofa:8:0 pre:4:3 rit:8:2 solo:8:1 ponte:8:4 rit:8:5 finale:4:0', 'rock funk elettro cine folk balcanico flamenco'],
   jam: ['Jam', 'gancio:4:0 strofa:8:0 strofa:8:2 solo:8:0 solo:8:4 ponte:8:1 strofa:8:3 finale:4:0', 'jazz blues'],
+  // psichedelico: tema, deserto, crescendo, ritorno
+  deriva: ['Deriva', 'gancio:8:0 strofa:8:0 solo:16:0 ponte:8:0 solo:8:2 strofa:8:1 rit:8:3 ponte:8:4 finale:8:0', 'floyd-psy'],
+  rituale: ['Rituale', 'gancio:12:0 strofa:16:0 ponte:8:1:6/8 solo:16:0:6/8 rit:8:0 solo:8:2 strofa:8:3 finale:8:0', 'floyd-psy'],
+  meccanismo: ['Meccanismo', 'gancio:8:0 strofa:8:0 pre:4:3 rit:8:0 solo:8:0:7/4 ponte:8:2 solo:8:1:7/4 strofa:8:4 rit:8:5 finale:4:0', 'floyd-psy'],
+  nebulosa: ['Nebulosa', 'gancio:16:0 ponte:16:0 solo:16:0 strofa:8:1 solo:16:2 rit:8:3 finale:12:0', 'floyd-psy'],
+  // classico: apertura lunga, strofe larghe, assoli che crescono
+  traversata: ['Traversata', 'gancio:12:0 strofa:16:0 pre:4:3 rit:8:0 solo:16:0 strofa:8:2 rit:8:4 solo:16:1 finale:8:0', 'floyd-classico'],
+  suite: ['Suite in parti', 'gancio:16:0 solo:8:0 strofa:8:0 ponte:8:2:6/8 solo:16:0:6/8 rit:8:0 ponte:8:4 solo:16:1 strofa:8:3 finale:8:0', 'floyd-classico'],
+  ingranaggi: ['Ingranaggi', 'gancio:8:0 strofa:8:0:7/4 strofa:8:3:7/4 rit:8:0 solo:16:0 ponte:8:2 solo:8:4:7/4 rit:8:1 finale:8:0', 'floyd-classico'],
+  crepuscolo: ['Crepuscolo', 'gancio:12:0 strofa:16:0 rit:8:0 solo:8:0 strofa:16:2 rit:8:1 solo:16:0 finale:12:0', 'floyd-classico'],
+  // Gilmour: atmosfera, canzone, lungo assolo finale
+  orizzonte: ['Orizzonte', 'gancio:12:0 strofa:16:0 pre:4:2 rit:8:0 strofa:8:3 rit:8:1 solo:16:0 solo:16:4 finale:8:0', 'floyd-gilmour'],
+  campane: ['Campane', 'gancio:8:0 strofa:8:0:6/8 rit:8:0:6/8 strofa:8:2:6/8 solo:16:0 rit:8:1:6/8 ponte:8:3 solo:16:4 finale:8:0', 'floyd-gilmour'],
+  volo: ['Volo', 'gancio:8:0 rit:8:0 strofa:16:0 pre:4:3 rit:8:1 solo:8:0 ponte:8:2 solo:16:0 finale:12:0', 'floyd-gilmour'],
+  quiete: ['Acque ferme', 'gancio:16:0 solo:8:0 strofa:16:0 rit:8:1 ponte:8:3 solo:16:0 rit:8:2 finale:12:0', 'floyd-gilmour'],
 };
 
 // ---- voci di serie, tutte nello stesso formato di quelle create dalla dashboard ----
@@ -45,6 +74,8 @@ function diSerie() {
   for (const [andamento, lista] of Object.entries(M.MOTIVI)) lista.forEach((testo, i) => aggiungi('motivo', `${andamento}:${i}`, { andamento, testo }));
   M.CADENZE.forEach((testo, i) => aggiungi('cadenza', i, { testo }));
   M.LICK.forEach(([ritmo, gesti], i) => aggiungi('assolo', i, { ritmo, gesti }));
+  for (const [andamento, lista] of Object.entries(M.CADENZE_DI)) lista.forEach((testo, i) => aggiungi('cadenza', `${andamento}:${i}`, { andamento, testo }));
+  for (const [andamento, lista] of Object.entries(M.LICK_DI)) lista.forEach(([ritmo, gesti], i) => aggiungi('assolo', `${andamento}:${i}`, { andamento, ritmo, gesti }));
   for (const [k, [nome, modo, accordi, note, stili]] of Object.entries(RICHIAMI)) aggiungi('richiamo', k, { nome, modo, accordi, note, stili: stili.split(' ').filter(Boolean) });
   for (const [k, [nome, testo, stili]] of Object.entries(FORME)) aggiungi('forma', k, { nome, testo, stili: stili.split(' ') });
   return voci;
@@ -121,17 +152,22 @@ function noteDi(t) {
 
 function formaDi(t) {
   const sezioni = t.split(/\s+/).map((x) => {
-    const m = /^([a-z]+):(\d+):(\d)$/.exec(x);
+    const m = /^([a-z]+):(\d+):(\d)(?::(\d+\/\d+))?$/.exec(x);
     if (!m || !SEZIONI.includes(m[1])) throw new Error(`sezione non riconosciuta: ${x} (ruoli: ${SEZIONI.join(', ')})`);
     const battute = Number(m[2]);
     if (battute < 2 || battute > 16) throw new Error(`${x}: da 2 a 16 battute`);
-    return { ruolo: m[1], battute, priorita: Number(m[3]) };
+    if (m[4] && !METRI.includes(m[4])) throw new Error(`${x}: metro non ammesso (${METRI.join(', ')})`);
+    if (m[4] && (m[1] === 'gancio' || m[1] === 'finale')) throw new Error(`${x}: apertura e finale restano in 4/4`);
+    return { ruolo: m[1], battute, priorita: Number(m[3]), ...(m[4] ? { metro: m[4] } : {}) };
   });
   if (sezioni.length < 3 || sezioni.length > 16) throw new Error('da 3 a 16 sezioni');
   if (sezioni.at(-1).ruolo !== 'finale' || sezioni.at(-1).priorita !== 0) throw new Error('l’ultima sezione deve essere finale:…:0');
   if (sezioni.filter((x) => x.priorita === 0).length < 2) throw new Error('almeno due sezioni con priorità 0 (sempre presenti)');
   return sezioni;
 }
+
+// chiusure e assoli valgono per tutti, salvo quelli legati a un andamento
+const soloPer = (v) => (v.andamento ? { andamento: tra(v.andamento, ANDAMENTI, 'andamento') } : v.andamento === '' ? { andamento: '' } : {});
 
 function controlla(v) {
   switch (v && v.tipo) {
@@ -141,13 +177,13 @@ function controlla(v) {
       return campi;
     }
     case 'motivo': return { andamento: tra(v.andamento, ANDAMENTI, 'andamento'), testo: dueBattute(testo(v.testo, 'ritmo')) };
-    case 'cadenza': return { testo: dueBattute(testo(v.testo, 'ritmo')) };
+    case 'cadenza': return { testo: dueBattute(testo(v.testo, 'ritmo')), ...soloPer(v) };
     case 'assolo': {
       const ritmo = testo(v.ritmo, 'ritmo'), gesti = testo(v.gesti, 'gesti').replace(/ /g, '');
       if (ritmo.includes('|')) throw new Error('una frase d’assolo dura una battuta');
       const figure = battutaRitmica(ritmo, 1);
       if (gesti.length !== figure || [...gesti].some((g) => !GESTI[g])) throw new Error(`gesti: servono ${figure} lettere tra ${Object.keys(GESTI).join(' ')}`);
-      return { ritmo, gesti };
+      return { ritmo, gesti, ...soloPer(v) };
     }
     case 'richiamo': {
       const campi = { nome: testo(v.nome, 'nome', 80), modo: tra(v.modo, { m: 1, M: 1 }, 'modo'), accordi: testo(v.accordi, 'accordi'), note: testo(v.note, 'note', 1200), stili: stiliDi(v.stili) };
@@ -214,12 +250,19 @@ function pronto(utente) {
   forme.canzone ||= formaDi(FORME.canzone[1]);
   cameiPerStile.drone = cameiPerStile.cine;
   formePerStile.drone = formePerStile.cine;
+  const cadenzeDi = {}, lickDi = {};
+  for (const a of Object.keys(ANDAMENTI)) {
+    const c = buone((x) => x.tipo === 'cadenza' && x.andamento === a);
+    const l = buone((x) => x.tipo === 'assolo' && x.andamento === a);
+    if (c.length) cadenzeDi[a] = almeno(c.map((x) => x.testo), 5);
+    if (l.length) lickDi[a] = l.map((x) => [x.ritmo, x.gesti]);
+  }
   return {
-    armonia, motivi,
-    cadenze: almeno(buone((x) => x.tipo === 'cadenza').map((x) => x.testo), 5),
-    lick: buone((x) => x.tipo === 'assolo').map((x) => [x.ritmo, x.gesti]),
+    armonia, motivi, cadenzeDi, lickDi,
+    cadenze: almeno(buone((x) => x.tipo === 'cadenza' && !x.andamento).map((x) => x.testo), 5),
+    lick: buone((x) => x.tipo === 'assolo' && !x.andamento).map((x) => [x.ritmo, x.gesti]),
     camei, cameiPerStile, forme, formePerStile,
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { STILI, ANDAMENTI, RUOLI, SEZIONI, GESTI, diSerie, controlla, unisci, pronto, periodoDi, noteDi, formaDi };
+if (typeof module !== 'undefined') module.exports = { STILI, ANDAMENTI, METRI, RUOLI, SEZIONI, GESTI, diSerie, controlla, unisci, pronto, periodoDi, noteDi, formaDi };
