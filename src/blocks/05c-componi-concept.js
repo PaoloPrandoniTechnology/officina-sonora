@@ -10,7 +10,7 @@ if (!c.titolo) {
   return [{ json: { state, error: 'concept non valido' } }];
 }
 const testo = inp.testo || null;
-const durata = testo ? clampDur(testo.durata_s, tettoDi(cat.name)) : Math.min(inp.dmax, Math.max(inp.dmin, clampDur(c.durata_s, tettoDi(cat.name))));
+const durata = testo ? clampDur(Math.max(testo.durata_s, minimoLungo(cat.name)), tettoDi(cat.name)) : Math.min(inp.dmax, Math.max(inp.dmin, clampDur(c.durata_s, tettoDi(cat.name))));
 
 const concept = {
   titolo: String(c.titolo).trim(),

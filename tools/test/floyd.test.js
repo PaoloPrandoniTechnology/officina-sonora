@@ -119,3 +119,35 @@ test('durata: il genere che scrive la sua supera il massimo generale (fino a 360
   assert.deepEqual(L.durRange({}, 'corto'), [160, 220]);
   assert.deepEqual(L.durRange({}, 'senza'), [120, 270]);
 });
+
+test('cantati lunghi: parole con sezioni strumentali, durata del genere e minimo imposto al motore', async () => {
+  const fs = require('fs');
+  const path = require('path');
+  const RADICE = path.join(__dirname, '..', '..');
+  const base = fs.mkdtempSync(path.join(RADICE, 'state', 'prova-floyd-'));
+  try {
+    fs.mkdirSync(path.join(base, 'config'));
+    const generi = [{ name: 'Lungo', voce: 'testo', durata: '300-355', bpm: [64, 92] }, { name: 'Corto', voce: 'testo', durata: '160-220', bpm: [90, 110] }];
+    fs.writeFileSync(path.join(base, 'config', 'catalogo.json'), JSON.stringify({ categories: generi }));
+    const righe = ['one two', 'three four'];
+    const chiesto = [];
+    const testi = { chiedi: async ({ user }) => { chiesto.push(user); return { dati: { titolo: 'T', sezioni: ['verse', 'chorus', 'verse', 'chorus', 'bridge', 'chorus'].map((tipo) => ({ tipo, righe })) } }; } };
+    const P = require('../../gateway/parole.js').crea({ base, testi });
+    const lungo = (await P.gestisci('proponi', { genere: 'Lungo' })).sezioni;
+    assert.deepEqual(lungo.map((s) => `${s.tipo}${s.righe.length ? '' : '-'}`), ['intro-', 'verse', 'chorus', 'bridge-', 'verse', 'chorus', 'bridge', 'bridge-', 'chorus', 'outro-']);
+    assert.match(chiesto[0], /verse, pre-chorus, chorus, verse, chorus, bridge, verse, chorus/);
+    const corto = (await P.gestisci('proponi', { genere: 'Corto' })).sezioni;
+    assert.ok(corto.every((s) => s.righe.length));
+  } finally { fs.rmSync(base, { recursive: true, force: true }); }
+
+  const lib = fs.readFileSync(path.join(RADICE, 'src', 'lib.js'), 'utf8');
+  const funzione = (nome) => lib.slice(lib.indexOf(`function ${nome}(`), lib.indexOf('\n}', lib.indexOf(`function ${nome}(`)) + 2);
+  const generi = { lungo: { durata: '300-355' }, corto: { durata: '160-220' } };
+  const L = new Function('genereDi', `${['minimoLungo', 'richiestaBase', 'corpoRender'].map(funzione).join('\n')}\nreturn { minimoLungo, corpoRender };`)((n) => generi[n] || {});
+  assert.deepEqual(['lungo', 'corto', 'senza'].map(L.minimoLungo), [300, 0, 0]);
+  const corpo = (extra, secondi) => L.corpoRender({ durata_s: 300, categoria: 'lungo', ...extra }, [], 1, null, secondi).semantic_sampling.min_tokens;
+  assert.equal(corpo({ testo: 'a' }), 6750);
+  assert.equal(corpo({ testo: 'a', categoria: 'corto' }), undefined);
+  assert.equal(corpo({}), undefined);
+  assert.equal(corpo({}, 200), 4500);
+});

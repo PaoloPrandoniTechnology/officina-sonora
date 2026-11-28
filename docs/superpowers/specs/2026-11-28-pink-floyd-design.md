@@ -1,4 +1,4 @@
-# Generi in stile Pink Floyd (28/11/2026) — in attesa di approvazione
+# Generi in stile Pink Floyd (28/11/2026) — approvato e realizzato
 
 ## Intento
 Generi in produzione che ricalchino il più possibile il linguaggio dei Pink Floyd, con materiale di Composizione

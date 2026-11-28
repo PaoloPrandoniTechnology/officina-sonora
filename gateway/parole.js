@@ -60,17 +60,28 @@ function crea({ base = BASE, testi, adesso = () => new Date() } = {}) {
     const { cat, g, lingua } = genere(nome);
     const struttura = ((cat.strutture || {})[(g.strutture || [])[0]] || ['[verse]', '[chorus]', '[verse]', '[chorus]', '[bridge]', '[chorus]'])
       .map((t) => t.replace(/[[\]]/g, '')).filter((t) => t !== 'intro' && t !== 'outro');
+    // genere lungo (durata minima da 270 s): più strofe, e sezioni senza parole per introduzione, assolo e coda
+    const lungo = Number((/^\s*(\d+)\s*-/.exec(g.durata || '') || [])[1]) >= 270;
+    const cantate = lungo ? ['verse', 'pre-chorus', 'chorus', 'verse', 'chorus', 'bridge', 'verse', 'chorus'] : struttura;
     const recenti = archivio().filter((t) => t.genere === nome).slice(-8).map((t) => t.titolo).filter(Boolean);
     const j = await chiedi(SISTEMA, `Scrivi il testo di una canzone in lingua "${lingua.en}".
 Genere: ${g.genere || nome}. Atmosfera: ${g.stile || ''}.
 Tema: ${corto(tema || g.temi || 'libero', 300)}.
-Sezioni, in quest'ordine: ${struttura.join(', ')}. Il ritornello (chorus) si ripete identico; da 4 a 6 versi per sezione.
+Sezioni, in quest'ordine: ${cantate.join(', ')}. Il ritornello (chorus) si ripete identico; da 4 a 6 versi per sezione.
 ${REGOLE}${recenti.length ? `\nTitoli già usati, da non ripetere: ${recenti.join(', ')}.` : ''}
-JSON: {"titolo": "...", "sezioni": [{"tipo": "verse|pre-chorus|chorus|bridge", "righe": ["..."]}]}`, 2500);
+JSON: {"titolo": "...", "sezioni": [{"tipo": "verse|pre-chorus|chorus|bridge", "righe": ["..."]}]}`, lungo ? 3500 : 2500);
     const s = M.pulisciSezioni(j.sezioni);
     const rit = s.find((x) => x.tipo === 'chorus');
     if (rit) for (const x of s) if (x.tipo === 'chorus') x.righe = [...rit.righe];
     if (s.reduce((a, x) => a + x.righe.length, 0) < 4) throw new Error('il testo proposto è troppo corto: riprova');
+    if (lungo) {
+      const vuota = (tipo) => ({ tipo, righe: [] });
+      const dopo = s.findIndex((x) => x.tipo === 'chorus') + 1;
+      if (dopo) s.splice(dopo, 0, vuota('bridge'));
+      s.splice(Math.max(0, s.length - 1), 0, vuota('bridge'));
+      s.unshift(vuota('intro'));
+      s.push(vuota('outro'));
+    }
     return { titolo: corto(j.titolo, 80) || 'Senza titolo', sezioni: s, tema: corto(tema || g.temi, 300) };
   }
 

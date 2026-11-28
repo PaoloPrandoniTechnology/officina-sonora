@@ -1181,8 +1181,13 @@ melodia o testo del gruppo.
 
 Solo per questi stili il compositore: usa sezioni in **6/8** e **7/4**; tiene gli accordi fermi, senza salti di
 tonalità; apre con una introduzione rada; fa **salire e infittire** gli assoli; riporta nel finale il **tema
-dell'apertura**. I brani strumentali durano 5-6 minuti. I cantati durano quanto le loro parole e usano solo i
-descrittori di stile: accordi e assoli della pagina Composizione non vi arrivano.
+dell'apertura**. Strumentali e cantati durano 5-6 minuti. I cantati usano solo i descrittori di stile: accordi e
+assoli della pagina Composizione non vi arrivano.
+
+**Cantati lunghi** (vale per ogni genere la cui durata minima è di almeno 270 secondi): il testo proposto ha tre
+strofe e quattro sezioni senza parole (introduzione, due strumentali, coda), il brano viene richiesto della durata
+del genere e al motore si impone di non chiudere prima del 90% del minimo. Se riempie male il tempo in più (parti
+ripetute o vaghe), abbassa la durata nella scheda del genere.
 
 La somiglianza dipende da YuE2, che non ha una LoRA dedicata: va giudicata **ascoltando**. *Cambi di metro* spento in
 [Come nascono](#come-nascono) riporta tutto in 4/4.

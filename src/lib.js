@@ -437,6 +437,12 @@ function durRange(guidance, category) {
 }
 
 // ---- Richieste al motore: prima il solo score (lo scrive il modello), poi il render dell'audio ----
+// Brani lunghi: un genere la cui durata minima è di almeno 270 s. Nei cantati la lunghezza delle parole non basta
+function minimoLungo(category) {
+  const sua = /^\s*(\d+)\s*-/.exec(genereDi(category).durata || '');
+  return sua && Number(sua[1]) >= 270 ? Math.min(360, Number(sua[1])) : 0;
+}
+
 function richiestaBase(concept, adapters, seed) {
   return {
     style: concept.style,
@@ -469,10 +475,12 @@ function corpoRender(concept, adapters, seed, abc, secondi) {
   // 360 s: limite del motore. Si chiede piu' durata dello score, cosi' il brano si chiude da solo
   const durata = Math.min(360, secondi ? Math.ceil(secondi * 1.15) : Math.round(concept.durata_s * 1.2));
   const token = Math.min(9000, Math.round(durata * 25 * 1.2));
+  // sotto questi secondi il motore non può chiudere: lo score, se nostro; il minimo del genere, nei cantati lunghi
+  const minimo = secondi ? secondi * 0.9 : concept.testo ? minimoLungo(concept.categoria) * 0.9 : 0;
   return {
     ...richiestaBase(concept, adapters, seed),
     duration: durata,
-    semantic_sampling: { max_tokens: token, ...(secondi ? { min_tokens: Math.floor(secondi * 0.9 * 25) } : {}) },
+    semantic_sampling: { max_tokens: token, ...(minimo ? { min_tokens: Math.floor(minimo * 25) } : {}) },
     ...(abc ? { abc } : { abc_sampling: { max_tokens: Math.max(512, token) } }),
     // WAV per il mastering; dopo un fallimento si chiede l'MP3, che ne puo' fare a meno
     output_format: concept.attempts ? 'mp3' : 'wav32',
