@@ -33,7 +33,7 @@ async function banco(risposte, extra = {}) {
     decifra: async (f) => 'chiave-' + path.basename(f, '.dpapi'),
     carica: async () => { caricata++; }, renderInCorso: () => false, adesso: () => ora, ...extra,
   });
-  return { t, dir, chiamate, caricata: () => caricata, avanti: (ms) => { ora += ms; }, fine: () => { server.close(); fs.rmSync(dir, { recursive: true, force: true }); } };
+  return { t, dir, chiamate, risposte, caricata: () => caricata, avanti: (ms) => { ora += ms; }, fine: () => { server.close(); fs.rmSync(dir, { recursive: true, force: true }); } };
 }
 const domanda = { system: 's', user: 'u', maxTokens: 200 };
 
@@ -152,4 +152,45 @@ test('modello locale: nome e tempo anche nel ripiego', async () => {
     assert.equal((await b.t.chiedi(domanda)).modello, 'gemma');
     assert.deepEqual(b.t.prestazioni().find((x) => x.servizio === 'locale').riuscite, 1);
   } finally { b.fine(); }
+});
+
+test('dalla dashboard: spegnere, riaccendere e riordinare i servizi', async () => {
+  const b = await banco({ primo: { testo: '{"a":1}' }, secondo: { testo: '{"a":2}' } });
+  try {
+    await b.t.gestisci('ordina', { nome: 'secondo', verso: -1 });
+    assert.deepEqual(b.t.riepilogo().map((x) => x.nome), ['secondo', 'primo', 'senzachiave']);
+    assert.equal((await b.t.chiedi(domanda)).servizio, 'secondo');
+    await b.t.gestisci('servizio', { nome: 'secondo', attivo: false });
+    assert.equal((await b.t.chiedi(domanda)).servizio, 'primo');
+    await b.t.gestisci('servizio', { nome: 'secondo', attivo: true });
+    assert.equal(b.t.riepilogo()[0].attivo, true);
+    await b.t.gestisci('ordina', { nome: 'secondo', verso: -1 }); // già in cima: resta
+    assert.equal(b.t.riepilogo()[0].nome, 'secondo');
+    await assert.rejects(b.t.gestisci('servizio', { nome: 'inesistente', attivo: true }), /non previsto/);
+    await assert.rejects(b.t.gestisci('ordina', { nome: 'primo', verso: 7 }), /non previst/);
+  } finally { b.fine(); }
+});
+
+test('servizio con ID account: saltato finché manca, poi l’ID finisce nell’indirizzo', async () => {
+  const b = await banco({ primo: { testo: '{"a":1}' }, secondo: { testo: '{"a":2}' } });
+  try {
+    const file = path.join(b.dir, 'servizi.json');
+    const c = JSON.parse(fs.readFileSync(file, 'utf8'));
+    c.testi[0].url = c.testi[0].url.replace('/primo', '/{account}/primo');
+    fs.writeFileSync(file, JSON.stringify(c));
+    assert.equal((await b.t.chiedi(domanda)).servizio, 'secondo');
+    assert.deepEqual([b.t.riepilogo()[0].serveAccount, b.t.riepilogo()[0].conAccount], [true, false]);
+    await assert.rejects(b.t.chiedi({ ...domanda, solo: 'primo' }), /ID account/);
+    for (const account of ['', 'corto', '../../x', 'z'.repeat(32)]) await assert.rejects(b.t.gestisci('conto', { chiave: 'primo', account }), /ID account/);
+    await b.t.gestisci('conto', { chiave: 'primo', account: ' ' + 'ab12'.repeat(8) + ' ' });
+    assert.equal(b.t.riepilogo()[0].conAccount, true);
+    b.risposte['ab12'.repeat(8)] = { testo: '{"a":3}' };
+    assert.equal((await b.t.chiedi(domanda)).dati.a, 3);
+    assert.doesNotMatch(JSON.stringify(b.t.riepilogo()), /ab12ab12/);
+  } finally { b.fine(); }
+});
+
+test('contenuto già in forma di oggetto: si legge lo stesso', async () => {
+  const b = await banco({ primo: { testo: { a: 5 } } });
+  try { assert.deepEqual((await b.t.chiedi(domanda)).dati, { a: 5 }); } finally { b.fine(); }
 });

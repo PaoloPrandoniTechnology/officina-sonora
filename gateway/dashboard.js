@@ -764,6 +764,9 @@
     openrouter: { titolo: 'OpenRouter', pagina: 'https://openrouter.ai/keys', sito: 'OpenRouter',
       passi: ['Registrati o accedi.', 'Premi <b>Create Key</b>, dalle un nome e copia la chiave.', 'Incollala qui sotto. Se la prova segnala un rifiuto, controlla le impostazioni sulla privacy dell’account: i modelli gratuiti possono richiedere il consenso all’uso dei dati.'],
       nota: 'Al 28/11/2026: 50 richieste al giorno sui modelli gratuiti, senza acquistare credito.' },
+    cloudflare: { titolo: 'Cloudflare Workers AI', pagina: 'https://dash.cloudflare.com/profile/api-tokens', sito: 'Cloudflare',
+      passi: ['Registrati o accedi.', 'In <b>Workers AI</b> apri <b>Use REST API</b>: copia l’<b>Account ID</b> e salvalo qui sotto.', 'Crea un <b>API token</b> con il modello <b>Workers AI</b>, copialo e incollalo come chiave.'],
+      nota: 'Il piano gratuito dà una quota giornaliera limitata (indicata come 10.000 «neuron»): controlla quella del tuo account.' },
   };
 
   // La struttura si crea una sola volta: gli aggiornamenti non devono cancellare quello che stai incollando
@@ -779,6 +782,10 @@
             <p>Titoli, descrizioni, analisi dei voti e comandi di Telegram possono essere scritti da modelli in rete, gratuiti. Il sistema li prova in ordine; se non rispondono o la quota è finita, usa <b>gemma</b> sul tuo computer. La musica nasce sempre sul tuo computer.</p>
             <p class="muted">Una chiave è un codice personale che il servizio ti assegna: ne basta una per iniziare, più chiavi danno più richieste gratuite. Viene salvata cifrata su questo PC e non è più visibile, nemmeno qui. Con una chiave inserita, titoli, voti, note e messaggi al bot escono dal computer: non scrivere informazioni personali.</p>
           </div>
+          <div class="card c12">
+            <h2>Ordine e accensione <small>il primo acceso che risponde scrive; gemma resta sempre l’ultima riserva</small></h2>
+            <div data-ordine></div>
+          </div>
           ${nomi.map((n) => {
             const g = GUIDA_CHIAVI[n] || { titolo: n, passi: [] };
             return `<form class="card c4" data-chiave="${esc(n)}">
@@ -786,7 +793,9 @@
               ${g.pagina ? `<p><a class="btn small ghost" href="${esc(g.pagina)}" target="_blank" rel="noopener noreferrer">Crea la chiave su ${esc(g.sito)}</a></p>` : ''}
               <ol style="padding-left:18px">${g.passi.map((p) => `<li>${p}</li>`).join('')}</ol>
               <p class="muted" style="font-size:12.5px">${esc(g.nota || '')}</p>
-              <label>Chiave<input class="field" style="width:100%" type="password" autocomplete="new-password" spellcheck="false" maxlength="300"></label>
+              ${testi.some((t) => t.chiave === n && t.serveAccount) ? `<label>Account ID<input class="field" style="width:100%" data-account autocomplete="off" spellcheck="false" maxlength="32"></label>
+              <p><button class="btn small ghost" type="button" data-conto>Salva l’ID</button> <span class="pill" data-conto-stato></span></p>` : ''}
+              <label>Chiave<input class="field" style="width:100%" type="password" data-segreta autocomplete="new-password" spellcheck="false" maxlength="300"></label>
               <p style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn small" type="submit">Salva e prova</button>
                 <button class="btn small ghost" type="button" data-prova>Prova</button>
@@ -798,21 +807,60 @@
           }).join('')}
         </div>`;
       $('#c-chiavi').querySelectorAll('form[data-chiave]').forEach(collegaChiave);
+      collegaOrdine($('#c-chiavi [data-ordine]'));
     }
+    imposta('#c-chiavi [data-ordine]', testi.map((t, i) => {
+      const freccia = (verso, segno, nome, spento) => `<button type="button" class="tasto-riga" data-sposta-servizio="${esc(t.nome)}" data-verso="${verso}" aria-label="${nome}: ${esc(t.nome)}" data-tip="${nome}" ${spento ? 'disabled' : ''}>${segno}</button>`;
+      const manca = !t.configurato ? 'manca la chiave' : t.serveAccount && !t.conAccount ? 'manca l’Account ID' : '';
+      return `<div class="srv"><div><b>${i + 1}. ${esc(t.nome)}</b><small class="muted">${esc(t.modello)}${manca ? ' · ' + manca : ''}</small></div>
+        <span style="display:flex;gap:8px;align-items:center">${freccia(-1, '↑', 'Sposta prima', !i)}${freccia(1, '↓', 'Sposta dopo', i === testi.length - 1)}
+        <label class="switch" data-tip="${t.attivo ? 'Acceso: clic per spegnerlo' : 'Spento: clic per riaccenderlo'}"><input type="checkbox" data-servizio="${esc(t.nome)}" aria-label="Usa ${esc(t.nome)}" ${t.attivo ? 'checked' : ''}><span></span></label></span></div>`;
+    }).join(''));
     $('#c-chiavi').querySelectorAll('form[data-chiave]').forEach((f) => {
       const suoi = testi.filter((t) => t.chiave === f.dataset.chiave);
       const inserita = suoi.some((t) => t.configurato);
       const p = f.querySelector('[data-inserita]');
       p.className = 'pill ' + (inserita ? 'ok' : 'w');
       p.textContent = inserita ? 'inserita' : 'mancante';
-      f.querySelector('input').placeholder = inserita ? 'Incolla per sostituirla' : 'Incolla qui la chiave';
+      f.querySelector('[data-segreta]').placeholder = inserita ? 'Incolla per sostituirla' : 'Incolla qui la chiave';
+      const conto = f.querySelector('[data-conto-stato]');
+      if (conto) {
+        const ok = suoi.some((t) => t.conAccount);
+        conto.className = 'pill ' + (ok ? 'ok' : 'w');
+        conto.textContent = ok ? 'ID salvato' : 'ID mancante';
+      }
       f.querySelector('[data-prova]').disabled = f.querySelector('[data-togli]').disabled = !inserita || f.dataset.attesa === '1';
       imposta(f.querySelector('[data-servizi]'), suoi.map(rigaTesti).join(''));
     });
   }
 
+  function collegaOrdine(box) {
+    const manda = async (azione, corpo, fuoco) => {
+      try { await invia('/api/testi/' + azione, corpo); toast('Servizi aggiornati', 'ok'); }
+      catch (e) { toast(e.message, 'err'); }
+      delete box.dataset.firma; // anche se rifiutato, a video torna lo stato vero
+      await aggiornaStato();
+      disegnaChiavi();
+      box.querySelector(fuoco)?.focus(); // la riga è stata ridisegnata: la tastiera resta dov'era
+    };
+    box.addEventListener('change', (e) => { const c = e.target.closest('[data-servizio]'); if (c) manda('servizio', { nome: c.dataset.servizio, attivo: c.checked }, `[data-servizio="${c.dataset.servizio}"]`); });
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-sposta-servizio]'); if (b) manda('ordina', { nome: b.dataset.spostaServizio, verso: Number(b.dataset.verso) }, `[data-sposta-servizio="${b.dataset.spostaServizio}"][data-verso="${b.dataset.verso}"]`); });
+  }
+
   function collegaChiave(f) {
-    const campo = f.querySelector('input'), esito = f.querySelector('[data-esito]');
+    const campo = f.querySelector('[data-segreta]'), esito = f.querySelector('[data-esito]');
+    const conto = f.querySelector('[data-conto]');
+    if (conto) {
+      const salvaConto = async () => {
+        const id = f.querySelector('[data-account]');
+        try { await invia('/api/testi/conto', { chiave: f.dataset.chiave, account: id.value }); id.value = ''; toast('Account ID salvato', 'ok'); }
+        catch (e) { toast(e.message, 'err'); }
+        await aggiornaStato();
+        disegnaChiavi();
+      };
+      conto.onclick = salvaConto;
+      f.querySelector('[data-account]').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); salvaConto(); } };
+    }
     async function manda(azione, corpo) {
       f.dataset.attesa = '1';
       f.querySelectorAll('button').forEach((b) => { b.disabled = true; });

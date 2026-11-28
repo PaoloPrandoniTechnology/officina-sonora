@@ -201,6 +201,7 @@ una catena di servizi gratuiti. Il gateway li prova nell'ordine di `config\servi
 | 3 | `groq` | `openai/gpt-oss-120b` | [Groq](https://console.groq.com/keys) |
 | 4 | `openrouter` | `google/gemma-4-31b-it:free` | [OpenRouter](https://openrouter.ai/keys) |
 | 5 | `openrouter-riserva` | `openrouter/free` (stessa chiave) | |
+| 6 | `cloudflare` | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (serve anche l'*Account ID*) | [Cloudflare](https://dash.cloudflare.com/profile/api-tokens) |
 | ultimo | gemma | `google/gemma-4-e4b` in LM Studio | nessuna |
 
 **Per attivarli** crea gli account gratuiti (bastano anche uno o due) e inserisci le chiavi nella dashboard, in
@@ -222,8 +223,8 @@ ultimo errore.
 
 **Quote:** cambiano nel tempo e dipendono dal tuo account. Al 28/11/2026 Groq dichiara 1.000 richieste e 200.000
 token al giorno, OpenRouter 50 richieste al giorno sui modelli gratuiti; i limiti di Gemini si leggono in AI Studio.
-Per cambiare modello, ordine o spegnere un servizio (`"attivo": false`) modifica `config\servizi.json`: vale dalla
-richiesta successiva.
+**Ordine e accensione** si scelgono in dashboard, in [Controllo → Chiavi](#chiavi); per cambiare **modello**
+modifica `config\servizi.json`. Tutto vale dalla richiesta successiva.
 
 ---
 
@@ -782,11 +783,16 @@ Scegli ogni quanto ricevere il riepilogo su Telegram, in quali ore e con quali i
 
 ![Chiavi: spiegazione, link per crearle e un riquadro per ogni servizio](docs/screenshots/35-controllo-chiavi.png)
 
-Qui attivi i [servizi di testo](#servizi-di-testo) in rete. Per ognuno (Gemini, Groq, OpenRouter):
+Qui gestisci i [servizi di testo](#servizi-di-testo) in rete. In alto, **Ordine e accensione**: le frecce decidono chi
+viene provato per primo, l'interruttore spegne un servizio senza cancellarne la chiave. Sotto, un riquadro per ogni
+chiave (Gemini, Groq, OpenRouter, Cloudflare):
 
 1. premi **Crea la chiave su…** (si apre il sito del servizio) e segui i passi scritti nel riquadro;
 2. incolla la chiave nel campo e premi **Salva e prova**: dopo la prova leggi quali modelli funzionano;
 3. **Prova** ripete il controllo quando vuoi, **Elimina** toglie la chiave.
+
+Per **Cloudflare** salva anche l'**Account ID** (32 caratteri, in *Workers AI → Use REST API*): senza, il servizio
+viene saltato. Il token si crea con il modello *Workers AI*. Questo servizio non è stato provato con un account reale.
 
 La chiave viene salvata cifrata sul tuo PC e **non si può rileggere** dalla pagina: per cambiarla incolla quella
 nuova. Non serve riavviare nulla.

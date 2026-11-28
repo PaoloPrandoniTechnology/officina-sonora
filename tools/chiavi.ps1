@@ -9,6 +9,7 @@ $pagine = [ordered]@{
   gemini     = 'https://aistudio.google.com/apikey'
   groq       = 'https://console.groq.com/keys'
   openrouter = 'https://openrouter.ai/keys'
+  cloudflare = 'https://dash.cloudflare.com/profile/api-tokens'   # serve anche l'Account ID: dashboard, Controllo > Chiavi
 }
 foreach ($nome in $pagine.Keys) {
   $file = Join-Path $segreti "$nome.dpapi"

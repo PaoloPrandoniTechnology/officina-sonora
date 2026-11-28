@@ -10,6 +10,10 @@ const MARGINE_LOCALE = 6000; // gemma ragiona prima di rispondere e il ragioname
 const SOSPESO_QUOTA_MS = 15 * 60000; // quota finita senza indicazioni su quando torna
 const SOSPESO_LENTO_MS = 5 * 60000; // non risponde in tempo: non lo si aspetta di nuovo a ogni richiesta
 const SOSPESO_RIFIUTO_MS = 60 * 60000; // chiave o modello rifiutati: inutile insistere
+// alcuni servizi (Cloudflare) vogliono l'identificativo dell'account nell'indirizzo
+const ACCOUNT = /^[a-f0-9]{32}$/i;
+const vuoleAccount = (s) => String(s.url).includes('{account}');
+const senzaAccount = (s) => vuoleAccount(s) && !ACCOUNT.test(s.account || '');
 
 const LMS = path.join(require('os').homedir(), '.cache', 'lm-studio', 'bin', 'lms.exe');
 function lms(args) {
@@ -101,7 +105,7 @@ function crea({
 
   async function domanda(s, chiave, { system, user, maxTokens, temperature, json }, attesa) {
     const inizio = Date.now();
-    const r = await fetch(s.url, {
+    const r = await fetch(s.url.replace('{account}', s.account), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(chiave ? { Authorization: `Bearer ${chiave}` } : {}) },
       body: JSON.stringify({
@@ -117,7 +121,8 @@ function crea({
     // il modello che ha risposto davvero: alcuni servizi ne scelgono uno loro
     const chi = () => ({ modello: String(risposta.model || s.modello).replace(/^models\//, ''), ms: Date.now() - inizio });
     if (scelta.finish_reason === 'length') throw new Error('risposta del modello troncata (max_tokens)');
-    const testo = String(scelta.message.content || '').trim();
+    const c = scelta.message.content; // alcuni servizi restituiscono il JSON già come oggetto
+    const testo = String((c && typeof c === 'object' ? JSON.stringify(c) : c) || '').trim();
     if (!json) { if (!testo) throw new Error('risposta vuota'); return { testo, ...chi() }; }
     const a = testo.indexOf('{');
     const b = testo.lastIndexOf('}');
@@ -132,6 +137,7 @@ function crea({
     for (const s of servizi()) {
       if (solo ? s.nome !== solo : s.attivo === false) continue;
       if (!fs.existsSync(fileChiave(s))) { if (solo) motivi.push(`${s.nome}: chiave non inserita`); continue; }
+      if (senzaAccount(s)) { if (solo) motivi.push(`${s.nome}: ID account non inserito`); continue; }
       const sospeso = ((leggi(stato, {}).servizi || {})[s.nome] || {}).sospesoFino;
       if (!solo && sospeso && Date.parse(sospeso) > adesso()) continue;
       try {
@@ -172,8 +178,35 @@ function crea({
     return prove;
   }
 
+  // Ordine, accensione e account: l'unica parte di servizi.json che la dashboard riscrive
+  function configura(fn) {
+    const d = JSON.parse(fs.readFileSync(config, 'utf8'));
+    fn(d.testi);
+    scriviAtomico(config, JSON.stringify(d, null, 2));
+    return { ok: true };
+  }
+  const indiceDi = (lista, nome) => {
+    const i = lista.findIndex((s) => s.nome === nome);
+    if (i < 0) throw new Error('servizio non previsto');
+    return i;
+  };
+
   // Richieste della scheda "Chiavi": la chiave entra, non esce mai
-  async function gestisci(azione, { chiave, valore } = {}) {
+  async function gestisci(azione, { chiave, valore, nome, attivo, verso, account } = {}) {
+    if (azione === 'servizio') return configura((l) => { l[indiceDi(l, nome)].attivo = attivo === true; });
+    if (azione === 'ordina') {
+      if (verso !== 1 && verso !== -1) throw new Error('spostamento non previsto');
+      return configura((l) => { const i = indiceDi(l, nome), j = i + verso; if (j >= 0 && j < l.length) [l[i], l[j]] = [l[j], l[i]]; });
+    }
+    if (azione === 'conto') {
+      const id = String(account || '').trim();
+      if (!ACCOUNT.test(id)) throw new Error('ID account non valido: sono 32 caratteri (cifre e lettere da a a f)');
+      return configura((l) => {
+        const suoi = l.filter((s) => s.chiave === chiave && vuoleAccount(s));
+        if (!suoi.length) throw new Error('servizio non previsto');
+        for (const s of suoi) s.account = id;
+      });
+    }
     const suoi = servizi().filter((s) => s.chiave === chiave);
     if (!suoi.length) throw new Error('servizio non previsto');
     const file = fileChiave(suoi[0]);
@@ -199,7 +232,8 @@ function crea({
       const v = (d.servizi || {})[s.nome] || {};
       const sospeso = v.sospesoFino && Date.parse(v.sospesoFino) > adesso() ? v.sospesoFino : null;
       return { nome: s.nome, chiave: s.chiave, modello: s.modello, configurato: fs.existsSync(fileChiave(s)), attivo: s.attivo !== false,
-        oggi: d.giorno === oggi() ? v.oggi || 0 : 0, sospesoFino: sospeso, errore: v.errore || null };
+        oggi: d.giorno === oggi() ? v.oggi || 0 : 0, sospesoFino: sospeso, errore: v.errore || null,
+        serveAccount: vuoleAccount(s), conAccount: !senzaAccount(s) && vuoleAccount(s) };
     });
   }
 
