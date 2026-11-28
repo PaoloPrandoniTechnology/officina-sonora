@@ -1,12 +1,12 @@
 {
-  "versione": 17,
+  "versione": 24,
   "bpm_range": {
     "Power-yoga": "115-140",
     "Meditazione": "30-70",
     "Pranayama-respiro": "55-75",
-    "Hatha-base": "70-95",
+    "Hatha-base": "72-92",
     "Yin-Savasana": "40-65",
-    "Restorative": "52-82",
+    "Restorative": "54-78",
     "Sound-bath-rilassamento": "35-60",
     "Post-rock-strumentale": "95-115",
     "Reggae-dub-morbido": "65-97"
@@ -28,41 +28,53 @@
     ],
     "Post-rock-strumentale": [
       "crescendo"
+    ],
+    "Hatha-base": [
+      "arco",
+      "onda"
+    ],
+    "Pranayama-respiro": [
+      "piatto",
+      "onda"
     ]
   },
   "style_extra": [],
   "stile_generi": {
     "Meditazione": [
-      "spiritual"
+      "spiritual",
+      "serene"
     ],
     "Pranayama-respiro": [
       "peaceful",
       "calming"
     ],
     "Hatha-base": [
-      "mellow"
+      "warm",
+      "relaxed"
     ],
     "Power-yoga": [
       "uplifting",
       "energetic"
     ],
     "Sound-bath-rilassamento": [
+      "spacious",
       "meditative"
     ],
     "Restorative": [
-      "nurturing",
-      "gentle"
+      "gentle",
+      "nurturing"
     ],
     "Post-rock-strumentale": [
-      "atmospheric"
+      "atmospheric",
+      "cinematic"
     ]
   },
   "style_avoid": [],
   "blocchi_generi": {},
   "durata_hint": {
     "Meditazione": "240-270",
-    "Pranayama-respiro": "180-240",
-    "Hatha-base": "180-230",
+    "Pranayama-respiro": "190-230",
+    "Hatha-base": "190-230",
     "Vinyasa-dinamico": "150-210",
     "Power-yoga": "120-200",
     "Yin-Savasana": "240-270",
@@ -71,6 +83,6 @@
     "Post-rock-strumentale": "240-270",
     "Reggae-dub-morbido": "180-270"
   },
-  "note": "Pulizia: tolte dalle parole di stile quelle che nominavano strumenti, generi o ritmi estranei.",
-  "aggiornato": "2026-11-28T15:55:37.311Z"
+  "note": "Confermati i parametri attuali, i brani di Hatha-base, Restorative e Pranayama-respiro continuano a riscuotere il massimo gradimento dall'utente.",
+  "aggiornato": "2026-11-28T20:10:24.064Z"
 }

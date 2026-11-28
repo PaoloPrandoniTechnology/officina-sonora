@@ -2,12 +2,12 @@
   "generi": {
     "Meditazione": {
       "peso": 1,
-      "attivo": true,
+      "attivo": false,
       "note": []
     },
     "Surf-rock-strumentale": {
       "peso": 1,
-      "attivo": true,
+      "attivo": false,
       "note": [
         {
           "testo": "voglio piu assoli di chitarra elettrica",
@@ -18,155 +18,155 @@
     },
     "Pranayama-respiro": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Yin-Savasana": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Restorative": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Sound-bath-rilassamento": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Hatha-base": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Vinyasa-dinamico": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Power-yoga": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Funk-groove": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Afro-latin-groove": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Trip-hop-dolce": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Reggae-dub-morbido": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Jazz-lounge": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Folk-strumming": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Post-rock-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Blues-shuffle-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Indie-rock-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Rockabilly-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Techno-minimale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Piano-minimalista": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Score-cinematico": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Folk-balcanico": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Beat-hip-hop": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Manouche-swing": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Synthwave": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Flamenco-chitarra": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Celtic-arpa-whistle": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Drum-and-bass-soft": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Gamelan-ambient": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Bossa-nova-chitarra": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Vocalise-coro": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Overtone-canto": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Canto-gregoriano-moderno": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Soul-vocalise": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Metal-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Industrial-techno": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Trap-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Hard-rock-strumentale": {
       "peso": 1,
-      "attivo": true
+      "attivo": false
     },
     "Canzone-italiana": {
       "peso": 1,
-      "attivo": true,
+      "attivo": false,
       "note": []
     },
     "Pop-inglese": {
@@ -176,32 +176,32 @@
     },
     "Floyd-psichedelico": {
       "peso": 1,
-      "attivo": false,
+      "attivo": true,
       "note": []
     },
     "Floyd-psichedelico-cantato": {
       "peso": 1,
-      "attivo": false,
+      "attivo": true,
       "note": []
     },
     "Floyd-classico": {
       "peso": 1,
-      "attivo": false,
+      "attivo": true,
       "note": []
     },
     "Floyd-classico-cantato": {
       "peso": 1,
-      "attivo": false,
+      "attivo": true,
       "note": []
     },
     "Floyd-Gilmour": {
       "peso": 1,
-      "attivo": false,
+      "attivo": true,
       "note": []
     },
     "Floyd-Gilmour-cantato": {
       "peso": 1,
-      "attivo": false,
+      "attivo": true,
       "note": []
     }
   },

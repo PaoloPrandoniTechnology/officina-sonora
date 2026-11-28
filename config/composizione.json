@@ -1,0 +1,12 @@
+{
+  "modifiche": {
+    "motivo:dritto:0": {
+      "andamento": "dritto",
+      "testo": "-4 4 4 4 6 6 4~ | 8 4 4 -8 8"
+    },
+    "cadenza:0": {
+      "testo": "8 4 4 4 4 8 | 24 -8"
+    }
+  },
+  "nuove": []
+}

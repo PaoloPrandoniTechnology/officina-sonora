@@ -1,0 +1,77 @@
+{
+  "versione": 19,
+  "bpm_range": {
+    "Power-yoga": "115-140",
+    "Meditazione": "30-70",
+    "Pranayama-respiro": "55-75",
+    "Hatha-base": "70-95",
+    "Yin-Savasana": "40-65",
+    "Restorative": "52-82",
+    "Sound-bath-rilassamento": "35-60",
+    "Post-rock-strumentale": "95-115",
+    "Reggae-dub-morbido": "65-97"
+  },
+  "struttura_pref": {
+    "Sound-bath-rilassamento": [
+      "piatto"
+    ],
+    "Yin-Savasana": [
+      "piatto",
+      "onda"
+    ],
+    "Meditazione": [
+      "piatto",
+      "onda"
+    ],
+    "Restorative": [
+      "onda"
+    ],
+    "Post-rock-strumentale": [
+      "crescendo"
+    ]
+  },
+  "style_extra": [],
+  "stile_generi": {
+    "Meditazione": [
+      "spiritual"
+    ],
+    "Pranayama-respiro": [
+      "peaceful",
+      "calming"
+    ],
+    "Hatha-base": [
+      "mellow",
+      "warm"
+    ],
+    "Power-yoga": [
+      "uplifting",
+      "energetic"
+    ],
+    "Sound-bath-rilassamento": [
+      "meditative"
+    ],
+    "Restorative": [
+      "nurturing",
+      "gentle"
+    ],
+    "Post-rock-strumentale": [
+      "atmospheric"
+    ]
+  },
+  "style_avoid": [],
+  "blocchi_generi": {},
+  "durata_hint": {
+    "Meditazione": "240-270",
+    "Pranayama-respiro": "180-240",
+    "Hatha-base": "180-230",
+    "Vinyasa-dinamico": "150-210",
+    "Power-yoga": "120-200",
+    "Yin-Savasana": "240-270",
+    "Restorative": "240-270",
+    "Sound-bath-rilassamento": "240-270",
+    "Post-rock-strumentale": "240-270",
+    "Reggae-dub-morbido": "180-270"
+  },
+  "note": "Aggiunti termini descrittivi coerenti con l'alto gradimento riscontrato nei brani di Pranayama-respiro, Restorative e Hatha-base.",
+  "aggiornato": "2026-11-28T16:49:59.726Z"
+}
