@@ -252,7 +252,7 @@ window.PaginaScore = function (app) {
     if (!pent) return;
     if (!valido) { box.innerHTML = '<div class="empty">Apri uno score dall\'archivio, componine uno nuovo o incolla il testo qui sotto.</div>'; return; }
     const scorso = box.scrollTop;
-    box.innerHTML = window.ScoreVista.pentagramma(A, valido, { larghezza: Math.max(360, box.clientWidth - 24), segnate: diff ? diff.segnateA : undefined, scelta: sel ? `${sel.s},${sel.b},${sel.voce},${sel.i}` : null });
+    box.innerHTML = window.ScoreVista.pentagramma(A, valido, { larghezza: Math.max(360, box.offsetWidth - 48), segnate: diff ? diff.segnateA : undefined, scelta: sel ? `${sel.s},${sel.b},${sel.voce},${sel.i}` : null });
     box.scrollTop = scorso;
     box.classList.toggle('vecchio', !analisi || !analisi.score);
   }

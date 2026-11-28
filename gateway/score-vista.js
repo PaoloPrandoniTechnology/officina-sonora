@@ -81,7 +81,9 @@
     const aperte = {}; // legature in attesa della nota successiva, per voce
     let alto = 0, massima = larghezza;
     righe.forEach((r, ri) => {
-      const stira = ri === righe.length - 1 && r.usata < larghezza * 0.75 ? 1 : Math.max(1, (larghezza - r.testa) / Math.max(1, r.usata - r.testa));
+      // si allargano le battute, non gli spazi di metro e armatura: la riga finisce giusta al margine
+      const larghezze = r.battute.reduce((n, x) => n + x.w, 0), fissi = r.usata - larghezze;
+      const stira = ri === righe.length - 1 && r.usata < larghezza * 0.75 ? 1 : Math.max(1, (larghezza - 2 - fissi) / Math.max(1, larghezze));
       // spazio sopra e sotto secondo le note più alte e più basse della riga
       const piani = voci.map((voce) => {
         const passi = r.battute.flatMap((x) => (x.b[voce] || []).filter((e) => e.midi !== null).map((e) => grafia(e.midi, x.tonalita).passo));
@@ -118,7 +120,8 @@
         if (m.titolo) out.push(`<text class="p-sezione" x="${x0 + 3}" y="${alto + 14}">${esc(m.titolo)}</text>`);
         const unita = A.unita(m.metro) || 32;
         const xDi = (pos) => x0 + 14 + (pos / unita) * (w - 18);
-        for (const a of m.b.accordi || []) out.push(`<text class="p-accordo" x="${xDi(a.pos) - 4}" y="${cima - 22}">${esc(a.sigla)}</text>`);
+        // un accordo ripetuto nella stessa battuta si scrive una volta sola
+        for (const [k, a] of (m.b.accordi || []).entries()) if (!k || a.sigla !== m.b.accordi[k - 1].sigla) out.push(`<text class="p-accordo" x="${xDi(a.pos) - 4}" y="${cima - 22}">${esc(a.sigla)}</text>`);
         for (const p of piani) disegnaBattuta(p, m, unita, xDi, yDi);
         x = x0 + w;
         out.push(`<line class="p-stanghetta" x1="${x}" x2="${x}" y1="${cima}" y2="${fondo}"/>`);
