@@ -255,3 +255,17 @@
 {"ts":"2026-11-28T20:35:55.500Z","sezione":"comandi","chiave":"riprendi","prima":{"pausa":true},"dopo":{}}
 {"ts":"2026-11-28T20:35:55.584Z","sezione":"comandi","chiave":"sfondi_avvia","prima":{},"dopo":{}}
 {"ts":"2026-11-28T20:43:37.918Z","sezione":"comandi","chiave":"riprendi","prima":{"pausa":true},"dopo":{}}
+{"ts":"2026-11-28T20:47:26.099Z","sezione":"generi","chiave":"Pop-inglese","prima":{"peso":1,"attivo":false,"note":[]},"dopo":{"peso":1,"attivo":true,"note":[]}}
+{"ts":"2026-11-28T20:47:28.239Z","sezione":"generi","chiave":"Canzone-italiana","prima":{"peso":1,"attivo":false,"note":[]},"dopo":{"peso":1,"attivo":true,"note":[]}}
+{"ts":"2026-11-28T20:47:30.548Z","sezione":"generi","chiave":"Pop-inglese","prima":{"peso":1,"attivo":true,"note":[]},"dopo":{"peso":1,"attivo":true,"note":[]}}
+{"ts":"2026-11-28T20:47:38.444Z","sezione":"generi","chiave":"Bossa-nova-chitarra","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:47:44.892Z","sezione":"generi","chiave":"Drum-and-bass-soft","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:47:47.282Z","sezione":"generi","chiave":"Flamenco-chitarra","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:47:50.886Z","sezione":"generi","chiave":"Manouche-swing","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:47:59.461Z","sezione":"generi","chiave":"Score-cinematico","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:48:16.366Z","sezione":"generi","chiave":"Jazz-lounge","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:48:24.811Z","sezione":"generi","chiave":"Reggae-dub-morbido","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:48:26.631Z","sezione":"generi","chiave":"Afro-latin-groove","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:48:31.262Z","sezione":"generi","chiave":"Funk-groove","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:48:40.396Z","sezione":"generi","chiave":"Hatha-base","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T20:48:46.197Z","sezione":"generi","chiave":"Restorative","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}

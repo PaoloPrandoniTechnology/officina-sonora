@@ -1,0 +1,88 @@
+{
+  "versione": 24,
+  "bpm_range": {
+    "Power-yoga": "115-140",
+    "Meditazione": "30-70",
+    "Pranayama-respiro": "55-75",
+    "Hatha-base": "72-92",
+    "Yin-Savasana": "40-65",
+    "Restorative": "54-78",
+    "Sound-bath-rilassamento": "35-60",
+    "Post-rock-strumentale": "95-115",
+    "Reggae-dub-morbido": "65-97"
+  },
+  "struttura_pref": {
+    "Sound-bath-rilassamento": [
+      "piatto"
+    ],
+    "Yin-Savasana": [
+      "piatto",
+      "onda"
+    ],
+    "Meditazione": [
+      "piatto",
+      "onda"
+    ],
+    "Restorative": [
+      "onda"
+    ],
+    "Post-rock-strumentale": [
+      "crescendo"
+    ],
+    "Hatha-base": [
+      "arco",
+      "onda"
+    ],
+    "Pranayama-respiro": [
+      "piatto",
+      "onda"
+    ]
+  },
+  "style_extra": [],
+  "stile_generi": {
+    "Meditazione": [
+      "spiritual",
+      "serene"
+    ],
+    "Pranayama-respiro": [
+      "peaceful",
+      "calming"
+    ],
+    "Hatha-base": [
+      "warm",
+      "relaxed"
+    ],
+    "Power-yoga": [
+      "uplifting",
+      "energetic"
+    ],
+    "Sound-bath-rilassamento": [
+      "spacious",
+      "meditative"
+    ],
+    "Restorative": [
+      "gentle",
+      "nurturing"
+    ],
+    "Post-rock-strumentale": [
+      "atmospheric",
+      "cinematic"
+    ]
+  },
+  "style_avoid": [],
+  "blocchi_generi": {},
+  "durata_hint": {
+    "Meditazione": "240-270",
+    "Pranayama-respiro": "190-230",
+    "Hatha-base": "190-230",
+    "Vinyasa-dinamico": "150-210",
+    "Power-yoga": "120-200",
+    "Yin-Savasana": "240-270",
+    "Restorative": "240-270",
+    "Sound-bath-rilassamento": "240-270",
+    "Post-rock-strumentale": "240-270",
+    "Reggae-dub-morbido": "180-270"
+  },
+  "note": "Confermati i parametri attuali, i brani di Hatha-base, Restorative e Pranayama-respiro continuano a riscuotere il massimo gradimento dall'utente.",
+  "aggiornato": "2026-11-28T20:10:24.064Z"
+}
