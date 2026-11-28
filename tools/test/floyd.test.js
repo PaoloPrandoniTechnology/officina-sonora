@@ -112,6 +112,54 @@ test('migrazione: sei generi sospesi, rilanciabile senza doppioni e senza rispeg
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('schede Floyd: varianti vere con colore e forme proprie al posto dei segnaposto; le scelte dell’utente restano', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const { migra } = require('../migra-floyd.js');
+  const RADICE = path.join(__dirname, '..', '..');
+  const dir = fs.mkdtempSync(path.join(RADICE, 'state', 'prova-floyd-'));
+  const leggi = (n) => JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'));
+  try {
+    const segnaposto = { name: 'Floyd-classico', strutture: ['arco', 'crescendo'], varianti: [{ nome: 'base', keywords: 'x' }], en: { genre: 'mio' } };
+    const mio = { name: 'Floyd-Gilmour', strutture: ['onda'], varianti: [{ nome: 'mia', keywords: 'y' }] };
+    fs.writeFileSync(path.join(dir, 'catalogo.json'), JSON.stringify({ raccolte: [], categories: [segnaposto, mio], strutture: { arco: ['[intro]'] } }));
+    fs.writeFileSync(path.join(dir, 'parametri.json'), '{}');
+    migra(dir);
+    migra(dir);
+    const cat = leggi('catalogo.json');
+    const classico = cat.categories.find((c) => c.name === 'Floyd-classico');
+    assert.equal(classico.varianti.length, 4);
+    assert.ok(classico.varianti.every((v) => v.colore && v.keywords === v.colore && v.nome !== 'base'));
+    assert.deepEqual(classico.en, { genre: 'mio' }, 'il resto della scheda non si tocca');
+    assert.deepEqual(classico.strutture, ['suite', 'ballata']);
+    assert.deepEqual([cat.categories.find((c) => c.name === 'Floyd-Gilmour').strutture, cat.categories.find((c) => c.name === 'Floyd-Gilmour').varianti.length], [['onda'], 1]);
+    assert.ok(cat.strutture.arco);
+    for (const n of ['suite', 'viaggio', 'ballata']) {
+      assert.ok(cat.strutture[n].filter((x) => x === '[verse]').length >= 3, n);
+      assert.deepEqual([cat.strutture[n][0], cat.strutture[n].at(-1)], ['[intro]', '[outro]'], n);
+    }
+    for (const c of cat.categories.filter((c) => c.name !== 'Floyd-classico' && c.name !== 'Floyd-Gilmour')) {
+      assert.equal(c.varianti.length, 4, c.name);
+      assert.equal(c.strutture.length, 2, c.name);
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('il colore di una variante entra nello stile anche con l’organico, senza nominare strumenti o voci', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const L = new Function('CFG', 'path', fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'lib-apprendimento.js'), 'utf8') + '\nreturn { componiStile, erroreBlocco };')({ dir: path.join(__dirname, '..', '..'), lingue: [] }, path);
+  const cat = { en: { genre: 'rock', instruments: { a: 'loud guitar' } }, organico: { fissi: ['a'] }, stile: 'rock' };
+  const stile = (v) => L.componiStile(cat, v, ['a'], '', {}, {});
+  assert.match(stile({ nome: 'x', keywords: 'wide open horizons', colore: 'wide open horizons' }), /loud guitar, wide open horizons/);
+  assert.doesNotMatch(stile({ nome: 'y', keywords: 'banjo picking' }), /banjo/, 'senza colore le varianti restano fuori come prima');
+  const { EPOCHE } = require('../migra-floyd.js');
+  for (const t of EPOCHE.flatMap((e) => e.colori_stile.flatMap(([, c]) => c.split(', ')))) {
+    assert.equal(L.erroreBlocco(t, { strumentale: true }), '', t);
+    assert.doesNotMatch(t, /guitar|bass|drum|organ|synth|piano|sax|string/i, t);
+  }
+});
+
 test('durata: il genere che scrive la sua supera il massimo generale (fino a 360 s), gli altri no', () => {
   const fs = require('fs');
   const path = require('path');

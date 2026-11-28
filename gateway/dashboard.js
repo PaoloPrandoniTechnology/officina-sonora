@@ -1025,6 +1025,8 @@
   const TIP_STRUTTURE = {
     piatto: 'Energia costante, senza picchi.', onda: 'Energia che sale e scende a ondate.', arco: 'Cresce fino al centro e poi si distende.',
     crescendo: 'Cresce gradualmente fino al finale.', loop: 'Sezioni che ritornano in ciclo.',
+    suite: 'Forma lunga: due strofe, ritornello, ponte, ancora strofa e ritornello.', viaggio: 'Forma lunga: il ponte porta lontano a metà del brano.',
+    ballata: 'Forma lunga con lancio prima dei ritornelli e una terza strofa dopo il ponte.',
   };
   // cosa fa un termine: spiegazione ed effetto della sua famiglia
   function spiega(t) {

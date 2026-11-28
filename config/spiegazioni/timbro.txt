@@ -104,3 +104,27 @@ warm pads|tappeti caldi
 wide reverb|riverbero largo
 wind pad|tappeto che ricorda il vento
 woodwind warmth|calore dei legni
+cosmic atmosphere|atmosfera cosmica, spaziale
+long hypnotic build|lunga crescita ipnotica
+urgent restless momentum|slancio urgente e inquieto
+fuzzy raw energy|energia ruvida e distorta
+dreamy pastoral calm|calma sognante e campestre
+gentle drifting passages|passaggi delicati che vanno alla deriva
+ritualistic tension|tensione da rituale
+slowly swelling crescendo|crescendo lento che si gonfia
+brooding verses|strofe cupe e raccolte
+huge dramatic climax|grande culmine drammatico
+bluesy swagger|andatura spavalda di sapore blues
+gritty and confident|grintoso e sicuro
+wistful hushed verses|strofe sommesse e nostalgiche
+swelling emotional chorus|ritornello emotivo che si apre
+relentless mechanical drive|spinta meccanica che non molla
+ominous tension|tensione minacciosa
+wide open horizons|orizzonti aperti
+patient soaring climax|culmine che sale con calma e si libra
+intimate quiet opening|apertura intima e quieta
+warm reflective feel|sensazione calda e riflessiva
+uplifting anthemic lift|slancio da inno che solleva
+bright triumphant finale|finale luminoso e trionfale
+twilight melancholy|malinconia del crepuscolo
+aching slow build|crescita lenta e struggente

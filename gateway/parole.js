@@ -58,11 +58,15 @@ function crea({ base = BASE, testi, adesso = () => new Date() } = {}) {
 
   async function proponiTesto(nome, tema) {
     const { cat, g, lingua } = genere(nome);
-    const struttura = ((cat.strutture || {})[(g.strutture || [])[0]] || ['[verse]', '[chorus]', '[verse]', '[chorus]', '[bridge]', '[chorus]'])
-      .map((t) => t.replace(/[[\]]/g, '')).filter((t) => t !== 'intro' && t !== 'outro');
+    const cantata = (nomeForma) => ((cat.strutture || {})[nomeForma] || []).map((t) => t.replace(/[[\]]/g, '')).filter((t) => t !== 'intro' && t !== 'outro');
+    const prima = cantata((g.strutture || [])[0]);
+    const struttura = prima.length ? prima : ['verse', 'chorus', 'verse', 'chorus', 'bridge', 'chorus'];
     // genere lungo (durata minima da 270 s): più strofe, e sezioni senza parole per introduzione, assolo e coda
     const lungo = Number((/^\s*(\d+)\s*-/.exec(g.durata || '') || [])[1]) >= 270;
-    const cantate = lungo ? ['verse', 'pre-chorus', 'chorus', 'verse', 'chorus', 'bridge', 'verse', 'chorus'] : struttura;
+    // le forme lunghe del genere (tre strofe) si alternano di testo in testo
+    const lunghe = (g.strutture || []).map(cantata).filter((s) => s.filter((t) => t === 'verse').length >= 3);
+    const quanti = archivio().filter((t) => t.genere === nome).length;
+    const cantate = !lungo ? struttura : lunghe.length ? lunghe[quanti % lunghe.length] : ['verse', 'pre-chorus', 'chorus', 'verse', 'chorus', 'bridge', 'verse', 'chorus'];
     const recenti = archivio().filter((t) => t.genere === nome).slice(-8).map((t) => t.titolo).filter(Boolean);
     const j = await chiedi(SISTEMA, `Scrivi il testo di una canzone in lingua "${lingua.en}".
 Genere: ${g.genere || nome}. Atmosfera: ${g.stile || ''}.

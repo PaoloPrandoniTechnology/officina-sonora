@@ -290,7 +290,8 @@ Ogni genere ha un **organico** curato (campo `organico` del catalogo):
 
 Ogni strumento è descritto con timbro e tecnica (per esempio *crunchy tube amp rhythm guitar*) nel campo
 `en.instruments`. Nei generi con organico le parole delle **varianti non entrano nello stile**, perché nominavano
-altri strumenti. Le parole aggiunte dalla revisione automatica sono solo di **atmosfera**, al massimo due per genere.
+altri strumenti; fa eccezione il campo `colore` di una variante (solo atmosfera e andamento, come nei
+[generi Floyd](#generi-in-stile-pink-floyd)). Le parole aggiunte dalla revisione automatica sono solo di **atmosfera**, al massimo due per genere.
 Per cambiare un organico modifica `strumenti`, `en.instruments` e `organico`, poi `node tools\genera-vocabolario.js`
 e aggiungi le spiegazioni in `config\spiegazioni` (quelle dei suoni sono in `suoni.txt`).
 
@@ -753,6 +754,7 @@ predefinito, evidenziato quello cambiato. Per tornare al predefinito svuota il c
 | arco | cresce fino al centro, poi si distende |
 | crescendo | cresce fino al finale |
 | loop | parti che ritornano |
+| suite · viaggio · ballata | forme lunghe con tre strofe (generi Floyd) |
 
 ##### Note per il sistema
 
@@ -1214,6 +1216,18 @@ alterna alla chitarra in strofa e ponte e lo riprende nel finale, spostandolo su
 **7/4**; tiene gli accordi fermi, senza salti di tonalità; fa **salire e infittire** gli assoli. Strumentali e
 cantati durano 5-6 minuti. I cantati usano solo i descrittori di stile: riff, accordi e assoli della pagina
 Composizione non vi arrivano.
+
+**Varianti e forme.** Ogni epoca ha quattro **varianti** di atmosfera, che si alternano e pesano sui voti: il loro
+*colore* (solo atmosfera e andamento, mai strumenti) entra nello stile.
+
+| Epoca | Varianti | Forme |
+|---|---|---|
+| Psichedelico | cosmica, febbrile, sognante, rituale | *viaggio*, *suite* |
+| Classico | dramma, graffiante, malinconica, inesorabile | *suite*, *ballata* |
+| Gilmour | orizzonte, intima, trionfale, crepuscolare | *ballata*, *viaggio* |
+
+Le tre forme hanno **tre strofe**: nei cantati si alternano di testo in testo. Negli strumentali la successione delle
+sezioni resta quella delle forme del compositore ([Composizione → Forme](#composizione)).
 
 Lo score ha una sola linea per il tema: il riff vi è scritto nel registro grave, ma quale strumento lo suoni lo
 decide YuE2. Per riportare sui generi il suono scritto nel progetto (sovrascrive strumenti e descrittori delle sei

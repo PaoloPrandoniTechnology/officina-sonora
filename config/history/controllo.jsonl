@@ -251,3 +251,7 @@
 {"ts":"2026-11-28T20:20:34.846Z","sezione":"generi","chiave":"Canzone-italiana","prima":{"peso":1,"attivo":false,"note":[]},"dopo":{"peso":1,"attivo":true,"note":[]}}
 {"ts":"2026-11-28T20:20:37.252Z","sezione":"generi","chiave":"Canzone-italiana","prima":{"peso":1,"attivo":true,"note":[]},"dopo":{"peso":1,"attivo":false,"note":[]}}
 {"ts":"2026-11-28T20:20:38.731Z","sezione":"generi","chiave":"Pop-inglese","prima":{"peso":1,"attivo":true,"note":[]},"dopo":{"peso":1,"attivo":false,"note":[]}}
+{"ts":"2026-11-28T20:33:33.248Z","sezione":"comandi","chiave":"sfondi_avvia","prima":{},"dopo":{}}
+{"ts":"2026-11-28T20:35:55.500Z","sezione":"comandi","chiave":"riprendi","prima":{"pausa":true},"dopo":{}}
+{"ts":"2026-11-28T20:35:55.584Z","sezione":"comandi","chiave":"sfondi_avvia","prima":{},"dopo":{}}
+{"ts":"2026-11-28T20:43:37.918Z","sezione":"comandi","chiave":"riprendi","prima":{"pausa":true},"dopo":{}}

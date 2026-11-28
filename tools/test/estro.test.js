@@ -140,6 +140,7 @@ test('organico: fissi sempre, uno a scelta che cambia; niente varianti né doppi
     }
     const stile = L.componiStile(cat, cat.varianti[0], L.strumentiDelGruppo(cat, g), '', {});
     assert.ok(stile.includes(cat.en.instruments[fissi[0]]) && stile.includes(cat.en.space), stile);
-    if (cat.varianti[0].keywords !== cat.stile) assert.ok(!stile.includes(cat.varianti[0].keywords), stile);
+    if (cat.varianti[0].colore) assert.ok(stile.includes(cat.varianti[0].colore), stile);
+    else if (cat.varianti[0].keywords !== cat.stile) assert.ok(!stile.includes(cat.varianti[0].keywords), stile);
   }
 });

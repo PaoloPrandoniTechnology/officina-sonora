@@ -18,6 +18,10 @@ const EPOCHE = [
       RITMICA, ['batteria con tom', 'tom heavy drums with mallets and cymbal swells', 'fisso'],
       ['organo di sottofondo', 'quiet organ far in the background', 'scelta'], ['rumori di nastro', 'faint tape effects in the background', 'scelta'],
     ],
+    forme: ['viaggio', 'suite'],
+    // [nome della variante, colore: atmosfera e andamento, mai strumenti]
+    colori_stile: [['cosmica', 'cosmic atmosphere, long hypnotic build'], ['febbrile', 'urgent restless momentum, fuzzy raw energy'],
+      ['sognante', 'dreamy pastoral calm, gentle drifting passages'], ['rituale', 'ritualistic tension, slowly swelling crescendo']],
     colori: ['#14062b', '#7b2fbf', '#f2a33a'], immagine: 'swirling liquid light show nebula over a dark planet, 1960s psychedelic poster art, deep violet and orange',
     temi: 'distant planets, a childhood garden at night, strange machines dreaming, voices from the radio, getting lost on purpose',
   },
@@ -30,6 +34,9 @@ const EPOCHE = [
       RITMICA, ['batteria larga', 'relaxed roomy drums with soft toms', 'fisso'],
       ['synth di sottofondo', 'subtle synth pad far in the background', 'scelta'], ['organo di sottofondo', 'quiet organ far in the background', 'scelta'],
     ],
+    forme: ['suite', 'ballata'],
+    colori_stile: [['dramma', 'brooding verses, huge dramatic climax'], ['graffiante', 'bluesy swagger, gritty and confident'],
+      ['malinconica', 'wistful hushed verses, swelling emotional chorus'], ['inesorabile', 'relentless mechanical drive, ominous tension']],
     colori: ['#05070d', '#1f6f8b', '#f4d35e'], immagine: 'lone beam of light crossing a vast black space into a faint spectrum, surreal 1970s album art, minimal',
     temi: 'the weight of passing time, an empty chair where a friend used to be, money and machines, a wall built one small refusal at a time, the quiet before a mind gives way',
   },
@@ -42,10 +49,23 @@ const EPOCHE = [
       RITMICA, ['batteria ampia', 'big reverberant drums', 'fisso'],
       ['synth di sottofondo', 'subtle synth pad far in the background', 'scelta'], ['organo di sottofondo', 'quiet organ far in the background', 'scelta'],
     ],
+    forme: ['ballata', 'viaggio'],
+    colori_stile: [['orizzonte', 'wide open horizons, patient soaring climax'], ['intima', 'intimate quiet opening, warm reflective feel'],
+      ['trionfale', 'uplifting anthemic lift, bright triumphant finale'], ['crepuscolare', 'twilight melancholy, aching slow build']],
     colori: ['#0e2233', '#4b8bbe', '#f6e7c1'], immagine: 'endless calm sea of clouds at dawn with a small boat, painterly surreal landscape, blue and pale gold',
     temi: 'silence between two people, signals sent and never answered, the river of youth, starting again, high hills seen from far away',
   },
 ];
+
+// Forme lunghe, con tre strofe
+const sez = (t) => t.split(' ').map((x) => `[${x}]`);
+const FORME = {
+  suite: sez('intro verse verse chorus bridge verse chorus outro'),
+  viaggio: sez('intro verse chorus verse bridge verse chorus outro'),
+  ballata: sez('intro verse pre-chorus chorus verse pre-chorus chorus bridge verse chorus outro'),
+};
+const variantiDi = (e) => e.colori_stile.map(([nome, colore]) => ({ nome, keywords: colore, colore }));
+const segnaposto = (c) => (c.varianti || []).length === 1 && c.varianti[0].nome === 'base';
 
 function genere(e, cantato) {
   const nome = cantato ? `${e.nome} cantato` : e.nome;
@@ -62,7 +82,7 @@ function genere(e, cantato) {
     bpm: e.bpm,
     durata: '300-355',
     attivita: 'ascolto attento',
-    strutture: ['arco', 'crescendo'],
+    strutture: e.forme,
     stile: `${e.en.genre}, ${e.en.mood}`,
     tonalita: e.tonalita,
     strumenti: e.strumenti.map((s) => s[0]),
@@ -73,7 +93,7 @@ function genere(e, cantato) {
     melodia: 'frasi di chitarra con bending, riff di basso che ritorna',
     accordi: 'accordi tenuti, vamp e sospesi',
     ritmica: 'tempo lento e spazioso',
-    varianti: [{ nome: 'base', keywords: `${e.en.genre}, ${e.en.mood}` }],
+    varianti: variantiDi(e),
     colori: e.colori,
     copertina: { font: 'Georgia', corsivo: false, etichetta: nome, prompt: `${e.immagine}, no text` },
     en: { ...e.en, instruments: Object.fromEntries(e.strumenti.map((s) => [s[0], s[1]])), influences: {} },
@@ -90,6 +110,7 @@ function migra(dir, { suono = false } = {}) {
   const cat = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   const par = JSON.parse(fs.readFileSync(PARAMETRI, 'utf8'));
   if (!(cat.raccolte || []).some((r) => r.nome === 'Floyd')) cat.raccolte = [...(cat.raccolte || []), { nome: 'Floyd', playlist: 'Floyd' }];
+  const aggiornatiSchede = new Set();
   const nuovi = EPOCHE.flatMap((e) => [genere(e, false), genere(e, true)]).filter((g) => !cat.categories.some((c) => c.name === g.name));
   par.generi = par.generi || {};
   const aggiornati = suono ? EPOCHE.flatMap((e) => [genere(e, false), genere(e, true)]).filter((g) => {
@@ -99,10 +120,22 @@ function migra(dir, { suono = false } = {}) {
   }) : [];
   for (const g of nuovi) par.generi[g.name] = { peso: 1, attivo: false, note: [] };
   cat.categories.push(...nuovi);
+  // le forme si aggiungono a quelle del catalogo; un catalogo che non le elenca usa quelle di serie del codice
+  if (cat.strutture) cat.strutture = { ...FORME, ...cat.strutture };
+  // schede ancora con la variante segnaposto: varianti e forme vere, il resto resta com'è
+  for (const e of EPOCHE) {
+    for (const g of [genere(e, false), genere(e, true)]) {
+      const c = cat.categories.find((x) => x.name === g.name);
+      if (!c || !segnaposto(c)) continue;
+      c.varianti = g.varianti;
+      if (cat.strutture && String(c.strutture) === 'arco,crescendo') c.strutture = [...g.strutture];
+      aggiornatiSchede.add(g.name);
+    }
+  }
   // prima i parametri: un genere non deve mai comparire acceso
   if (nuovi.length) scriviAtomico(PARAMETRI, JSON.stringify(par, null, 2));
   scriviAtomico(FILE, JSON.stringify(cat, null, 2));
-  return [...nuovi, ...aggiornati.filter((g) => !nuovi.some((n) => n.name === g.name))].map((g) => g.name);
+  return [...new Set([...nuovi, ...aggiornati].map((g) => g.name).concat([...aggiornatiSchede]))];
 }
 
 if (require.main === module) {
@@ -110,4 +143,4 @@ if (require.main === module) {
   const dir = process.argv.slice(2).find((a) => !a.startsWith('--')) || path.join(__dirname, '..', 'config');
   console.log('aggiunti o aggiornati:', migra(dir, { suono }).join(', ') || 'nessuno');
 }
-module.exports = { migra };
+module.exports = { migra, EPOCHE };

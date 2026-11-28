@@ -4207,8 +4207,8 @@
       "durata": "300-355",
       "attivita": "ascolto attento",
       "strutture": [
-        "arco",
-        "crescendo"
+        "viaggio",
+        "suite"
       ],
       "stile": "guitar driven psychedelic rock, mysterious, raw, trance like",
       "tonalita": [
@@ -4249,8 +4249,24 @@
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
-          "nome": "base",
-          "keywords": "guitar driven psychedelic rock, mysterious, raw, trance like"
+          "nome": "cosmica",
+          "keywords": "cosmic atmosphere, long hypnotic build",
+          "colore": "cosmic atmosphere, long hypnotic build"
+        },
+        {
+          "nome": "febbrile",
+          "keywords": "urgent restless momentum, fuzzy raw energy",
+          "colore": "urgent restless momentum, fuzzy raw energy"
+        },
+        {
+          "nome": "sognante",
+          "keywords": "dreamy pastoral calm, gentle drifting passages",
+          "colore": "dreamy pastoral calm, gentle drifting passages"
+        },
+        {
+          "nome": "rituale",
+          "keywords": "ritualistic tension, slowly swelling crescendo",
+          "colore": "ritualistic tension, slowly swelling crescendo"
         }
       ],
       "colori": [
@@ -4300,8 +4316,8 @@
       "durata": "300-355",
       "attivita": "ascolto attento",
       "strutture": [
-        "arco",
-        "crescendo"
+        "viaggio",
+        "suite"
       ],
       "stile": "guitar driven psychedelic rock, mysterious, raw, trance like",
       "tonalita": [
@@ -4342,8 +4358,24 @@
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
-          "nome": "base",
-          "keywords": "guitar driven psychedelic rock, mysterious, raw, trance like"
+          "nome": "cosmica",
+          "keywords": "cosmic atmosphere, long hypnotic build",
+          "colore": "cosmic atmosphere, long hypnotic build"
+        },
+        {
+          "nome": "febbrile",
+          "keywords": "urgent restless momentum, fuzzy raw energy",
+          "colore": "urgent restless momentum, fuzzy raw energy"
+        },
+        {
+          "nome": "sognante",
+          "keywords": "dreamy pastoral calm, gentle drifting passages",
+          "colore": "dreamy pastoral calm, gentle drifting passages"
+        },
+        {
+          "nome": "rituale",
+          "keywords": "ritualistic tension, slowly swelling crescendo",
+          "colore": "ritualistic tension, slowly swelling crescendo"
         }
       ],
       "colori": [
@@ -4389,8 +4421,8 @@
       "durata": "300-355",
       "attivita": "ascolto attento",
       "strutture": [
-        "arco",
-        "crescendo"
+        "suite",
+        "ballata"
       ],
       "stile": "guitar driven 1970s progressive rock, melancholic, powerful, introspective",
       "tonalita": [
@@ -4434,8 +4466,24 @@
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
-          "nome": "base",
-          "keywords": "guitar driven 1970s progressive rock, melancholic, powerful, introspective"
+          "nome": "dramma",
+          "keywords": "brooding verses, huge dramatic climax",
+          "colore": "brooding verses, huge dramatic climax"
+        },
+        {
+          "nome": "graffiante",
+          "keywords": "bluesy swagger, gritty and confident",
+          "colore": "bluesy swagger, gritty and confident"
+        },
+        {
+          "nome": "malinconica",
+          "keywords": "wistful hushed verses, swelling emotional chorus",
+          "colore": "wistful hushed verses, swelling emotional chorus"
+        },
+        {
+          "nome": "inesorabile",
+          "keywords": "relentless mechanical drive, ominous tension",
+          "colore": "relentless mechanical drive, ominous tension"
         }
       ],
       "colori": [
@@ -4485,8 +4533,8 @@
       "durata": "300-355",
       "attivita": "ascolto attento",
       "strutture": [
-        "arco",
-        "crescendo"
+        "suite",
+        "ballata"
       ],
       "stile": "guitar driven 1970s progressive rock, melancholic, powerful, introspective",
       "tonalita": [
@@ -4530,8 +4578,24 @@
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
-          "nome": "base",
-          "keywords": "guitar driven 1970s progressive rock, melancholic, powerful, introspective"
+          "nome": "dramma",
+          "keywords": "brooding verses, huge dramatic climax",
+          "colore": "brooding verses, huge dramatic climax"
+        },
+        {
+          "nome": "graffiante",
+          "keywords": "bluesy swagger, gritty and confident",
+          "colore": "bluesy swagger, gritty and confident"
+        },
+        {
+          "nome": "malinconica",
+          "keywords": "wistful hushed verses, swelling emotional chorus",
+          "colore": "wistful hushed verses, swelling emotional chorus"
+        },
+        {
+          "nome": "inesorabile",
+          "keywords": "relentless mechanical drive, ominous tension",
+          "colore": "relentless mechanical drive, ominous tension"
         }
       ],
       "colori": [
@@ -4577,8 +4641,8 @@
       "durata": "300-355",
       "attivita": "ascolto attento",
       "strutture": [
-        "arco",
-        "crescendo"
+        "ballata",
+        "viaggio"
       ],
       "stile": "guitar driven atmospheric rock, soaring, emotional, nostalgic",
       "tonalita": [
@@ -4620,8 +4684,24 @@
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
-          "nome": "base",
-          "keywords": "guitar driven atmospheric rock, soaring, emotional, nostalgic"
+          "nome": "orizzonte",
+          "keywords": "wide open horizons, patient soaring climax",
+          "colore": "wide open horizons, patient soaring climax"
+        },
+        {
+          "nome": "intima",
+          "keywords": "intimate quiet opening, warm reflective feel",
+          "colore": "intimate quiet opening, warm reflective feel"
+        },
+        {
+          "nome": "trionfale",
+          "keywords": "uplifting anthemic lift, bright triumphant finale",
+          "colore": "uplifting anthemic lift, bright triumphant finale"
+        },
+        {
+          "nome": "crepuscolare",
+          "keywords": "twilight melancholy, aching slow build",
+          "colore": "twilight melancholy, aching slow build"
         }
       ],
       "colori": [
@@ -4671,8 +4751,8 @@
       "durata": "300-355",
       "attivita": "ascolto attento",
       "strutture": [
-        "arco",
-        "crescendo"
+        "ballata",
+        "viaggio"
       ],
       "stile": "guitar driven atmospheric rock, soaring, emotional, nostalgic",
       "tonalita": [
@@ -4714,8 +4794,24 @@
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
-          "nome": "base",
-          "keywords": "guitar driven atmospheric rock, soaring, emotional, nostalgic"
+          "nome": "orizzonte",
+          "keywords": "wide open horizons, patient soaring climax",
+          "colore": "wide open horizons, patient soaring climax"
+        },
+        {
+          "nome": "intima",
+          "keywords": "intimate quiet opening, warm reflective feel",
+          "colore": "intimate quiet opening, warm reflective feel"
+        },
+        {
+          "nome": "trionfale",
+          "keywords": "uplifting anthemic lift, bright triumphant finale",
+          "colore": "uplifting anthemic lift, bright triumphant finale"
+        },
+        {
+          "nome": "crepuscolare",
+          "keywords": "twilight melancholy, aching slow build",
+          "colore": "twilight melancholy, aching slow build"
         }
       ],
       "colori": [
@@ -4773,6 +4869,39 @@
     }
   ],
   "strutture": {
+    "suite": [
+      "[intro]",
+      "[verse]",
+      "[verse]",
+      "[chorus]",
+      "[bridge]",
+      "[verse]",
+      "[chorus]",
+      "[outro]"
+    ],
+    "viaggio": [
+      "[intro]",
+      "[verse]",
+      "[chorus]",
+      "[verse]",
+      "[bridge]",
+      "[verse]",
+      "[chorus]",
+      "[outro]"
+    ],
+    "ballata": [
+      "[intro]",
+      "[verse]",
+      "[pre-chorus]",
+      "[chorus]",
+      "[verse]",
+      "[pre-chorus]",
+      "[chorus]",
+      "[bridge]",
+      "[verse]",
+      "[chorus]",
+      "[outro]"
+    ],
     "piatto": [
       "[intro]",
       "[verse]",

@@ -55,7 +55,7 @@ Proponi linee guida aggiornate SOLO se servono miglioramenti chiari. Rispondi co
 - "stile_generi": oggetto categoria -> array di max 2 termini da aggiungere al prompt di stile di quel genere, solo per le categorie dei brani votati, coerenti con il genere e copiati ESATTAMENTE da questo elenco: ${[...ammessi].join('; ')}
 - "durata_hint": oggetto categoria -> "min-max" in secondi (tra 120 e 270), solo per le categorie da cambiare
 - "bpm_range": oggetto categoria -> "min-max" bpm, solo per le categorie da cambiare (resta nella fascia della loro energia, +/- 15 bpm al massimo)
-- "struttura_pref": oggetto categoria -> array di strutture preferite tra piatto, onda, arco, crescendo, loop (solo tra quelle gia' previste per la categoria)
+- "struttura_pref": oggetto categoria -> array di strutture preferite tra ${Object.keys(CFG.strutture).join(', ')} (solo tra quelle gia' previste per la categoria)
 - "note": una frase in italiano che spiega il motivo delle modifiche
 Niente nomi di artisti o marchi.`;
   const j = await llmJson(system, user, 1500);

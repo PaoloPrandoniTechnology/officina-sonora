@@ -377,8 +377,9 @@ function blocchiStile(cat, variante, strumenti, influenza, guidance, { bpm, tona
   const note = direttive || (((typeof CFG !== 'undefined' && CFG.generiOverride) || {})[cat.name] || {}).direttive || [];
   const en = cat.en || { genre: cat.stile };
   // le varianti segnaposto ripetono per intero la descrizione del genere: si saltano
-  // con un organico definito le varianti non si aggiungono: nominano altri strumenti e confondono il mix
-  const colore = variante && !cat.organico && !(cat.en && variante.keywords === cat.stile) ? variante.keywords : '';
+  // con un organico definito entra solo il «colore» della variante (atmosfera e andamento): le sue parole
+  // chiave nominano altri strumenti e confondono il mix
+  const colore = !variante ? '' : variante.colore || (!cat.organico && !(cat.en && variante.keywords === cat.stile) ? variante.keywords : '');
   const mio = (guidance.blocchi_generi || {})[cat.name] || {};
   const esclusi = new Set([...(guidance.style_avoid || []), ...(mio.esclusi || [])].map((s) => String(s).trim().toLowerCase()));
   // [origine, termini, argomento]: l'argomento serve solo alla pagina Linee guida
