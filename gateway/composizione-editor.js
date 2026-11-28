@@ -8,6 +8,8 @@
   const durataTesto = (d) => (DURATE.find((x) => x[0] === d) || [0, `${d}/32`])[1];
   const nomeNota = (m) => NOTE[m % 12] + (Math.floor(m / 12) - 1);
   const MIN = 48, MAX = 84; // Do3 - Do6, come i controlli del compositore
+  // i riff di basso stanno più in basso: Do2 - Do4
+  const limiti = (tipo) => (tipo === 'riff' ? [36, 60] : [MIN, MAX]);
 
   // ---------- accordi ----------
   const GRADI = ['I', 'bII', 'II', 'bIII', 'III', 'IV', '#IV', 'V', 'bVI', 'VI', 'bVII', 'VII']; // per semitono
@@ -65,7 +67,7 @@
   };
   // di nuovo figure che sommano a 32; l'anticipo vale solo per la nota che tocca la fine della battuta
   function inFigure(note, tipo) {
-    const pausa = (d) => ({ d, pausa: true, app: false, ant: false, ...(tipo === 'richiamo' ? { midi: null } : {}), ...(tipo === 'assolo' ? { g: 'x' } : {}) });
+    const pausa = (d) => ({ d, pausa: true, app: false, ant: false, ...(tipo === 'richiamo' || tipo === 'riff' ? { midi: null } : {}), ...(tipo === 'assolo' ? { g: 'x' } : {}) });
     const out = [];
     let pos = 0;
     for (const { pos: da, ...n } of [...note].sort((a, b) => a.pos - b.pos)) {
@@ -101,6 +103,7 @@
     if (v.tipo === 'armonia') return { tipo: v.tipo, accordi: leggiAccordi(v.testo) };
     if (v.tipo === 'motivo' || v.tipo === 'cadenza') return { tipo: v.tipo, figure: leggiRitmo(v.testo) };
     if (v.tipo === 'assolo') return { tipo: v.tipo, figure: leggiRitmo(v.ritmo, v.gesti || '') };
+    if (v.tipo === 'riff') return { tipo: v.tipo, figure: leggiNote(v.testo) };
     if (v.tipo === 'richiamo') return { tipo: v.tipo, accordi: leggiAccordi(v.accordi), figure: leggiNote(v.note) };
     return { tipo: v.tipo, sezioni: leggiForma(v.testo) };
   }
@@ -109,36 +112,38 @@
     if (m.tipo === 'armonia') return { testo: scriviAccordi(m.accordi) };
     if (m.tipo === 'motivo' || m.tipo === 'cadenza') return { testo: scriviRitmo(m.figure) };
     if (m.tipo === 'assolo') return { ritmo: scriviRitmo(m.figure), gesti: scriviGesti(m.figure) };
+    if (m.tipo === 'riff') return { testo: scriviNote(m.figure) };
     if (m.tipo === 'richiamo') return { accordi: scriviAccordi(m.accordi), note: scriviNote(m.figure) };
     return { testo: scriviForma(m.sezioni) };
   }
 
-  const modello = { NOTE, DURATE, MIN, MAX, GRADI, TIPI, SEZ, durataTesto, nomeNota, smonta, monta, nomeAccordo, noteAccordo, leggiAccordi, scriviAccordi, leggiRitmo, scriviRitmo, scriviGesti, leggiNote, scriviNote, inNote, inFigure, posa, leggiForma, scriviForma, lunghezzaSezione, modelloDi, campiDi };
+  const modello = { NOTE, DURATE, MIN, MAX, limiti, GRADI, TIPI, SEZ, durataTesto, nomeNota, smonta, monta, nomeAccordo, noteAccordo, leggiAccordi, scriviAccordi, leggiRitmo, scriviRitmo, scriviGesti, leggiNote, scriviNote, inNote, inFigure, posa, leggiForma, scriviForma, lunghezzaSezione, modelloDi, campiDi };
   if (typeof module !== 'undefined') module.exports = modello;
   if (!radice) return;
 
   // ---------- timeline (usata nell'elenco, in piccolo, e nell'editor) ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const blocco = ({ peso, testo, sotto = '', classe = '', etichetta = '', stile = '' }) => `<div class="tl-blocco ${classe}" style="flex:${peso} 1 0${stile ? ';' + stile : ''}" title="${esc(etichetta)}"><b>${esc(testo)}</b>${sotto ? `<span>${esc(sotto)}</span>` : ''}</div>`;
-  const altezza = (midi) => (midi === null ? '' : `--alto:${Math.round(((midi - MIN) / (MAX - MIN)) * 100)}%`);
+  const altezza = (midi, [da, a]) => (midi === null ? '' : `--alto:${Math.round(((midi - da) / (a - da)) * 100)}%`);
 
   // la mini timeline dell'elenco: { tipo, accordi?, figure?, sezioni? }
   function timeline(m, { tonica = 0, gesti = {} } = {}) {
     if (m.sezioni) {
       return `<div class="tl tl-forma mini"><div class="tl-corsia">${m.sezioni.map((s) => blocco({ peso: (s.battute * lunghezzaSezione(s)) / 32, testo: SEZ[s.ruolo] || s.ruolo, sotto: `${s.battute} batt.${s.metro ? ` in ${s.metro}` : ''}${s.priorita ? ` · extra ${s.priorita}` : ''}`, classe: `ruolo-${s.ruolo}${s.priorita ? ' extra' : ''}`, etichetta: `${SEZ[s.ruolo] || s.ruolo}, ${s.battute} battute, ${s.priorita ? 'entra se la durata lo permette' : 'sempre presente'}` })).join('')}</div></div>`;
     }
+    const intonato = m.tipo === 'richiamo' || m.tipo === 'riff';
     const quante = Math.max(m.accordi ? m.accordi.length : 0, m.figure ? m.figure.length : 0);
     const colonne = Array.from({ length: quante }, (_, b) => {
       const accordi = m.accordi && m.accordi[b];
       const figure = m.figure && m.figure[b];
       return `<div class="tl-battuta"><small>${b + 1}</small>
         ${accordi ? `<div class="tl-corsia tl-accordi">${accordi.map((a) => blocco({ peso: 1, testo: a, sotto: nomeAccordo(smonta(a), tonica), classe: 'accordo', etichetta: `Battuta ${b + 1}, accordo ${a}` })).join('')}</div>` : ''}
-        ${figure ? `<div class="tl-corsia ${m.tipo === 'richiamo' ? 'tl-note' : 'tl-ritmo'}">${figure.map((f) => {
-          const testo = f.pausa ? '–' : m.tipo === 'richiamo' ? nomeNota(f.midi) : f.g !== undefined ? (gesti[f.g] ? gesti[f.g][0] : f.g) : (f.app ? '↘ ' : '') + '♪' + (f.ant ? ' ⌒' : '');
-          return blocco({ peso: f.d, testo, classe: `figura${f.pausa ? ' pausa' : ''}`, etichetta: `Battuta ${b + 1}, durata ${durataTesto(f.d)}`, stile: m.tipo === 'richiamo' ? altezza(f.midi) : '' });
+        ${figure ? `<div class="tl-corsia ${intonato ? 'tl-note' : 'tl-ritmo'}">${figure.map((f) => {
+          const testo = f.pausa ? '–' : intonato ? nomeNota(f.midi) : f.g !== undefined ? (gesti[f.g] ? gesti[f.g][0] : f.g) : (f.app ? '↘ ' : '') + '♪' + (f.ant ? ' ⌒' : '');
+          return blocco({ peso: f.d, testo, classe: `figura${f.pausa ? ' pausa' : ''}`, etichetta: `Battuta ${b + 1}, durata ${durataTesto(f.d)}`, stile: intonato ? altezza(f.midi, limiti(m.tipo)) : '' });
         }).join('')}</div>` : ''}</div>`;
     }).join('');
-    return `<div class="tl mini" style="--colonne:${m.tipo === 'motivo' || m.tipo === 'cadenza' ? 2 : m.tipo === 'assolo' ? 1 : 4}">${colonne}</div>`;
+    return `<div class="tl mini" style="--colonne:${m.tipo === 'motivo' || m.tipo === 'cadenza' || m.tipo === 'riff' ? 2 : m.tipo === 'assolo' ? 1 : 4}">${colonne}</div>`;
   }
   radice.EditorComposizione = { ...modello, esc, timeline, modelloDi, campiDi };
 })(typeof window !== 'undefined' ? window : null);

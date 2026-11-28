@@ -918,6 +918,7 @@ lo modifichi e ne crei di nuovo **senza scrivere codici**. Le modifiche valgono 
 | **Motivi** | 54 ritmi di due battute per andamento | nota o pausa, durata, appoggiatura, anticipo |
 | **Chiusure** | 20 ritmi con cui si chiude una frase: 5 generali e 5 per ogni stile Floyd | come i motivi, più *Andamento* |
 | **Assoli** | 48 frasi di una battuta: 12 generali e 12 per ogni stile Floyd | *Andamento*, durata e movimento di ogni nota: arrivo, passo, volta, arpeggio, salto, cromatica, ripetuta |
+| **Riff** | 13 riff di basso originali degli stili Floyd, due battute in Do (Do2-Do4) | *Andamento*, note, ottave e durate |
 | **Richiami** | 15 temi di pubblico dominio e 12 motivi originali Floyd, in Do | note, ottave, durate e accordi; fino a 8 battute |
 | **Forme** | 16 successioni di sezioni | tipo, lunghezza e *Metro* (4/4, 6/8, 7/4) di ogni sezione, ordine, se è sempre presente o *extra* |
 
@@ -1194,10 +1195,20 @@ melodia o testo del gruppo.
 | 1971-79 | Floyd classico | Floyd classico cantato | 60-80 |
 | 1987-2014 | Floyd Gilmour | Floyd Gilmour cantato | 64-92 |
 
-Solo per questi stili il compositore: usa sezioni in **6/8** e **7/4**; tiene gli accordi fermi, senza salti di
-tonalità; apre con una introduzione rada; fa **salire e infittire** gli assoli; riporta nel finale il **tema
-dell'apertura**. Strumentali e cantati durano 5-6 minuti. I cantati usano solo i descrittori di stile: accordi e
-assoli della pagina Composizione non vi arrivano.
+**La chitarra è la protagonista**, insieme a riff di basso potenti; synth e organo sono l'unico strumento a scelta e
+stanno sullo sfondo; la batteria cambia con l'epoca. Nello stile i primi due strumenti sono sempre chitarra solista e
+basso con il riff.
+
+Solo per questi stili il compositore: sceglie un **riff di basso** per brano, lo suona da solo nell'apertura, lo
+alterna alla chitarra in strofa e ponte e lo riprende nel finale, spostandolo sull'accordo del momento (pagina
+[Composizione → Riff](#composizione)); scrive frasi e assoli articolati, da chitarra; usa sezioni in **6/8** e
+**7/4**; tiene gli accordi fermi, senza salti di tonalità; fa **salire e infittire** gli assoli. Strumentali e
+cantati durano 5-6 minuti. I cantati usano solo i descrittori di stile: riff, accordi e assoli della pagina
+Composizione non vi arrivano.
+
+Lo score ha una sola linea per il tema: il riff vi è scritto nel registro grave, ma quale strumento lo suoni lo
+decide YuE2. Per riportare sui generi il suono scritto nel progetto (sovrascrive strumenti e descrittori delle sei
+schede): `node tools\migra-floyd.js --suono`.
 
 **Cantati lunghi** (vale per ogni genere la cui durata minima è di almeno 270 secondi): il testo proposto ha tre
 strofe e quattro sezioni senza parole (introduzione, due strumentali, coda), il brano viene richiesto della durata

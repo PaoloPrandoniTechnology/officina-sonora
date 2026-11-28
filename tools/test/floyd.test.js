@@ -61,7 +61,12 @@ test('molti semi: score validi, in durata e in estensione, con metri, assolo e r
       const a = A.analizza(r.abc);
       assert.deepEqual(a.errori, [], chi);
       assert.ok(Math.abs(r.durata_s - durata) / durata <= 0.08, `${chi}: ${r.durata_s} invece di ${durata}`);
-      assert.ok(a.estensione[0] >= 52 && a.estensione[1] <= 91, `${chi}: ${a.estensione}`);
+      assert.ok(a.estensione[0] >= 40 && a.estensione[1] <= 91, `${chi}: ${a.estensione}`);
+      // il riff apre il brano; la chitarra resta la voce principale
+      const battute = r.score.sezioni.flatMap((x) => x.battute);
+      assert.ok(r.score.sezioni[0].battute.some((b) => b.riff) || r.trovate.includes('cameo'), chi);
+      const quota = battute.filter((b) => b.riff).length / battute.length;
+      assert.ok(quota >= 0.1 && quota < 0.5, `${chi}: riff ${quota}`);
       assert.ok(a.ripetizione <= 0.65, `${chi}: ripetizione ${a.ripetizione}`);
       assert.ok(a.score.sezioni.some((x) => ['interlude', 'bridge'].includes(x.nome)), chi);
       assert.ok(!a.score.sezioni[0].metro && !a.score.sezioni.at(-1).metro, chi);
@@ -70,7 +75,7 @@ test('molti semi: score validi, in durata e in estensione, con metri, assolo e r
       r.trovate.forEach((x) => viste.add(x));
     }
   }
-  for (const x of ['4/4', '6/8', '7/4', 'richiamo', 'solo', 'cameo']) assert.ok(viste.has(x), x);
+  for (const x of ['4/4', '6/8', '7/4', 'richiamo', 'riff', 'solo', 'cameo']) assert.ok(viste.has(x), x);
 });
 
 test('«Cambi di metro» spento: tutto in 4/4', () => {
@@ -150,4 +155,37 @@ test('cantati lunghi: parole con sezioni strumentali, durata del genere e minimo
   assert.equal(corpo({ testo: 'a', categoria: 'corto' }), undefined);
   assert.equal(corpo({}), undefined);
   assert.equal(corpo({}, 200), 4500);
+});
+
+test('riff: di serie validi, sull’accordo del momento, nel registro grave e interi nei metri dispari', () => {
+  const p = Mat.pronto({});
+  assert.deepEqual(['floydpsy', 'floyd', 'floydgil'].map((a) => p.riffDi[a].length), [4, 5, 4]);
+  const accordo = (pcs) => ({ pcs });
+  for (const riff of Object.values(p.riffDi).flat()) {
+    for (let radice = 0; radice < 12; radice++) {
+      for (const terza of [3, 4]) {
+        for (const lunghezza of [24, 32, 56]) {
+          const note = M.riffSu(riff, accordo([radice, (radice + terza) % 12, (radice + 7) % 12]), 0, lunghezza);
+          assert.equal(note.reduce((a, n) => a + n.durata, 0), lunghezza);
+          assert.ok(note.every((n) => n.midi === null || (n.midi >= 40 && n.midi <= 68)), note.map((n) => n.midi).join());
+          assert.ok(note.every((n) => n.midi === null || (n.midi - radice + 120) % 12 !== 7 - terza), 'la terza segue il modo');
+        }
+      }
+    }
+  }
+  const primo = M.riffSu(p.riffDi.floyd[0], accordo([4, 7, 11]), 0)[0];
+  assert.equal(primo.midi % 12, 4, 'parte dalla fondamentale');
+});
+
+test('chitarra protagonista: stile con chitarra e riff per primi, synth solo sullo sfondo, aggiornamento rilanciabile', () => {
+  const CAT = require('../../config/catalogo.json').categories.filter((c) => c.raccolta === 'Floyd');
+  assert.equal(CAT.length, 6);
+  for (const c of CAT) {
+    const [primo, secondo] = c.organico.fissi.map((s) => c.en.instruments[s]);
+    assert.match(primo, /lead electric guitar/, c.name);
+    assert.match(secondo, /bass guitar riff/, c.name);
+    assert.ok(c.organico.scelta.every((s) => /background/.test(c.en.instruments[s])), c.name);
+    assert.ok(c.organico.fissi.every((s) => !/synth|pad|organ/.test(c.en.instruments[s])), c.name);
+    assert.match(c.en.space, /guitar forward/, c.name);
+  }
 });

@@ -306,3 +306,16 @@ warm electric bass|basso elettrico caldo
 warm hammond organ pads|tappeti caldi di organo Hammond
 weeping lap steel guitar swells|chitarra lap steel che piange in crescendo
 wide cinematic string section|sezione d’archi ampia da film
+crunchy electric rhythm guitar power chords|chitarra ritmica graffiante a power chord
+dominant fuzz lead electric guitar upfront|chitarra solista fuzz in primissimo piano
+dominant lead electric guitar upfront|chitarra solista in primissimo piano
+expressive bends|bending espressivi
+faint tape effects in the background|effetti di nastro appena percettibili sullo sfondo
+long guitar solos|lunghi assoli di chitarra
+loud catchy bass guitar riff|riff di basso forte e orecchiabile
+punchy and prominent|incisivo e in primo piano
+quiet organ far in the background|organo sommesso, lontano sullo sfondo
+slide with tape echo|slide con eco a nastro
+soaring overdriven lead electric guitar upfront|chitarra solista distorta che vola, in primo piano
+subtle synth pad far in the background|tappeto di synth discreto, lontano sullo sfondo
+wide bends and vibrato|bending ampi e vibrato

@@ -99,6 +99,8 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2, metri 
   const licks = mat.lickDi?.[FEEL[p.stile]] || mat.lick;
   // per l'assolo che si infittisce: dalle frasi più rade alle più fitte
   const perDensita = [...licks].sort((x, y) => x[1].length - y[1].length);
+  // il riff di basso del brano: uno solo, così resta in testa
+  const riff = floyd && mat.riffDi?.[FEEL[p.stile]] ? scegli(r, mat.riffDi[FEEL[p.stile]]) : null;
   const FRASI = {
     strofa: [a, b, a, cadenze[0]], pre: [b, cadenze[1]], rit: [h, h2, h, cadenze[2]], ponte: [d, d, e, cadenze[3]],
     gancio: [null, h], finale: [h, cadenze[2]], solo: [],
@@ -132,8 +134,15 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2, metri 
 
     const melodia = Array(quante).fill(null);
     const passi = Math.ceil(quante / 2);
+    const conRiff = new Set();
     for (let u = 0; u < passi; u++) {
       const da = u * 2;
+      // il riff apre il brano; in strofa e ponte si alterna alla chitarra
+      if (riff && !sezioni && (ruolo === 'gancio' || ((ruolo === 'strofa' || ruolo === 'ponte') && u % 2 === 0))) {
+        for (let i = da; i < Math.min(da + 2, quante); i++) { melodia[i] = M.riffSu(riff, accordi[i][0], i - da, lunghezza); conRiff.add(i); }
+        trovate.add('riff');
+        continue;
+      }
       const qui = accordi.slice(da, da + 2);
       const finale = u === passi - 1;
       const meta = qui[qui.length - 1].at(-1);
@@ -179,10 +188,11 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2, metri 
       if ((ruolo === 'rit' || ruolo === 'finale') && m === h) usate.add(M.leggiMotivo(h.testo.split('|')[0]).map((x) => (x.pausa ? -x.durata : x.durata)).join());
     }
 
-    let battute = accordi.map((ac, i) => ({ accordi: ac.map(({ pos, sigla }) => ({ pos, sigla })), vocal: null, ins: melodia[i], ...(metro ? { lunghezza, mezza } : {}) }));
+    let battute = accordi.map((ac, i) => ({ accordi: ac.map(({ pos, sigla }) => ({ pos, sigla })), vocal: null, ins: melodia[i], ...(metro ? { lunghezza, mezza } : {}), ...(conRiff.has(i) ? { riff: true } : {}) }));
     if (ultimaSezione) {
       const midi = M.scalaDi(scala, t.pc, accordi[quante - 1][0], BASSO, ALTO).filter((x) => x % 12 === t.pc).reduce((x, y) => (Math.abs(y - ultima) < Math.abs(x - ultima) ? y : x));
       battute[quante - 1].ins = [{ midi, durata: lunghezza }];
+      delete battute[quante - 1].riff;
     }
 
     // il richiamo sostituisce le battute della sezione scelta, trasportato nella tonalità o nella sua relativa
@@ -219,6 +229,8 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2, metri 
     const ultimo = tutte[prima - 1]?.ins?.at(-1);
     if (ultimo) delete ultimo.lega;
   }
+  // una nota non si lega dentro il riff, che resta com'è
+  tutte.forEach((b, i) => { if (tutte[i + 1]?.riff) delete b.ins?.at(-1)?.lega; });
   M.salda(tutte);
   if (tutte.some((x) => x.ins?.some((n) => n.lega))) trovate.add('anticipi');
 
@@ -250,13 +262,14 @@ function candidato(r, { cat, bpm, tonalita, durata_s, sezioni, estro = 2, metri 
 // apice dopo la metà, tema che torna senza diventare un ciclo)
 function revisiona(c, precedenti = []) {
   const battute = c.score.sezioni.flatMap((s) => s.battute);
-  const piene = battute.filter((b) => b.ins && b.ins.some((x) => x.midi !== null));
+  // i riff sono scritti a mano e ripetuti di proposito: le regole della melodia non li giudicano
+  const piene = battute.filter((b) => !b.riff && b.ins && b.ins.some((x) => x.midi !== null));
   const note = [];
   let accordoOra = null;
   for (const b of battute) {
     let pos = 0;
     const forte = b.mezza || 16;
-    for (const e of b.ins || []) {
+    for (const e of b.riff ? [] : b.ins || []) {
       const cambio = [...(b.accordi || [])].reverse().find((a) => a.pos <= pos);
       if (cambio) accordoOra = Abc.noteAccordo(cambio.sigla).note;
       if (e.midi !== null) note.push({ midi: e.midi, forte: pos % forte === 0, dentro: accordoOra.includes(e.midi % 12) });

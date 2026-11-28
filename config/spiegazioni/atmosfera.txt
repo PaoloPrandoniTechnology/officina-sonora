@@ -185,3 +185,4 @@ soaring|che si alza in volo
 sweeping chorus|ritornello ampio e travolgente
 trance like|ipnotico, quasi in trance
 vast|vasto, sconfinato
+raw|ruvido

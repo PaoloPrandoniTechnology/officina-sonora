@@ -26,12 +26,12 @@ Object.assign(MOTIVI, {
   // psichedelico: cellule ostinate che girano, strappi, silenzi
   floydpsy: ['4 4 4 4 8 8 | 4 4 4 4 16', '-8 6 2 16 | 6 2 8 -16', '8 2 2 4 8 2 2 4 | 24 -8', '12 4 12 4~ | 16 -16',
     '-4 4 4 4 -4 4 4 4 | 16 16', 'v16 8 8 | -8 8 4 4 8', '2 2 2 2 8 -16 | -8 2 2 4 16~', '6 6 4 6 6 4 | 32'],
-  // classico: note lunghe e cantate, molto respiro
-  floyd: ['-8 8 16~ | 24 -8', 'v16 12 4 | 32', '-16 4 4 8~ | 16 -8 8', '24 4 4~ | 20 -4 8', '-4 4 8 v16 | -8 24',
-    '16 -8 4 4~ | 12 4 16', '-8 4 4 4 12~ | 28 -4', 'v24 8 | -16 8 8~'],
-  // Gilmour: arcate ampie, pochi passaggi
-  floydgil: ['v16 8 8~ | 24 -8', '-8 8 8 4 4~ | 16 16', '12 4 16 | -8 v16 8', '-4 4 8 8 8~ | 20 4 8',
-    '24 8 | v12 4 16', '-16 8 8 | 8 4 4 16~', '8 12 4 8 | 32', 'v8 8 12 4~ | 24 -8'],
+  // classico: frasi di chitarra che attaccano, tengono la nota e respirano
+  floyd: ['-4 4 4 4 12 4~ | 12 4 -8 4 4', 'v8 4 4 6 2 8 | 16 -8 4 4~', '-8 4 4 8 4 4~ | 8 4 4 16', '12 4 4 4 8 | v12 4 8 -8',
+    '6 2 8 4 4 4 4~ | 20 -4 4 4', '-4 4 8 6 2 8 | 4 4 8 -4 4 8', '8 8 4 4 4 4~ | 12 4 v8 8', 'v16 4 4 4 4 | -4 4 4 4 16'],
+  // Gilmour: arcate ampie con slanci
+  floydgil: ['-4 4 4 4 v12 4~ | 16 4 4 8', '8 4 4 12 4~ | 12 -4 8 8', 'v8 4 4 4 4 8 | 24 -4 4~', '-8 6 2 8 8~ | 8 4 4 v8 8',
+    '4 4 8 4 4 8 | 20 4 8', '16 4 4 4 4~ | 8 8 -8 4 4', '-4 4 8 8 4 4~ | 4 4 8 16', 'v12 4 8 4 4 | -4 4 4 4 16~'],
 });
 const CADENZE_DI = {
   floydpsy: ['16 -16 | 32', '4 4 4 4 16 | -16 16', 'v16 16 | 24 -8', '-8 8 16 | 32', '8 8 8 8 | 28 -4'],
@@ -42,12 +42,12 @@ const LICK_DI = {
   floydpsy: [['16 -16', 'xx'], ['8 8 16', 'xrx'], ['4 4 4 4 16', 'xnnnx'], ['-8 4 4 16', 'xxcx'], ['2 2 4 8 16', 'xppax'],
     ['6 2 6 2 16', 'xnxnx'], ['4 4 4 4 4 4 4 4', 'xrnrxrnc'], ['12 4 12 4', 'xcxc'], ['-4 4 8 -4 4 8', 'xxsxxa'],
     ['2 2 2 2 2 2 2 2 16', 'xppppppcx'], ['8 -8 4 4 8', 'xxrcx'], ['24 4 4', 'xpc']],
-  floyd: [['32', 'x'], ['-8 24', 'xx'], ['24 8', 'xp'], ['16 16', 'xa'], ['-4 4 8 16', 'xxpx'], ['12 4 16', 'xpx'],
-    ['8 8 4 4 8', 'xsppx'], ['-8 4 4 16', 'xxcx'], ['4 4 8 8 8', 'xaxsr'], ['6 2 8 4 4 8', 'xpxppx'],
-    ['4 4 4 4 8 8', 'xpapxn'], ['2 2 4 4 4 16', 'xpppcx']],
-  floydgil: [['32', 'x'], ['16 16', 'xs'], ['-16 16', 'xx'], ['20 4 8', 'xpx'], ['8 16 8', 'xsp'], ['-8 8 16', 'xax'],
-    ['12 4 8 8', 'xpxa'], ['4 4 24', 'xps'], ['-4 4 8 8 8', 'xxapx'], ['6 2 8 16', 'xpax'],
-    ['4 4 4 4 16', 'xaapx'], ['8 4 4 4 4 8', 'xppaxc']],
+  floyd: [['-4 4 4 4 16', 'xxppx'], ['12 4 4 4 8', 'xpapx'], ['4 4 8 4 4 8', 'xpxapc'], ['6 2 8 6 2 8', 'xnxxpx'],
+    ['-8 4 4 4 4 8', 'xxapac'], ['2 2 4 8 4 4 8', 'xppxpcx'], ['4 4 4 4 4 4 8', 'xapxpax'], ['8 4 4 2 2 4 8', 'xsxpppx'],
+    ['-4 4 2 2 4 8 8', 'xxppaxx'], ['6 2 4 4 4 4 8', 'xpxapcx'], ['4 -4 4 4 4 4 8', 'xxrsxax'], ['2 2 2 2 4 4 4 4 8', 'xpppxaxcx']],
+  floydgil: [['-4 4 8 16', 'xxsx'], ['8 4 4 8 8', 'xpxsx'], ['12 4 8 4 4', 'xpxap'], ['4 4 4 4 16', 'xaapx'],
+    ['6 2 8 8 8', 'xpxax'], ['-8 8 4 4 8', 'xxapx'], ['4 4 8 4 4 8', 'xsxppx'], ['2 2 4 8 8 8', 'xppxsx'],
+    ['4 4 4 4 8 8', 'xpapxn'], ['8 8 4 4 4 4', 'xsxpcx'], ['-4 4 4 4 4 4 8', 'xxaxppx'], ['2 2 4 4 4 4 4 8', 'xppaxpcx']],
 };
 
 function leggiMotivo(testo, lunghezza = 32) {
@@ -90,6 +90,49 @@ function adatta(m, lunghezza) {
   }
   return { testo: `${m.testo}@${lunghezza}`, note, gesti, verso };
 }
+
+// Il riff (due battute scritte in Do, note come in materiale.noteDi) spostato sull'accordo del momento:
+// resta nel registro del basso e della chitarra grave, e la terza segue il modo dell'accordo
+function riffSu(riff, accordo, k, lunghezza = 32) {
+  const radice = accordo.pcs[0];
+  let sposta = radice > 6 ? radice - 12 : radice;
+  const grave = Math.min(...riff.flat().filter((x) => x[0] !== null).map((x) => 60 + x[0]));
+  while (grave + sposta < 40) sposta += 12; // Mi2, la corda più grave
+  const ha = (semi) => accordo.pcs.includes((radice + semi) % 12);
+  const battuta = riff[k % riff.length];
+  const out = [];
+  for (let pos = 0, i = 0; pos < lunghezza; i++) {
+    const [x, figura] = battuta[i % battuta.length];
+    const confine = pos < appoggio(lunghezza) && lunghezza !== 32 ? appoggio(lunghezza) : lunghezza;
+    const durata = Math.min(figura, confine - pos);
+    let midi = x === null ? null : 60 + x + sposta;
+    if (midi !== null) {
+      const intervallo = ((midi - radice) % 12 + 12) % 12;
+      if ((intervallo === 3 && ha(4)) || (intervallo === 10 && ha(11))) midi += 1;
+      else if (intervallo === 4 && ha(3)) midi -= 1;
+    }
+    out.push({ midi, durata });
+    pos += durata;
+  }
+  return out;
+}
+
+// Riff di basso originali, in Do: due battute in ottavi e sedicesimi, con il vuoto che li rende orecchiabili
+const RIFF = {
+  floydpsy: ['Do3:4 Do3:4 -:4 Do3:4 Do#3:4 Do3:4 Sib2:8 | Do3:4 Do3:4 -:4 Do4:4 Sib3:4 Sol3:4 Do3:8',
+    'Do3:6 Do3:2 Do4:8 Sib3:4 Sol3:4 Fa#3:4 Sol3:4 | Do3:6 Do3:2 Mib3:8 -:4 Do#3:4 Do3:8',
+    'Do3:4 -:4 Sol2:4 Do3:4 Mib3:4 -:4 Do#3:8 | Do3:4 -:4 Sol2:4 Sib2:4 Do3:16',
+    'Do3:2 Do3:2 Do4:4 Do3:2 Do3:2 Sib3:4 Do3:2 Do3:2 Sol3:4 Fa3:4 Mib3:4 | Do3:2 Do3:2 Do4:4 -:8 Do#3:8 Do3:8'],
+  floyd: ['Do3:6 Do3:2 -:4 Sol3:4 Sib3:4 Do4:4 -:4 Sol3:4 | Do3:6 Do3:2 -:4 Mib3:4 Fa3:8 Sol3:4 Sib2:4',
+    'Do3:4 -:2 Do3:2 Mib3:4 Fa3:4 Sol3:8 Fa3:4 Mib3:4 | Do3:4 -:2 Do3:2 Sib2:4 Sol2:4 Do3:16',
+    'Do3:8 Do4:4 Sib3:4 -:4 Sol3:4 La3:4 Sib3:4 | Do3:8 Sol3:4 Fa3:4 -:4 Mib3:4 Fa3:4 Sol3:4',
+    'Do3:4 Do3:4 Sol3:4 -:4 Fa3:6 Mib3:2 Do3:8 | -:4 Sol2:4 Sib2:4 Do3:4 Mib3:8 Do3:8',
+    'Do3:6 Mib3:2 Do3:4 Fa3:4 Fa#3:2 Sol3:6 -:8 | Sib3:6 Sol3:2 Fa3:4 Mib3:4 Do3:16'],
+  floydgil: ['Do3:8 -:4 Do3:4 Sol3:8 Sib3:4 Sol3:4 | Do3:8 -:4 Do3:4 Fa3:8 Mib3:8',
+    'Do3:4 Do3:4 Do4:8 -:4 Sib3:4 Sol3:8 | Do3:4 Do3:4 Mib3:8 Fa3:4 Sol3:4 Do3:8',
+    'Do3:6 Do3:2 Sol3:4 Do4:4 -:4 Sib3:4 La3:4 Sol3:4 | Fa3:6 Fa3:2 Mib3:4 Sol3:4 Do3:16',
+    'Do3:8 Sol2:4 Do3:4 Mib3:4 Fa3:4 Sol3:8 | Sib3:8 Sol3:4 Fa3:4 Mib3:4 Re3:4 Do3:8'],
+};
 
 const vicino = (midi, ammesse) => ammesse.reduce((a, b) => (Math.abs(b - midi) < Math.abs(a - midi) ? b : a));
 const accordoA = (accordi, pos) => [...accordi].reverse().find((a) => a.pos <= pos) || accordi[0];
@@ -210,4 +253,4 @@ function salda(battute) {
   return battute;
 }
 
-if (typeof module !== 'undefined') module.exports = { MOTIVI, CADENZE, LICK, CADENZE_DI, LICK_DI, motivo, leggiMotivo, adatta, appoggio, scalaDi, scheletro, frase, salda };
+if (typeof module !== 'undefined') module.exports = { MOTIVI, CADENZE, LICK, CADENZE_DI, LICK_DI, RIFF, riffSu, motivo, leggiMotivo, adatta, appoggio, scalaDi, scheletro, frase, salda };

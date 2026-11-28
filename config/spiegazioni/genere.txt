@@ -204,3 +204,6 @@ world|mescolanza di musiche dal mondo
 cinematic atmospheric art rock|rock d’autore ampio, come da film
 italian pop ballad|canzone pop italiana lenta
 modern acoustic pop|pop moderno con strumenti acustici
+guitar driven 1970s progressive rock|rock progressivo anni Settanta guidato dalla chitarra
+guitar driven atmospheric rock|rock d’atmosfera guidato dalla chitarra
+guitar driven psychedelic rock|rock psichedelico guidato dalla chitarra

@@ -11,7 +11,7 @@ window.BancoComposizione = function (app) {
 
   const NUOVI = {
     armonia: (v) => ({ testo: v.modo === 'm' ? 'i | bVI | bIII | bVII | i | bVI | iv | V' : 'I | V | vi | IV | I | V | IV | V' }),
-    motivo: () => ({ testo: '8 4 4 8 8 | 12 4 16' }), cadenza: () => ({ testo: '8 8 8 8 | 28 -4' }),
+    motivo: () => ({ testo: '8 4 4 8 8 | 12 4 16' }), riff: () => ({ testo: 'Do3:8 Sol3:8 Sib3:8 Sol3:8 | Do3:8 Mib3:8 Fa3:8 Do3:8' }), cadenza: () => ({ testo: '8 8 8 8 | 28 -4' }),
     assolo: () => ({ ritmo: '4 4 4 4 4 4 4 4', gesti: 'xppapxpc' }),
     richiamo: () => ({ nome: 'Nuovo richiamo', accordi: 'I | V', note: 'Do4:8 Mi4:8 Sol4:8 Mi4:8 | Re4:16 Do4:16' }),
     forma: () => ({ nome: 'Nuova forma', testo: 'gancio:4:0 strofa:8:0 rit:8:0 solo:8:1 rit:8:2 finale:4:0' }),
@@ -42,7 +42,9 @@ window.BancoComposizione = function (app) {
 
   function apri(base, id, salvato) {
     const tipo = base.tipo;
-    const conNote = ['motivo', 'cadenza', 'assolo', 'richiamo'].includes(tipo);
+    const conNote = ['motivo', 'cadenza', 'assolo', 'richiamo', 'riff'].includes(tipo);
+    const intonato = tipo === 'richiamo' || tipo === 'riff';
+    const [basso, alto] = E.limiti(tipo);
     const conAccordi = tipo === 'armonia' || tipo === 'richiamo';
     const modello = E.modelloDi({ ...NUOVI[tipo](base), ...base, tipo });
     // sulle timeline si lavora a note posizionate: le pause sono gli spazi vuoti
@@ -102,9 +104,9 @@ window.BancoComposizione = function (app) {
 
     // ---------- misure ----------
     const ETICHETTE = conNote ? 74 : 0;
-    const RIGA = tipo === 'richiamo' ? 18 : tipo === 'assolo' ? 30 : 64;
-    const righe = tipo === 'richiamo' ? Array.from({ length: E.MAX - E.MIN + 1 }, (_, i) => E.MAX - i) : tipo === 'assolo' ? CORSIE_ASSOLO : ['ritmo'];
-    const rigaDi = (n) => (tipo === 'richiamo' ? righe.indexOf(n.midi) : tipo === 'assolo' ? righe.indexOf(n.g) : 0);
+    const RIGA = intonato ? 18 : tipo === 'assolo' ? 30 : 64;
+    const righe = intonato ? Array.from({ length: alto - basso + 1 }, (_, i) => alto - i) : tipo === 'assolo' ? CORSIE_ASSOLO : ['ritmo'];
+    const rigaDi = (n) => (intonato ? righe.indexOf(n.midi) : tipo === 'assolo' ? righe.indexOf(n.g) : 0);
     const pxIniziale = () => {
       const largo = (scorri.clientWidth || 800) - ETICHETTE - 4;
       // le voci brevi riempiono la larghezza; quelle lunghe mostrano quattro battute alla volta
@@ -130,10 +132,10 @@ window.BancoComposizione = function (app) {
       if (conNote) {
         const blocchi = stato.m.note.map((bar, b) => bar.map((n, i) => {
           const scelta = sel.c === 'n' && sel.b === b && sel.i === i;
-          const testo = tipo === 'richiamo' ? E.nomeNota(n.midi) : tipo === 'assolo' ? E.durataTesto(n.d) : `${n.app ? '↘ ' : ''}${E.durataTesto(n.d)}${n.ant ? ' ⌒' : ''}`;
-          return `<div class="bn-nota" data-n="${b}:${i}" tabindex="0" role="button" aria-pressed="${scelta}" aria-label="Battuta ${b + 1}, ${tipo === 'richiamo' ? E.nomeNota(n.midi) : tipo === 'assolo' ? GESTI[n.g][0] : 'nota'}, durata ${E.durataTesto(n.d)}" style="left:${pos(b * 32 + n.pos)}px;width:${pos(n.d)}px;top:${rigaDi(n) * RIGA}px;height:${RIGA}px"><span>${esc(testo)}</span><i data-maniglia></i></div>`;
+          const testo = intonato ? E.nomeNota(n.midi) : tipo === 'assolo' ? E.durataTesto(n.d) : `${n.app ? '↘ ' : ''}${E.durataTesto(n.d)}${n.ant ? ' ⌒' : ''}`;
+          return `<div class="bn-nota" data-n="${b}:${i}" tabindex="0" role="button" aria-pressed="${scelta}" aria-label="Battuta ${b + 1}, ${intonato ? E.nomeNota(n.midi) : tipo === 'assolo' ? GESTI[n.g][0] : 'nota'}, durata ${E.durataTesto(n.d)}" style="left:${pos(b * 32 + n.pos)}px;width:${pos(n.d)}px;top:${rigaDi(n) * RIGA}px;height:${RIGA}px"><span>${esc(testo)}</span><i data-maniglia></i></div>`;
         }).join('')).join('');
-        const fondi = righe.map((r, i) => `<i class="bn-riga${tipo === 'richiamo' && NERI.has(r % 12) ? ' nera' : ''}${tipo === 'richiamo' && r % 12 === 0 ? ' do' : ''}" style="top:${i * RIGA}px;height:${RIGA}px"></i>`).join('');
+        const fondi = righe.map((r, i) => `<i class="bn-riga${intonato && NERI.has(r % 12) ? ' nera' : ''}${intonato && r % 12 === 0 ? ' do' : ''}" style="top:${i * RIGA}px;height:${RIGA}px"></i>`).join('');
         corsie += `<div class="bn-griglia" data-griglia style="height:${righe.length * RIGA}px;--passo:${pos(griglia)}px;--battito:${pos(8)}px;--battuta:${pos(32)}px">${fondi}<i class="bn-linee"></i>${blocchi}</div>`;
       }
       if (stato.m.sezioni) {
@@ -144,7 +146,7 @@ window.BancoComposizione = function (app) {
           return `<div class="bn-sezione ruolo-${s.ruolo}${s.priorita ? ' extra' : ''}" data-s="${i}" tabindex="0" role="button" aria-pressed="${sel.c === 's' && sel.i === i}" aria-label="${esc(E.SEZ[s.ruolo])}, ${s.battute} battute" style="left:${pos(x)}px;width:${pos(lunga(s))}px"><b>${esc(E.SEZ[s.ruolo])}</b><span>${s.battute} batt.${s.metro ? ` in ${s.metro}` : ''}</span><span>${s.priorita ? `extra ${s.priorita}` : 'sempre'}</span>${finale ? '' : '<i data-maniglia></i>'}</div>`;
         }).join('')}</div>`;
       }
-      const etichette = conNote ? `<div class="bn-etichette" style="width:${ETICHETTE}px"><div class="bn-angolo"></div>${conAccordi ? '<div class="bn-nome-corsia">Accordi</div>' : ''}${righe.map((r) => `<div class="bn-etichetta${tipo === 'richiamo' && NERI.has(r % 12) ? ' nera' : ''}" data-r="${r}" style="height:${RIGA}px"${tipo === 'assolo' ? ` data-tip="${esc(GESTI[r].join(': '))}"` : ''}>${tipo === 'richiamo' ? E.nomeNota(r) : tipo === 'assolo' ? GESTI[r][0] : 'Ritmo'}</div>`).join('')}</div>` : '';
+      const etichette = conNote ? `<div class="bn-etichette" style="width:${ETICHETTE}px"><div class="bn-angolo"></div>${conAccordi ? '<div class="bn-nome-corsia">Accordi</div>' : ''}${righe.map((r) => `<div class="bn-etichetta${intonato && NERI.has(r % 12) ? ' nera' : ''}" data-r="${r}" style="height:${RIGA}px"${tipo === 'assolo' ? ` data-tip="${esc(GESTI[r].join(': '))}"` : ''}>${intonato ? E.nomeNota(r) : tipo === 'assolo' ? GESTI[r][0] : 'Ritmo'}</div>`).join('')}</div>` : '';
       foglio.innerHTML = `${etichette}<div class="bn-corpo" style="width:${largo}px"><div class="bn-righello" data-righello style="--battito:${pos(8)}px;--battuta:${pos(32)}px">${righello}</div>${corsie}<i class="bn-testa"></i></div>`;
       mostraCursore(ascolto ? ascolto.punto : cursore);
     }
@@ -166,9 +168,10 @@ window.BancoComposizione = function (app) {
       if (tipo === 'armonia') { parti.push(tasti('Stile', 'm-stile', stili, x.stile), tasti('Parte', 'm-ruolo', Object.entries(d.ruoli), x.ruolo)); riassunto.push(nomeStile(x.stile), d.ruoli[x.ruolo]); }
       if (conAccordi) { parti.push(tasti('Modo', 'm-modo', MODI, x.modo)); riassunto.push(x.modo === 'm' ? 'Minore' : 'Maggiore'); }
       if (tipo === 'motivo') { parti.push(tasti('Andamento', 'm-andamento', Object.entries(d.andamenti), x.andamento)); riassunto.push(d.andamenti[x.andamento]); }
+      if (tipo === 'riff') { parti.push(tasti('Andamento', 'm-andamento', Object.entries(d.andamenti).filter(([k]) => k.startsWith('floyd')), x.andamento)); riassunto.push(d.andamenti[x.andamento]); }
       if (tipo === 'cadenza' || tipo === 'assolo') { parti.push(tasti('Andamento', 'm-andamento', [['', 'Tutti gli altri'], ...Object.entries(d.andamenti).filter(([k]) => k.startsWith('floyd'))], x.andamento || '')); riassunto.push(x.andamento ? d.andamenti[x.andamento] : 'tutti gli altri stili'); }
       if (tipo === 'richiamo' || tipo === 'forma') { parti.push(tasti('Stili (anche più di uno)', 'm-stili', stili, x.stili)); riassunto.push(x.stili.map(nomeStile).join(', ') || 'nessuno stile'); }
-      const usati = d.stili.filter((s) => (tipo === 'armonia' ? s.id === x.stile : tipo === 'motivo' ? s.andamento === x.andamento : tipo === 'richiamo' || tipo === 'forma' ? x.stili.includes(s.id) : x.andamento ? s.andamento === x.andamento : !s.andamento.startsWith('floyd'))).flatMap((s) => s.generi.map((g) => g.etichetta));
+      const usati = d.stili.filter((s) => (tipo === 'armonia' ? s.id === x.stile : tipo === 'motivo' || tipo === 'riff' ? s.andamento === x.andamento : tipo === 'richiamo' || tipo === 'forma' ? x.stili.includes(s.id) : x.andamento ? s.andamento === x.andamento : !s.andamento.startsWith('floyd'))).flatMap((s) => s.generi.map((g) => g.etichetta));
       parti.push(`<p class="muted cm-generi">Si sentirà in: ${esc([...new Set(usati)].join(', ') || 'nessun genere')}.</p>`);
       q('#bnRiassunto').textContent = `Dove si usa: ${riassunto.join(' · ')}`;
       q('#cmDove').innerHTML = parti.join('');
@@ -197,10 +200,10 @@ window.BancoComposizione = function (app) {
       }
       if (sel.c === 'n') {
         const finoInFondo = x.pos + x.d === 32;
-        let out = `<p class="cm-scelta">Battuta <b>${sel.b + 1}</b>, dal battito ${(x.pos / 8 + 1).toLocaleString('it-IT', { maximumFractionDigits: 2 })}: <b>${tipo === 'richiamo' ? E.nomeNota(x.midi) : tipo === 'assolo' ? GESTI[x.g][0] : 'nota'}</b> di ${E.durataTesto(x.d)} di battuta <button type="button" class="btn small danger" data-e="n-via" data-v="1" data-tip="Elimina la nota (tasto Canc o doppio clic)">Elimina</button></p>`;
-        if (tipo === 'richiamo') {
+        let out = `<p class="cm-scelta">Battuta <b>${sel.b + 1}</b>, dal battito ${(x.pos / 8 + 1).toLocaleString('it-IT', { maximumFractionDigits: 2 })}: <b>${intonato ? E.nomeNota(x.midi) : tipo === 'assolo' ? GESTI[x.g][0] : 'nota'}</b> di ${E.durataTesto(x.d)} di battuta <button type="button" class="btn small danger" data-e="n-via" data-v="1" data-tip="Elimina la nota (tasto Canc o doppio clic)">Elimina</button></p>`;
+        if (intonato) {
           out += tasti('Nota', 'n-nota', E.NOTE.map((n, k) => [k, n]), x.midi % 12)
-            + tasti('Ottava', 'n-ottava', [3, 4, 5, 6].map((o) => [o, String(o), o === 4 ? 'ottava centrale' : '', 12 * (o + 1) + (x.midi % 12) > E.MAX]), Math.floor(x.midi / 12) - 1);
+            + tasti('Ottava', 'n-ottava', (tipo === 'riff' ? [2, 3, 4] : [3, 4, 5, 6]).map((o) => [o, String(o), o === 4 ? 'ottava centrale' : '', 12 * (o + 1) + (x.midi % 12) > alto]), Math.floor(x.midi / 12) - 1);
         }
         if (tipo === 'assolo') out += tasti('Movimento', 'n-gesto', CORSIE_ASSOLO.map((k) => [k, GESTI[k][0], GESTI[k][1]]), x.g);
         out += tasti('Durata', 'n-durata', E.DURATE.map(([d, e]) => [d, e, x.pos + d > 32 ? 'Non entra nella battuta' : '', x.pos + d > 32]), x.d);
@@ -261,6 +264,7 @@ window.BancoComposizione = function (app) {
       q('#cmGuida').textContent = {
         armonia: 'Clicca sul righello per spostare il cursore. Premi un accordo e cambialo coi pulsanti in basso.',
         forma: 'Trascina una sezione per spostarla, tira il suo bordo destro per allungarla. Clicca sul righello per il cursore.',
+        riff: 'Clic su un punto vuoto: nuova nota. Trascina per spostarla, tira il bordo destro per allungarla, doppio clic per toglierla.',
         richiamo: 'Clic su un punto vuoto: nuova nota. Trascina per spostarla, tira il bordo destro per allungarla, doppio clic per toglierla.',
         assolo: 'Ogni riga è un movimento. Clic: nuova nota; trascina su un’altra riga per cambiare movimento; doppio clic per toglierla.',
       }[tipo] || 'Clic su un punto vuoto: nuova nota. Trascina per spostarla, tira il bordo destro per allungarla, doppio clic per toglierla.';
@@ -282,7 +286,7 @@ window.BancoComposizione = function (app) {
 
     function senti(x) {
       if (sel.c === 'a') assaggia(E.noteAccordo(E.smonta(x), tonica()));
-      else if (tipo === 'richiamo' && x) assaggia([x.midi]);
+      else if (intonato && x) assaggia([x.midi]);
     }
     // sostituisce la nota scelta (togliendola e posandola di nuovo) e la lascia selezionata
     function sposta(note, da, nuova) {
@@ -318,7 +322,7 @@ window.BancoComposizione = function (app) {
         else if (campo === 'colore') x[v] = !x[v];
         else {
           const midi = campo === 'nota' ? x.midi - (x.midi % 12) + Number(v) : 12 * (Number(v) + 1) + (x.midi % 12);
-          x.midi = Math.max(E.MIN, Math.min(E.MAX, midi));
+          x.midi = Math.max(basso, Math.min(alto, midi));
           senti(x);
         }
       },
@@ -397,7 +401,7 @@ window.BancoComposizione = function (app) {
       for (const m of accordo) q(`.bn-piano [data-k="${m}"]`)?.classList.add('suona-accordo');
       if (melodia !== null) {
         q(`.bn-piano [data-k="${melodia}"]`)?.classList.add('suona-melodia');
-        if (tipo === 'richiamo') q(`.bn-etichetta[data-r="${melodia}"]`)?.classList.add('suona');
+        if (intonato) q(`.bn-etichetta[data-r="${melodia}"]`)?.classList.add('suona');
       }
       const b = Math.floor(punto / 32), dentro = punto - b * 32;
       const bar = stato.m.accordi?.[b];
@@ -425,7 +429,7 @@ window.BancoComposizione = function (app) {
       const riga = Math.max(0, Math.min(righe.length - 1, Math.floor((e.clientY - g.getBoundingClientRect().top) / RIGA)));
       return { u, riga };
     };
-    const dellaRiga = (riga) => (tipo === 'richiamo' ? { midi: righe[riga] } : tipo === 'assolo' ? { g: righe[riga] } : {});
+    const dellaRiga = (riga) => (intonato ? { midi: righe[riga] } : tipo === 'assolo' ? { g: righe[riga] } : {});
     function nuovaNota(e) {
       const { u, riga } = cellaSotto(e);
       const b = Math.floor(u / 32);
@@ -607,7 +611,7 @@ window.BancoComposizione = function (app) {
             const u = Math.max(0, Math.min(unita() - x.d, sel.b * 32 + x.pos + dx * griglia)), bar = Math.floor(u / 32);
             return sposta(stato.m.note, [sel.b, sel.i], { bar, pos: Math.min(32 - x.d, u - bar * 32) });
           }
-          if (tipo === 'richiamo') { x.midi = Math.max(E.MIN, Math.min(E.MAX, x.midi - dy)); senti(x); }
+          if (intonato) { x.midi = Math.max(basso, Math.min(alto, x.midi - dy)); senti(x); }
           else if (tipo === 'assolo') x.g = righe[Math.max(0, Math.min(righe.length - 1, rigaDi(x) + dy))];
           return null;
         });
@@ -629,10 +633,10 @@ window.BancoComposizione = function (app) {
     finestra.showModal();
     disegnaTutto();
     // la griglia delle note si apre all'altezza delle note scritte
-    if (tipo === 'richiamo') {
+    if (intonato) {
       const midi = stato.m.note.flat().map((n) => n.midi);
       const centro = midi.length ? (Math.min(...midi) + Math.max(...midi)) / 2 : 60;
-      scorri.scrollTop = (E.MAX - centro) * RIGA - (scorri.clientHeight - 80) / 2;
+      scorri.scrollTop = (alto - centro) * RIGA - (scorri.clientHeight - 80) / 2;
     }
     scorri.focus({ preventScroll: true });
   }

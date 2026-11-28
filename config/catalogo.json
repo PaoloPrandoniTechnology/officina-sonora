@@ -4210,48 +4210,47 @@
         "arco",
         "crescendo"
       ],
-      "stile": "1960s psychedelic space rock, cosmic, mysterious, trance like",
+      "stile": "guitar driven psychedelic rock, mysterious, raw, trance like",
       "tonalita": [
         "Mi minore",
         "La minore",
         "Mi maggiore"
       ],
       "strumenti": [
-        "organo a transistor",
-        "chitarra con eco a nastro",
-        "basso ostinato",
+        "chitarra solista",
+        "basso con riff",
+        "chitarra ritmica",
         "batteria con tom",
-        "vibrafono",
-        "rumori di nastro",
-        "gong"
+        "organo di sottofondo",
+        "rumori di nastro"
       ],
       "organico": {
         "fissi": [
-          "organo a transistor",
-          "chitarra con eco a nastro",
-          "basso ostinato",
+          "chitarra solista",
+          "basso con riff",
+          "chitarra ritmica",
           "batteria con tom"
         ],
         "scelta": [
-          "vibrafono",
-          "rumori di nastro",
-          "gong"
+          "organo di sottofondo",
+          "rumori di nastro"
         ]
       },
       "vietati": [
         "batteria elettronica da ballo",
         "autotune",
-        "ritmo frenetico"
+        "ritmo frenetico",
+        "synth dominante"
       ],
       "influenze": [],
-      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
-      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "enfasi": "chitarra protagonista, riff di basso potente e orecchiabile",
+      "melodia": "frasi di chitarra con bending, riff di basso che ritorna",
       "accordi": "accordi tenuti, vamp e sospesi",
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
           "nome": "base",
-          "keywords": "1960s psychedelic space rock, cosmic, mysterious, trance like"
+          "keywords": "guitar driven psychedelic rock, mysterious, raw, trance like"
         }
       ],
       "colori": [
@@ -4266,18 +4265,17 @@
         "prompt": "swirling liquid light show nebula over a dark planet, 1960s psychedelic poster art, deep violet and orange, no text"
       },
       "en": {
-        "genre": "1960s psychedelic space rock",
-        "rhythm": "hypnotic ostinato groove, tom driven drums",
-        "mood": "cosmic, mysterious, trance like",
-        "space": "vintage tape echo, wide experimental stereo mix",
+        "genre": "guitar driven psychedelic rock",
+        "rhythm": "hypnotic bass riff groove, tom driven drums",
+        "mood": "mysterious, raw, trance like",
+        "space": "guitar forward rock mix with the bass up front, vintage tape echo",
         "instruments": {
-          "organo a transistor": "reedy transistor combo organ drones",
-          "chitarra con eco a nastro": "electric guitar with tape echo and slide",
-          "basso ostinato": "picked electric bass ostinato",
+          "chitarra solista": "dominant fuzz lead electric guitar upfront, slide with tape echo",
+          "basso con riff": "loud catchy bass guitar riff, punchy and prominent",
+          "chitarra ritmica": "crunchy electric rhythm guitar power chords",
           "batteria con tom": "tom heavy drums with mallets and cymbal swells",
-          "vibrafono": "shimmering vibraphone and celesta",
-          "rumori di nastro": "tape loops and eerie electronic swoops",
-          "gong": "deep gong and cymbal washes"
+          "organo di sottofondo": "quiet organ far in the background",
+          "rumori di nastro": "faint tape effects in the background"
         },
         "influences": {}
       }
@@ -4305,48 +4303,47 @@
         "arco",
         "crescendo"
       ],
-      "stile": "1960s psychedelic space rock, cosmic, mysterious, trance like",
+      "stile": "guitar driven psychedelic rock, mysterious, raw, trance like",
       "tonalita": [
         "Mi minore",
         "La minore",
         "Mi maggiore"
       ],
       "strumenti": [
-        "organo a transistor",
-        "chitarra con eco a nastro",
-        "basso ostinato",
+        "chitarra solista",
+        "basso con riff",
+        "chitarra ritmica",
         "batteria con tom",
-        "vibrafono",
-        "rumori di nastro",
-        "gong"
+        "organo di sottofondo",
+        "rumori di nastro"
       ],
       "organico": {
         "fissi": [
-          "organo a transistor",
-          "chitarra con eco a nastro",
-          "basso ostinato",
+          "chitarra solista",
+          "basso con riff",
+          "chitarra ritmica",
           "batteria con tom"
         ],
         "scelta": [
-          "vibrafono",
-          "rumori di nastro",
-          "gong"
+          "organo di sottofondo",
+          "rumori di nastro"
         ]
       },
       "vietati": [
         "batteria elettronica da ballo",
         "autotune",
-        "ritmo frenetico"
+        "ritmo frenetico",
+        "synth dominante"
       ],
       "influenze": [],
-      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
-      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "enfasi": "chitarra protagonista, riff di basso potente e orecchiabile",
+      "melodia": "frasi di chitarra con bending, riff di basso che ritorna",
       "accordi": "accordi tenuti, vamp e sospesi",
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
           "nome": "base",
-          "keywords": "1960s psychedelic space rock, cosmic, mysterious, trance like"
+          "keywords": "guitar driven psychedelic rock, mysterious, raw, trance like"
         }
       ],
       "colori": [
@@ -4361,18 +4358,17 @@
         "prompt": "swirling liquid light show nebula over a dark planet, 1960s psychedelic poster art, deep violet and orange, no text"
       },
       "en": {
-        "genre": "1960s psychedelic space rock",
-        "rhythm": "hypnotic ostinato groove, tom driven drums",
-        "mood": "cosmic, mysterious, trance like",
-        "space": "vintage tape echo, wide experimental stereo mix",
+        "genre": "guitar driven psychedelic rock",
+        "rhythm": "hypnotic bass riff groove, tom driven drums",
+        "mood": "mysterious, raw, trance like",
+        "space": "guitar forward rock mix with the bass up front, vintage tape echo",
         "instruments": {
-          "organo a transistor": "reedy transistor combo organ drones",
-          "chitarra con eco a nastro": "electric guitar with tape echo and slide",
-          "basso ostinato": "picked electric bass ostinato",
+          "chitarra solista": "dominant fuzz lead electric guitar upfront, slide with tape echo",
+          "basso con riff": "loud catchy bass guitar riff, punchy and prominent",
+          "chitarra ritmica": "crunchy electric rhythm guitar power chords",
           "batteria con tom": "tom heavy drums with mallets and cymbal swells",
-          "vibrafono": "shimmering vibraphone and celesta",
-          "rumori di nastro": "tape loops and eerie electronic swoops",
-          "gong": "deep gong and cymbal washes"
+          "organo di sottofondo": "quiet organ far in the background",
+          "rumori di nastro": "faint tape effects in the background"
         },
         "influences": {}
       }
@@ -4396,7 +4392,7 @@
         "arco",
         "crescendo"
       ],
-      "stile": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build",
+      "stile": "guitar driven 1970s progressive rock, melancholic, powerful, introspective",
       "tonalita": [
         "Mi minore",
         "Re minore",
@@ -4406,43 +4402,40 @@
         "Re maggiore"
       ],
       "strumenti": [
-        "chitarra solista cantabile",
-        "organo Hammond",
-        "basso rotondo",
+        "chitarra solista",
+        "basso con riff",
+        "chitarra ritmica",
         "batteria larga",
-        "piano elettrico",
-        "synth analogico",
-        "sassofono tenore",
-        "lap steel"
+        "synth di sottofondo",
+        "organo di sottofondo"
       ],
       "organico": {
         "fissi": [
-          "chitarra solista cantabile",
-          "organo Hammond",
-          "basso rotondo",
+          "chitarra solista",
+          "basso con riff",
+          "chitarra ritmica",
           "batteria larga"
         ],
         "scelta": [
-          "piano elettrico",
-          "synth analogico",
-          "sassofono tenore",
-          "lap steel"
+          "synth di sottofondo",
+          "organo di sottofondo"
         ]
       },
       "vietati": [
         "batteria elettronica da ballo",
         "autotune",
-        "ritmo frenetico"
+        "ritmo frenetico",
+        "synth dominante"
       ],
       "influenze": [],
-      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
-      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "enfasi": "chitarra protagonista, riff di basso potente e orecchiabile",
+      "melodia": "frasi di chitarra con bending, riff di basso che ritorna",
       "accordi": "accordi tenuti, vamp e sospesi",
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
           "nome": "base",
-          "keywords": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build"
+          "keywords": "guitar driven 1970s progressive rock, melancholic, powerful, introspective"
         }
       ],
       "colori": [
@@ -4457,19 +4450,17 @@
         "prompt": "lone beam of light crossing a vast black space into a faint spectrum, surreal 1970s album art, minimal, no text"
       },
       "en": {
-        "genre": "1970s atmospheric progressive rock",
-        "rhythm": "slow spacious half time groove",
-        "mood": "melancholic, vast, introspective, long slow build",
-        "space": "warm analog 1970s studio, deep plate reverb, wide dynamic range",
+        "genre": "guitar driven 1970s progressive rock",
+        "rhythm": "powerful bass riff groove, slow heavy backbeat",
+        "mood": "melancholic, powerful, introspective",
+        "space": "guitar forward rock mix with the bass up front, warm analog 1970s studio",
         "instruments": {
-          "chitarra solista cantabile": "expressive sustained lead guitar with wide bends and echo",
-          "organo Hammond": "warm Hammond organ pads",
-          "basso rotondo": "round melodic electric bass",
+          "chitarra solista": "dominant lead electric guitar upfront, expressive bends, long guitar solos",
+          "basso con riff": "loud catchy bass guitar riff, punchy and prominent",
+          "chitarra ritmica": "crunchy electric rhythm guitar power chords",
           "batteria larga": "relaxed roomy drums with soft toms",
-          "piano elettrico": "mellow electric piano with jazz colored chords",
-          "synth analogico": "analog synth string pads and gliding lead",
-          "sassofono tenore": "breathy tenor saxophone solo",
-          "lap steel": "weeping lap steel guitar swells"
+          "synth di sottofondo": "subtle synth pad far in the background",
+          "organo di sottofondo": "quiet organ far in the background"
         },
         "influences": {}
       }
@@ -4497,7 +4488,7 @@
         "arco",
         "crescendo"
       ],
-      "stile": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build",
+      "stile": "guitar driven 1970s progressive rock, melancholic, powerful, introspective",
       "tonalita": [
         "Mi minore",
         "Re minore",
@@ -4507,43 +4498,40 @@
         "Re maggiore"
       ],
       "strumenti": [
-        "chitarra solista cantabile",
-        "organo Hammond",
-        "basso rotondo",
+        "chitarra solista",
+        "basso con riff",
+        "chitarra ritmica",
         "batteria larga",
-        "piano elettrico",
-        "synth analogico",
-        "sassofono tenore",
-        "lap steel"
+        "synth di sottofondo",
+        "organo di sottofondo"
       ],
       "organico": {
         "fissi": [
-          "chitarra solista cantabile",
-          "organo Hammond",
-          "basso rotondo",
+          "chitarra solista",
+          "basso con riff",
+          "chitarra ritmica",
           "batteria larga"
         ],
         "scelta": [
-          "piano elettrico",
-          "synth analogico",
-          "sassofono tenore",
-          "lap steel"
+          "synth di sottofondo",
+          "organo di sottofondo"
         ]
       },
       "vietati": [
         "batteria elettronica da ballo",
         "autotune",
-        "ritmo frenetico"
+        "ritmo frenetico",
+        "synth dominante"
       ],
       "influenze": [],
-      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
-      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "enfasi": "chitarra protagonista, riff di basso potente e orecchiabile",
+      "melodia": "frasi di chitarra con bending, riff di basso che ritorna",
       "accordi": "accordi tenuti, vamp e sospesi",
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
           "nome": "base",
-          "keywords": "1970s atmospheric progressive rock, melancholic, vast, introspective, long slow build"
+          "keywords": "guitar driven 1970s progressive rock, melancholic, powerful, introspective"
         }
       ],
       "colori": [
@@ -4558,19 +4546,17 @@
         "prompt": "lone beam of light crossing a vast black space into a faint spectrum, surreal 1970s album art, minimal, no text"
       },
       "en": {
-        "genre": "1970s atmospheric progressive rock",
-        "rhythm": "slow spacious half time groove",
-        "mood": "melancholic, vast, introspective, long slow build",
-        "space": "warm analog 1970s studio, deep plate reverb, wide dynamic range",
+        "genre": "guitar driven 1970s progressive rock",
+        "rhythm": "powerful bass riff groove, slow heavy backbeat",
+        "mood": "melancholic, powerful, introspective",
+        "space": "guitar forward rock mix with the bass up front, warm analog 1970s studio",
         "instruments": {
-          "chitarra solista cantabile": "expressive sustained lead guitar with wide bends and echo",
-          "organo Hammond": "warm Hammond organ pads",
-          "basso rotondo": "round melodic electric bass",
+          "chitarra solista": "dominant lead electric guitar upfront, expressive bends, long guitar solos",
+          "basso con riff": "loud catchy bass guitar riff, punchy and prominent",
+          "chitarra ritmica": "crunchy electric rhythm guitar power chords",
           "batteria larga": "relaxed roomy drums with soft toms",
-          "piano elettrico": "mellow electric piano with jazz colored chords",
-          "synth analogico": "analog synth string pads and gliding lead",
-          "sassofono tenore": "breathy tenor saxophone solo",
-          "lap steel": "weeping lap steel guitar swells"
+          "synth di sottofondo": "subtle synth pad far in the background",
+          "organo di sottofondo": "quiet organ far in the background"
         },
         "influences": {}
       }
@@ -4594,7 +4580,7 @@
         "arco",
         "crescendo"
       ],
-      "stile": "cinematic atmospheric art rock, reflective, soaring, nostalgic",
+      "stile": "guitar driven atmospheric rock, soaring, emotional, nostalgic",
       "tonalita": [
         "Do minore",
         "Mi minore",
@@ -4602,43 +4588,40 @@
         "Re maggiore"
       ],
       "strumenti": [
-        "chitarra solista ampia",
-        "pad digitali",
-        "basso profondo",
+        "chitarra solista",
+        "basso con riff",
+        "chitarra ritmica",
         "batteria ampia",
-        "chitarra classica",
-        "archi ampi",
-        "pianoforte",
-        "campane"
+        "synth di sottofondo",
+        "organo di sottofondo"
       ],
       "organico": {
         "fissi": [
-          "chitarra solista ampia",
-          "pad digitali",
-          "basso profondo",
+          "chitarra solista",
+          "basso con riff",
+          "chitarra ritmica",
           "batteria ampia"
         ],
         "scelta": [
-          "chitarra classica",
-          "archi ampi",
-          "pianoforte",
-          "campane"
+          "synth di sottofondo",
+          "organo di sottofondo"
         ]
       },
       "vietati": [
         "batteria elettronica da ballo",
         "autotune",
-        "ritmo frenetico"
+        "ritmo frenetico",
+        "synth dominante"
       ],
       "influenze": [],
-      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
-      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "enfasi": "chitarra protagonista, riff di basso potente e orecchiabile",
+      "melodia": "frasi di chitarra con bending, riff di basso che ritorna",
       "accordi": "accordi tenuti, vamp e sospesi",
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
           "nome": "base",
-          "keywords": "cinematic atmospheric art rock, reflective, soaring, nostalgic"
+          "keywords": "guitar driven atmospheric rock, soaring, emotional, nostalgic"
         }
       ],
       "colori": [
@@ -4653,19 +4636,17 @@
         "prompt": "endless calm sea of clouds at dawn with a small boat, painterly surreal landscape, blue and pale gold, no text"
       },
       "en": {
-        "genre": "cinematic atmospheric art rock",
-        "rhythm": "broad steady mid slow groove",
-        "mood": "reflective, soaring, nostalgic",
-        "space": "lush polished mix, huge ambient reverb, spacious stereo",
+        "genre": "guitar driven atmospheric rock",
+        "rhythm": "driving bass riff, broad steady backbeat",
+        "mood": "soaring, emotional, nostalgic",
+        "space": "guitar forward rock mix with the bass up front, wide polished studio sound",
         "instruments": {
-          "chitarra solista ampia": "soaring clean to overdriven lead guitar with delay and vibrato",
-          "pad digitali": "lush digital synth pads",
-          "basso profondo": "deep sustained bass",
+          "chitarra solista": "soaring overdriven lead electric guitar upfront, wide bends and vibrato",
+          "basso con riff": "loud catchy bass guitar riff, punchy and prominent",
+          "chitarra ritmica": "crunchy electric rhythm guitar power chords",
           "batteria ampia": "big reverberant drums",
-          "chitarra classica": "nylon string guitar figures",
-          "archi ampi": "wide cinematic string section",
-          "pianoforte": "sparse reflective piano",
-          "campane": "distant tolling church bell"
+          "synth di sottofondo": "subtle synth pad far in the background",
+          "organo di sottofondo": "quiet organ far in the background"
         },
         "influences": {}
       }
@@ -4693,7 +4674,7 @@
         "arco",
         "crescendo"
       ],
-      "stile": "cinematic atmospheric art rock, reflective, soaring, nostalgic",
+      "stile": "guitar driven atmospheric rock, soaring, emotional, nostalgic",
       "tonalita": [
         "Do minore",
         "Mi minore",
@@ -4701,43 +4682,40 @@
         "Re maggiore"
       ],
       "strumenti": [
-        "chitarra solista ampia",
-        "pad digitali",
-        "basso profondo",
+        "chitarra solista",
+        "basso con riff",
+        "chitarra ritmica",
         "batteria ampia",
-        "chitarra classica",
-        "archi ampi",
-        "pianoforte",
-        "campane"
+        "synth di sottofondo",
+        "organo di sottofondo"
       ],
       "organico": {
         "fissi": [
-          "chitarra solista ampia",
-          "pad digitali",
-          "basso profondo",
+          "chitarra solista",
+          "basso con riff",
+          "chitarra ritmica",
           "batteria ampia"
         ],
         "scelta": [
-          "chitarra classica",
-          "archi ampi",
-          "pianoforte",
-          "campane"
+          "synth di sottofondo",
+          "organo di sottofondo"
         ]
       },
       "vietati": [
         "batteria elettronica da ballo",
         "autotune",
-        "ritmo frenetico"
+        "ritmo frenetico",
+        "synth dominante"
       ],
       "influenze": [],
-      "enfasi": "introduzione lunga, crescita lenta, assolo che canta",
-      "melodia": "poche note lunghe, pentatonica con bending, motivo che ritorna",
+      "enfasi": "chitarra protagonista, riff di basso potente e orecchiabile",
+      "melodia": "frasi di chitarra con bending, riff di basso che ritorna",
       "accordi": "accordi tenuti, vamp e sospesi",
       "ritmica": "tempo lento e spazioso",
       "varianti": [
         {
           "nome": "base",
-          "keywords": "cinematic atmospheric art rock, reflective, soaring, nostalgic"
+          "keywords": "guitar driven atmospheric rock, soaring, emotional, nostalgic"
         }
       ],
       "colori": [
@@ -4752,19 +4730,17 @@
         "prompt": "endless calm sea of clouds at dawn with a small boat, painterly surreal landscape, blue and pale gold, no text"
       },
       "en": {
-        "genre": "cinematic atmospheric art rock",
-        "rhythm": "broad steady mid slow groove",
-        "mood": "reflective, soaring, nostalgic",
-        "space": "lush polished mix, huge ambient reverb, spacious stereo",
+        "genre": "guitar driven atmospheric rock",
+        "rhythm": "driving bass riff, broad steady backbeat",
+        "mood": "soaring, emotional, nostalgic",
+        "space": "guitar forward rock mix with the bass up front, wide polished studio sound",
         "instruments": {
-          "chitarra solista ampia": "soaring clean to overdriven lead guitar with delay and vibrato",
-          "pad digitali": "lush digital synth pads",
-          "basso profondo": "deep sustained bass",
+          "chitarra solista": "soaring overdriven lead electric guitar upfront, wide bends and vibrato",
+          "basso con riff": "loud catchy bass guitar riff, punchy and prominent",
+          "chitarra ritmica": "crunchy electric rhythm guitar power chords",
           "batteria ampia": "big reverberant drums",
-          "chitarra classica": "nylon string guitar figures",
-          "archi ampi": "wide cinematic string section",
-          "pianoforte": "sparse reflective piano",
-          "campane": "distant tolling church bell"
+          "synth di sottofondo": "subtle synth pad far in the background",
+          "organo di sottofondo": "quiet organ far in the background"
         },
         "influences": {}
       }

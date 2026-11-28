@@ -76,6 +76,7 @@ function diSerie() {
   M.LICK.forEach(([ritmo, gesti], i) => aggiungi('assolo', i, { ritmo, gesti }));
   for (const [andamento, lista] of Object.entries(M.CADENZE_DI)) lista.forEach((testo, i) => aggiungi('cadenza', `${andamento}:${i}`, { andamento, testo }));
   for (const [andamento, lista] of Object.entries(M.LICK_DI)) lista.forEach(([ritmo, gesti], i) => aggiungi('assolo', `${andamento}:${i}`, { andamento, ritmo, gesti }));
+  for (const [andamento, lista] of Object.entries(M.RIFF)) lista.forEach((testo, i) => aggiungi('riff', `${andamento}:${i}`, { andamento, testo }));
   for (const [k, [nome, modo, accordi, note, stili]] of Object.entries(RICHIAMI)) aggiungi('richiamo', k, { nome, modo, accordi, note, stili: stili.split(' ').filter(Boolean) });
   for (const [k, [nome, testo, stili]] of Object.entries(FORME)) aggiungi('forma', k, { nome, testo, stili: stili.split(' ') });
   return voci;
@@ -132,7 +133,8 @@ function dueBattute(t) {
 
 const PC = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
 // "Sol4:8 -:8" -> [[7, 8], [null, 8]] (semitoni dal Do centrale)
-function noteDi(t) {
+// da/a = limiti ammessi (i riff stanno un'ottava sotto i temi)
+function noteDi(t, da = 48, a = 84) {
   const battute = battuteDi(t);
   if (battute.length < 1 || battute.length > 8) throw new Error('da 1 a 8 battute di note');
   return battute.map((b, i) => {
@@ -141,7 +143,7 @@ function noteDi(t) {
       if (!m) throw new Error(`battuta ${i + 1}: nota non riconosciuta (${x}); scrivi per esempio Sol4:8 o -:8`);
       if (m[1]) return [null, Number(m[5])];
       const midi = 12 * (Number(m[4]) + 1) + PC[m[2].toLowerCase()] + (m[3] === '#' ? 1 : m[3] ? -1 : 0);
-      if (midi < 48 || midi > 84) throw new Error(`battuta ${i + 1}: ${x} è fuori da Do3-Do6`);
+      if (midi < da || midi > a) throw new Error(`battuta ${i + 1}: ${x} è fuori da Do${da / 12 - 1}-Do${a / 12 - 1}`);
       return [midi - 60, Number(m[5])];
     });
     const somma = note.reduce((a, n) => a + n[1], 0);
@@ -184,6 +186,11 @@ function controlla(v) {
       const figure = battutaRitmica(ritmo, 1);
       if (gesti.length !== figure || [...gesti].some((g) => !GESTI[g])) throw new Error(`gesti: servono ${figure} lettere tra ${Object.keys(GESTI).join(' ')}`);
       return { ritmo, gesti, ...soloPer(v) };
+    }
+    case 'riff': {
+      const campi = { andamento: tra(v.andamento, ANDAMENTI, 'andamento'), testo: testo(v.testo, 'note') };
+      if (noteDi(campi.testo, 36, 60).length !== 2) throw new Error('un riff dura 2 battute separate da |');
+      return campi;
     }
     case 'richiamo': {
       const campi = { nome: testo(v.nome, 'nome', 80), modo: tra(v.modo, { m: 1, M: 1 }, 'modo'), accordi: testo(v.accordi, 'accordi'), note: testo(v.note, 'note', 1200), stili: stiliDi(v.stili) };
@@ -250,15 +257,17 @@ function pronto(utente) {
   forme.canzone ||= formaDi(FORME.canzone[1]);
   cameiPerStile.drone = cameiPerStile.cine;
   formePerStile.drone = formePerStile.cine;
-  const cadenzeDi = {}, lickDi = {};
+  const cadenzeDi = {}, lickDi = {}, riffDi = {};
   for (const a of Object.keys(ANDAMENTI)) {
     const c = buone((x) => x.tipo === 'cadenza' && x.andamento === a);
     const l = buone((x) => x.tipo === 'assolo' && x.andamento === a);
     if (c.length) cadenzeDi[a] = almeno(c.map((x) => x.testo), 5);
     if (l.length) lickDi[a] = l.map((x) => [x.ritmo, x.gesti]);
+    const f = buone((x) => x.tipo === 'riff' && x.andamento === a);
+    if (f.length) riffDi[a] = f.map((x) => noteDi(x.testo, 36, 60));
   }
   return {
-    armonia, motivi, cadenzeDi, lickDi,
+    armonia, motivi, cadenzeDi, lickDi, riffDi,
     cadenze: almeno(buone((x) => x.tipo === 'cadenza' && !x.andamento).map((x) => x.testo), 5),
     lick: buone((x) => x.tipo === 'assolo' && !x.andamento).map((x) => [x.ritmo, x.gesti]),
     camei, cameiPerStile, forme, formePerStile,

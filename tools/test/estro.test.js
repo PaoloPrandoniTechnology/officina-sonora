@@ -33,7 +33,7 @@ test('ogni genere creativo, per molti semi: valido, in durata, in estensione, n√
       const a = A.analizza(r.abc);
       assert.deepEqual(a.errori, [], chi);
       assert.ok(Math.abs(r.durata_s - durata) / durata <= 0.08, `${chi}: ${r.durata_s} invece di ${durata}`);
-      assert.ok(a.estensione[0] >= 52 && a.estensione[1] <= 91, `${chi}: ${a.estensione}`);
+      assert.ok(a.estensione[0] >= (cat.carattere.startsWith('floyd') ? 40 : 52) && a.estensione[1] <= 91, `${chi}: ${a.estensione}`);
       assert.ok(a.ripetizione >= 0.05 && a.ripetizione <= 0.65, `${chi}: ripetizione ${a.ripetizione}`);
       assert.ok(a.accordi >= 8, `${chi}: ${a.accordi} cambi di accordo`);
       assert.ok(a.score.sezioni.every((s) => s.battute.every((b) => b.accordi.length)), `${chi}: battuta senza accordo`);

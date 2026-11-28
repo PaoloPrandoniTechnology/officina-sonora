@@ -46,3 +46,8 @@ slow spacious half time groove|ritmo lento e arioso a mezzo tempo
 slow steady beat|battito lento e regolare
 steady mid tempo beat|battito regolare a velocità media
 tom driven drums|batteria guidata dai tom
+broad steady backbeat|rullante ampio e regolare
+driving bass riff|riff di basso che trascina
+hypnotic bass riff groove|riff di basso ipnotico
+powerful bass riff groove|groove potente sul riff di basso
+slow heavy backbeat|rullante lento e pesante

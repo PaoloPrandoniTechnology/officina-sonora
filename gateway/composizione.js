@@ -90,6 +90,11 @@ function prova(campi, tipo) {
     for (let i = 0; i < accordi.length; i += 2) righe.push(...Melodia.frase({ battute: accordi.slice(i, i + 2), m, arrivi: arrivi.slice(i * 2, i * 2 + 4), dopo: arrivi[i * 2 + 4], scala: Base.SCALE.minore, tonica: 9, basso: 55, alto: 84 }));
     return scoreDi(Melodia.salda(accordi.map((a, i) => ({ accordi: a, ins: righe[i] }))), 'Am', BPM[andamento]);
   }
+  if (tipo === 'riff') {
+    const riff = Materiale.noteDi(campi.testo, 36, 60);
+    const accordi = accordiDi(Materiale.periodoDi(`${GIRO_PROVA[campi.andamento]} | ${GIRO_PROVA[campi.andamento]}`, 8), 9);
+    return scoreDi(accordi.map((a, i) => ({ accordi: a, ins: Melodia.riffSu(riff, a[0], i) })), 'Am', BPM[campi.andamento]);
+  }
   if (tipo === 'richiamo') {
     const note = Materiale.noteDi(campi.note);
     const accordi = accordiDi(Materiale.periodoDi(campi.accordi, note.length), 0);

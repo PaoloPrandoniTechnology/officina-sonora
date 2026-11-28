@@ -12,6 +12,7 @@ window.PaginaComposizione = function (app) {
     motivo: { nome: 'Motivi', nuova: 'Nuovo motivo', aiuto: 'Il ritmo di un tema in due battute. Le altezze le sceglie il compositore sugli accordi.' },
     cadenza: { nome: 'Chiusure', nuova: 'Nuova chiusura', aiuto: 'Il ritmo con cui si chiude una frase: meglio note lunghe e un respiro in fondo.' },
     assolo: { nome: 'Assoli', nuova: 'Nuova frase d’assolo', aiuto: 'Frasi di una battuta: il ritmo e, per ogni nota, come si muove.' },
+    riff: { nome: 'Riff di basso', nuova: 'Nuovo riff', aiuto: 'La figura di basso degli stili Floyd, due battute scritte in Do: il compositore la sposta sull’accordo del momento.' },
     richiamo: { nome: 'Richiami', nuova: 'Nuovo richiamo', aiuto: 'Temi da citare in 1-8 battute, scritti in Do. Usa solo musica di pubblico dominio: i brani vengono pubblicati.' },
     forma: { nome: 'Forme', nuova: 'Nuova forma', aiuto: 'La successione delle sezioni di un brano. Le sezioni «sempre presenti» ci sono comunque; quelle «extra» entrano in ordine se la durata lo permette.' },
   };
@@ -74,7 +75,7 @@ window.PaginaComposizione = function (app) {
 
   // ---------- elenco ----------
   const stileNome = (id) => (dati.stili.find((s) => s.id === id) || {}).nome || id;
-  const titolo = (v) => v.nome || (v.tipo === 'armonia' ? `${stileNome(v.stile)}, ${v.modo === 'm' ? 'minore' : 'maggiore'}, ${dati.ruoli[v.ruolo]}` : v.tipo === 'motivo' ? dati.andamenti[v.andamento] : `${v.tipo === 'cadenza' ? 'Chiusura di frase' : 'Frase d’assolo'}${v.andamento ? `, ${dati.andamenti[v.andamento]}` : ''}`);
+  const titolo = (v) => v.nome || (v.tipo === 'armonia' ? `${stileNome(v.stile)}, ${v.modo === 'm' ? 'minore' : 'maggiore'}, ${dati.ruoli[v.ruolo]}` : v.tipo === 'motivo' ? dati.andamenti[v.andamento] : `${v.tipo === 'cadenza' ? 'Chiusura di frase' : v.tipo === 'riff' ? 'Riff di basso' : 'Frase d’assolo'}${v.andamento ? `, ${dati.andamenti[v.andamento]}` : ''}`);
   const tonicaDi = (v) => (v.tipo === 'armonia' && v.modo === 'm' ? 9 : 0);
   const cercabile = (v) => [titolo(v), v.testo, v.ritmo, v.accordi, v.note].filter(Boolean).join(' ').toLowerCase();
 
@@ -142,7 +143,7 @@ window.PaginaComposizione = function (app) {
   function modifica(base, id) {
     ferma();
     banco.apri(
-      { tipo: scheda, stile: filtro.stile || 'rock', modo: filtro.modo || 'm', ruolo: filtro.ruolo || 'strofa', andamento: scheda === 'motivo' ? filtro.andamento || 'dritto' : '', stili: [filtro.stile || 'rock'], nome: '', ...base },
+      { tipo: scheda, stile: filtro.stile || 'rock', modo: filtro.modo || 'm', ruolo: filtro.ruolo || 'strofa', andamento: scheda === 'motivo' ? filtro.andamento || 'dritto' : scheda === 'riff' ? 'floyd' : '', stili: [filtro.stile || 'rock'], nome: '', ...base },
       id, async (tipo) => { scheda = tipo; await aggiorna(); });
   }
 

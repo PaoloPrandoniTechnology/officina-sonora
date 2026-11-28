@@ -4,42 +4,43 @@ const fs = require('fs');
 const path = require('path');
 const { scriviAtomico } = require('../gateway/disco');
 
-// Organico: [nome italiano, descrizione inglese per il motore, ruolo]
+// Organico: [nome italiano, descrizione inglese per il motore, ruolo]. La chitarra guida, il basso porta il riff,
+// synth e organo sono l'unico colore a scelta e stanno dietro
+const SPAZIO = 'guitar forward rock mix with the bass up front';
+const RITMICA = ['chitarra ritmica', 'crunchy electric rhythm guitar power chords', 'fisso'];
 const EPOCHE = [
   {
-    nome: 'Floyd psichedelico', carattere: 'floyd-psy', bpm: [70, 110], energia: 3,
+    nome: 'Floyd psichedelico', carattere: 'floyd-psy', bpm: [70, 110], energia: 4,
     tonalita: ['Mi minore', 'La minore', 'Mi maggiore'],
-    en: { genre: '1960s psychedelic space rock', rhythm: 'hypnotic ostinato groove, tom driven drums', mood: 'cosmic, mysterious, trance like', space: 'vintage tape echo, wide experimental stereo mix' },
+    en: { genre: 'guitar driven psychedelic rock', rhythm: 'hypnotic bass riff groove, tom driven drums', mood: 'mysterious, raw, trance like', space: `${SPAZIO}, vintage tape echo` },
     strumenti: [
-      ['organo a transistor', 'reedy transistor combo organ drones', 'fisso'], ['chitarra con eco a nastro', 'electric guitar with tape echo and slide', 'fisso'],
-      ['basso ostinato', 'picked electric bass ostinato', 'fisso'], ['batteria con tom', 'tom heavy drums with mallets and cymbal swells', 'fisso'],
-      ['vibrafono', 'shimmering vibraphone and celesta', 'scelta'], ['rumori di nastro', 'tape loops and eerie electronic swoops', 'scelta'], ['gong', 'deep gong and cymbal washes', 'scelta'],
+      ['chitarra solista', 'dominant fuzz lead electric guitar upfront, slide with tape echo', 'fisso'], ['basso con riff', 'loud catchy bass guitar riff, punchy and prominent', 'fisso'],
+      RITMICA, ['batteria con tom', 'tom heavy drums with mallets and cymbal swells', 'fisso'],
+      ['organo di sottofondo', 'quiet organ far in the background', 'scelta'], ['rumori di nastro', 'faint tape effects in the background', 'scelta'],
     ],
     colori: ['#14062b', '#7b2fbf', '#f2a33a'], immagine: 'swirling liquid light show nebula over a dark planet, 1960s psychedelic poster art, deep violet and orange',
     temi: 'distant planets, a childhood garden at night, strange machines dreaming, voices from the radio, getting lost on purpose',
   },
   {
-    nome: 'Floyd classico', carattere: 'floyd-classico', bpm: [60, 80], energia: 3,
+    nome: 'Floyd classico', carattere: 'floyd-classico', bpm: [60, 80], energia: 4,
     tonalita: ['Mi minore', 'Re minore', 'Sol minore', 'Si minore', 'Fa diesis minore', 'Re maggiore'],
-    en: { genre: '1970s atmospheric progressive rock', rhythm: 'slow spacious half time groove', mood: 'melancholic, vast, introspective, long slow build', space: 'warm analog 1970s studio, deep plate reverb, wide dynamic range' },
+    en: { genre: 'guitar driven 1970s progressive rock', rhythm: 'powerful bass riff groove, slow heavy backbeat', mood: 'melancholic, powerful, introspective', space: `${SPAZIO}, warm analog 1970s studio` },
     strumenti: [
-      ['chitarra solista cantabile', 'expressive sustained lead guitar with wide bends and echo', 'fisso'], ['organo Hammond', 'warm Hammond organ pads', 'fisso'],
-      ['basso rotondo', 'round melodic electric bass', 'fisso'], ['batteria larga', 'relaxed roomy drums with soft toms', 'fisso'],
-      ['piano elettrico', 'mellow electric piano with jazz colored chords', 'scelta'], ['synth analogico', 'analog synth string pads and gliding lead', 'scelta'],
-      ['sassofono tenore', 'breathy tenor saxophone solo', 'scelta'], ['lap steel', 'weeping lap steel guitar swells', 'scelta'],
+      ['chitarra solista', 'dominant lead electric guitar upfront, expressive bends, long guitar solos', 'fisso'], ['basso con riff', 'loud catchy bass guitar riff, punchy and prominent', 'fisso'],
+      RITMICA, ['batteria larga', 'relaxed roomy drums with soft toms', 'fisso'],
+      ['synth di sottofondo', 'subtle synth pad far in the background', 'scelta'], ['organo di sottofondo', 'quiet organ far in the background', 'scelta'],
     ],
     colori: ['#05070d', '#1f6f8b', '#f4d35e'], immagine: 'lone beam of light crossing a vast black space into a faint spectrum, surreal 1970s album art, minimal',
     temi: 'the weight of passing time, an empty chair where a friend used to be, money and machines, a wall built one small refusal at a time, the quiet before a mind gives way',
   },
   {
-    nome: 'Floyd Gilmour', carattere: 'floyd-gilmour', bpm: [64, 92], energia: 3,
+    nome: 'Floyd Gilmour', carattere: 'floyd-gilmour', bpm: [64, 92], energia: 4,
     tonalita: ['Do minore', 'Mi minore', 'Si minore', 'Re maggiore'],
-    en: { genre: 'cinematic atmospheric art rock', rhythm: 'broad steady mid slow groove', mood: 'reflective, soaring, nostalgic', space: 'lush polished mix, huge ambient reverb, spacious stereo' },
+    en: { genre: 'guitar driven atmospheric rock', rhythm: 'driving bass riff, broad steady backbeat', mood: 'soaring, emotional, nostalgic', space: `${SPAZIO}, wide polished studio sound` },
     strumenti: [
-      ['chitarra solista ampia', 'soaring clean to overdriven lead guitar with delay and vibrato', 'fisso'], ['pad digitali', 'lush digital synth pads', 'fisso'],
-      ['basso profondo', 'deep sustained bass', 'fisso'], ['batteria ampia', 'big reverberant drums', 'fisso'],
-      ['chitarra classica', 'nylon string guitar figures', 'scelta'], ['archi ampi', 'wide cinematic string section', 'scelta'],
-      ['pianoforte', 'sparse reflective piano', 'scelta'], ['campane', 'distant tolling church bell', 'scelta'],
+      ['chitarra solista', 'soaring overdriven lead electric guitar upfront, wide bends and vibrato', 'fisso'], ['basso con riff', 'loud catchy bass guitar riff, punchy and prominent', 'fisso'],
+      RITMICA, ['batteria ampia', 'big reverberant drums', 'fisso'],
+      ['synth di sottofondo', 'subtle synth pad far in the background', 'scelta'], ['organo di sottofondo', 'quiet organ far in the background', 'scelta'],
     ],
     colori: ['#0e2233', '#4b8bbe', '#f6e7c1'], immagine: 'endless calm sea of clouds at dawn with a small boat, painterly surreal landscape, blue and pale gold',
     temi: 'silence between two people, signals sent and never answered, the river of youth, starting again, high hills seen from far away',
@@ -66,10 +67,10 @@ function genere(e, cantato) {
     tonalita: e.tonalita,
     strumenti: e.strumenti.map((s) => s[0]),
     organico: { fissi: e.strumenti.filter((s) => s[2] === 'fisso').map((s) => s[0]), scelta: e.strumenti.filter((s) => s[2] === 'scelta').map((s) => s[0]) },
-    vietati: ['batteria elettronica da ballo', 'autotune', 'ritmo frenetico'],
+    vietati: ['batteria elettronica da ballo', 'autotune', 'ritmo frenetico', 'synth dominante'],
     influenze: [],
-    enfasi: 'introduzione lunga, crescita lenta, assolo che canta',
-    melodia: 'poche note lunghe, pentatonica con bending, motivo che ritorna',
+    enfasi: 'chitarra protagonista, riff di basso potente e orecchiabile',
+    melodia: 'frasi di chitarra con bending, riff di basso che ritorna',
     accordi: 'accordi tenuti, vamp e sospesi',
     ritmica: 'tempo lento e spazioso',
     varianti: [{ nome: 'base', keywords: `${e.en.genre}, ${e.en.mood}` }],
@@ -79,7 +80,11 @@ function genere(e, cantato) {
   };
 }
 
-function migra(dir) {
+// Porta il suono scritto qui (strumenti, descrittori, riff in primo piano) sui generi già presenti,
+// lasciando il resto della scheda com'è
+const SUONO = ['strumenti', 'organico', 'en', 'stile', 'varianti', 'vietati', 'enfasi', 'melodia', 'ritmica'];
+
+function migra(dir, { suono = false } = {}) {
   const FILE = path.join(dir, 'catalogo.json');
   const PARAMETRI = path.join(dir, 'parametri.json');
   const cat = JSON.parse(fs.readFileSync(FILE, 'utf8'));
@@ -87,13 +92,22 @@ function migra(dir) {
   if (!(cat.raccolte || []).some((r) => r.nome === 'Floyd')) cat.raccolte = [...(cat.raccolte || []), { nome: 'Floyd', playlist: 'Floyd' }];
   const nuovi = EPOCHE.flatMap((e) => [genere(e, false), genere(e, true)]).filter((g) => !cat.categories.some((c) => c.name === g.name));
   par.generi = par.generi || {};
+  const aggiornati = suono ? EPOCHE.flatMap((e) => [genere(e, false), genere(e, true)]).filter((g) => {
+    const c = cat.categories.find((x) => x.name === g.name);
+    if (c) for (const k of SUONO) c[k] = g[k];
+    return c;
+  }) : [];
   for (const g of nuovi) par.generi[g.name] = { peso: 1, attivo: false, note: [] };
   cat.categories.push(...nuovi);
   // prima i parametri: un genere non deve mai comparire acceso
-  scriviAtomico(PARAMETRI, JSON.stringify(par, null, 2));
+  if (nuovi.length) scriviAtomico(PARAMETRI, JSON.stringify(par, null, 2));
   scriviAtomico(FILE, JSON.stringify(cat, null, 2));
-  return nuovi.map((g) => g.name);
+  return [...nuovi, ...aggiornati.filter((g) => !nuovi.some((n) => n.name === g.name))].map((g) => g.name);
 }
 
-if (require.main === module) console.log('aggiunti:', migra(process.argv[2] || path.join(__dirname, '..', 'config')).join(', ') || 'nessuno');
+if (require.main === module) {
+  const suono = process.argv.includes('--suono');
+  const dir = process.argv.slice(2).find((a) => !a.startsWith('--')) || path.join(__dirname, '..', 'config');
+  console.log('aggiunti o aggiornati:', migra(dir, { suono }).join(', ') || 'nessuno');
+}
 module.exports = { migra };
