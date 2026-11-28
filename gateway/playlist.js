@@ -8,6 +8,7 @@ const { scriviAtomico } = require('./disco');
 const FILE = process.env.OFS_PLAYLIST || path.join(__dirname, '..', 'state', 'playlist.json');
 const MAX_PLAYLIST = 200;
 const MAX_BRANI = 5000;
+const MAX_CRONOLOGIA = 100;
 
 // Un file illeggibile non vale come vuoto: salvando si perderebbero le playlist
 function leggi(file = FILE) {
@@ -36,6 +37,27 @@ function descrizione(v) {
 }
 const entroLimite = (brani) => { if (brani.length > MAX_BRANI) throw new Error(`una playlist contiene al massimo ${MAX_BRANI} brani`); return brani; };
 
+// Cronologia di ascolto, comune a tutti i browser: per ogni brano l'ultimo ascolto, il più recente in testa
+function unisci(vecchia, nuove) {
+  const ultimo = new Map();
+  const limite = Date.now() + 86400000;
+  for (const x of [...(vecchia || []), ...nuove]) {
+    if (x && Number.isInteger(x.n) && x.n >= 0 && x.n < 1e9 && Number.isFinite(x.t) && x.t > 0 && x.t < limite && !(ultimo.get(x.n) >= x.t)) ultimo.set(x.n, x.t);
+  }
+  return [...ultimo].map(([n, t]) => ({ n, t })).sort((a, b) => b.t - a.t).slice(0, MAX_CRONOLOGIA);
+}
+
+const salva = (file, d) => { fs.mkdirSync(path.dirname(file), { recursive: true }); scriviAtomico(file, JSON.stringify(d, null, 2)); };
+
+// Dopo un invio a iBroadcast: si annota sul file di adesso, che nell'attesa può essere cambiato
+function segnaInviata(id, ib, file = FILE) {
+  const d = leggi(file);
+  if (id === 'preferiti') d.preferitiIb = ib;
+  else { const p = d.playlist.find((x) => x.id === id); if (p) p.ib = ib; }
+  salva(file, d);
+  return d;
+}
+
 // Ritorna { dati, ... }: la pagina ridisegna da «dati», senza una seconda lettura
 function gestisci(azione, richiesta, file = FILE) {
   const r = richiesta || {};
@@ -58,6 +80,16 @@ function gestisci(azione, richiesta, file = FILE) {
   } else if (azione === 'elimina') {
     trova();
     d.playlist = d.playlist.filter((x) => x.id !== r.id);
+  } else if (azione === 'ascoltato') {
+    const ora_ms = Date.now();
+    // lo stesso millisecondo non deve scambiare l'ordine di due ascolti consecutivi
+    const t = Math.max(ora_ms, ((d.cronologia || [])[0] || { t: 0 }).t + 1);
+    d.cronologia = unisci(d.cronologia, numeri(r.brani).map((n) => ({ n, t })));
+  } else if (azione === 'cronologia') {
+    if (!Array.isArray(r.voci) || r.voci.length > 1000) throw new Error('cronologia non valida');
+    d.cronologia = unisci(d.cronologia, r.voci);
+  } else if (azione === 'scorda') {
+    d.cronologia = [];
   } else {
     const p = trova();
     if (azione === 'modifica') { p.nome = nome(r.nome); p.descrizione = descrizione(r.descrizione); }
@@ -74,8 +106,7 @@ function gestisci(azione, richiesta, file = FILE) {
     } else throw new Error('azione sconosciuta');
     p.modificata = ora;
   }
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  scriviAtomico(file, JSON.stringify(d, null, 2));
+  salva(file, d);
   return { ok: true, ...esito, dati: d };
 }
 
@@ -84,4 +115,4 @@ function m3u(brani) {
   return ['#EXTM3U', ...brani.flatMap((b) => [`#EXTINF:${Math.round(b.durata_s || -1)},${String(b.titolo).replace(/[\r\n]+/g, ' ')}`, b.percorso])].join('\r\n') + '\r\n';
 }
 
-module.exports = { leggi, gestisci, m3u };
+module.exports = { leggi, gestisci, segnaInviata, m3u };

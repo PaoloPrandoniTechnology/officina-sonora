@@ -479,7 +479,7 @@ solo i 50 a video).
 | ripeti | un clic ripete **tutto l'elenco**, due ripetono **questo brano** (compare un 1), tre spengono |
 | barra e tempi | trascina per spostarti; clic sul tempo a destra per vedere quanto **resta** |
 | stelle | vota il brano in ascolto (è il voto da cui il sistema impara) |
-| orologio | [timer, dissolvenza e scorciatoie](#timer-dissolvenza-e-scorciatoie) |
+| orologio | [timer, dissolvenza, equalizzatore e scorciatoie](#timer-dissolvenza-e-scorciatoie) |
 | coda | apre la [coda di ascolto](#coda-e-cronologia) |
 | volume | altoparlante per silenziare; la rotellina del mouse sul cursore lo regola |
 | ⌃ e riquadro | **lettore grande** e **schermo intero** |
@@ -505,7 +505,7 @@ Se un file non si apre, il lettore passa al successivo.
 | maniglia a puntini | trascina per riordinare; da tastiera, mettila a fuoco e usa **↑ ↓** |
 | ✕ | toglie il brano dalla coda |
 | *Salva come playlist* | conserva il brano in corso e quelli in arrivo |
-| scheda **Ascoltati** | gli ultimi 100 brani ascoltati in questo browser, con la possibilità di cancellarli |
+| scheda **Ascoltati** | gli ultimi 100 brani ascoltati, **uguali in ogni browser** di questo PC (`state\playlist.json`), con la possibilità di cancellarli |
 
 #### Lettore grande
 
@@ -522,6 +522,9 @@ Il pulsante **Schermo intero** nasconde anche il browser: utile durante una lezi
   poi l'ascolto si ferma. Il tempo che resta è scritto accanto all'orologio.
 - **Dissolvenza tra i brani**: 3, 6, 10 o 15 secondi in cui un brano esce mentre il successivo entra, senza silenzi.
   Vale al passaggio automatico, non quando salti a mano.
+- **Equalizzatore** a cinque bande (da 60 Hz a 14 kHz, ±12 dB) con i predefiniti *Piatto*, *Più bassi*, *Voci e
+  chitarre*, *Morbido, per la sera* e *Più brillante*. Agisce solo sull’ascolto in dashboard (non sui file) e la scelta
+  resta in quel browser. Alzando una banda il volume generale scende un poco, per non distorcere.
 
 | Tasto | Cosa fa |
 |---|---|
@@ -601,7 +604,7 @@ Le raccolte da ascoltare. Clic su una copertina per aprirla, sul ▶ per farla p
 |---|---|
 | **Le tue playlist** | le crei tu (*Nuova playlist*, o dal menu **⋯** di un brano) |
 | **Brani che ti piacciono** | con il cuore |
-| **Appena prodotti** · **I più votati** · **Ascoltati di recente** | da sole: gli ultimi 50, quelli con 4 o 5 stelle, la cronologia di questo browser |
+| **Appena prodotti** · **I più votati** · **Ascoltati di recente** | da sole: gli ultimi 50, quelli con 4 o 5 stelle, la cronologia di ascolto |
 | **Un mix per genere** | da sole: tutti i brani di un genere |
 
 ![Una playlist aperta](docs/screenshots/26-playlist-dettaglio.png)
@@ -614,10 +617,16 @@ Le raccolte da ascoltare. Clic su una copertina per aprirla, sul ▶ per farla p
 | ✕ sulla riga | toglie il brano dalla playlist (resta in libreria) |
 | *Rinomina* · *Elimina* | nome e descrizione; l'eliminazione chiede conferma |
 | *Esporta* | file `.m3u8` con i percorsi dei brani, per VLC e altri lettori di questo PC |
+| *Invia a iBroadcast* · *Aggiorna su iBroadcast* | crea nel tuo iBroadcast la playlist *Officina - nome* (anche per i preferiti) e poi aggiorna la stessa |
 | *Salva come playlist* (raccolte automatiche) | ne fa una copia che puoi modificare |
 
-Playlist e preferiti stanno in `state\playlist.json`, su questo computer: **non** vengono inviati a iBroadcast e non
-sono nel repository (mettilo nelle tue copie di sicurezza). Un brano scartato o cancellato sparisce dalle raccolte.
+L’invio a iBroadcast parte **solo quando premi il pulsante** e va in una direzione: le modifiche fatte nell’app
+vengono sovrascritte al prossimo invio, ed eliminare la playlist qui non elimina la copia in rete. Entrano i brani già
+online (non quelli in attesa o tolti dalla [rotazione](#spazio-la-rotazione-dei-brani)). La pagina segnala quando una
+playlist è cambiata dopo l’ultimo invio. Le playlist *Officina - …* non vengono lette come voti.
+
+Playlist, preferiti e cronologia stanno in `state\playlist.json`, su questo computer: non sono nel repository
+(mettilo nelle tue copie di sicurezza). Un brano scartato o cancellato sparisce dalle raccolte.
 
 ---
 

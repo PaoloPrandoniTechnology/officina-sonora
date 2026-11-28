@@ -103,7 +103,10 @@
 .menu p b { color: var(--ink); font-size: 13px; }
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 0; }
 .menu-elenco { max-height: 170px; overflow-y: auto; }
-#menuOpzioni { width: 300px; }
+#menuOpzioni { width: 300px; max-height: calc(100vh - 16px); overflow: auto; }
+#menuOpzioni .eq label { grid-template-columns: 112px 1fr 28px; align-items: center; margin: 2px 8px; }
+#menuOpzioni .eq small { display: block; font-size: 10.5px; color: var(--faint); }
+#menuOpzioni .eq output { text-align: right; font-variant-numeric: tabular-nums; }
 #menuOpzioni label { display: grid; gap: 3px; margin: 6px 8px 10px; font-size: 12.5px; color: var(--muted); }
 #menuOpzioni dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 4px 8px 6px; align-items: center; font-size: 12.5px; }
 #menuOpzioni dt, #menuOpzioni dd { margin: 0; }

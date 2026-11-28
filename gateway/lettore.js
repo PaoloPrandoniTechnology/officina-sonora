@@ -1,6 +1,6 @@
 // Lettore della dashboard: riproduzione, coda, preferiti, playlist e lettore a tutto schermo.
 // La logica della coda è in coda.js; playlist e preferiti stanno nel gateway (playlist.js).
-// Cronologia e impostazioni di ascolto restano nel browser.
+// La cronologia sta nel gateway, uguale in ogni browser; le impostazioni di ascolto restano nel browser.
 window.Lettore = function (app) {
   'use strict';
   const { $, esc, ic, imposta, copertina, tastoAscolta, titoloBrano, stelle, nm, toast, chiedi, invia, leggi, alPasso, orologio } = app;
@@ -15,8 +15,10 @@ window.Lettore = function (app) {
 
   const salvato = ricordato('lettore');
   const s = C.ripristina(salvato && salvato.s);
-  const opz = { volume: 100, muto: false, dissolvi: 0, restante: false, ...ricordato('lettoreOpzioni') };
-  let ascoltati = [].concat(ricordato('ascoltati') || []).filter((x) => x && Number.isInteger(x.n));
+  const opz = { volume: 100, muto: false, dissolvi: 0, restante: false, eq: [0, 0, 0, 0, 0], ...ricordato('lettoreOpzioni') };
+  if (!Array.isArray(opz.eq) || opz.eq.length !== 5 || !opz.eq.every((x) => Number.isFinite(x) && Math.abs(x) <= 12)) opz.eq = [0, 0, 0, 0, 0];
+  // la cronologia tenuta dal browser (versioni precedenti) si consegna al gateway una volta sola
+  let daImportare = [].concat(ricordato('ascoltati') || []).filter((x) => x && Number.isInteger(x.n));
   let brano = null;          // scheda del brano caricato nel lettore
   const cache = new Map();   // brani letti uno alla volta, prima che arrivi la libreria
   let pl = { preferiti: [], playlist: [] }, plErrore = '';
@@ -35,6 +37,28 @@ window.Lettore = function (app) {
   };
   const quanti = (n) => (n === 1 ? '1 brano' : n + ' brani');
   const tasto = (attr, icona, nome, extra = '') => `<button type="button" class="tasto-riga ${extra}" ${attr} aria-label="${esc(nome)}" data-tip="${esc(nome.split(':')[0])}">${ic(icona)}</button>`;
+
+  // ---------- equalizzatore ----------
+  const BANDE = [[60, 'lowshelf', 'Bassi'], [230, 'peaking', 'Medio-bassi'], [910, 'peaking', 'Medi'], [3600, 'peaking', 'Presenza'], [14000, 'highshelf', 'Alti']];
+  const PREDEFINITI = { piatto: ['Piatto', [0, 0, 0, 0, 0]], bassi: ['Più bassi', [6, 3, 0, 0, 0]], voci: ['Voci e chitarre', [-2, -1, 2, 4, 1]], morbido: ['Morbido, per la sera', [1, 0, -1, -4, -6]], brillante: ['Più brillante', [0, 0, 1, 3, 5]] };
+  let grafo = null; // Web Audio: si crea solo se l'equalizzatore viene usato
+  function equalizza() {
+    if (!grafo) {
+      if (!opz.eq.some(Boolean) || !window.AudioContext) return;
+      const ctx = new AudioContext();
+      const ingresso = ctx.createGain();
+      const filtri = BANDE.map(([hz, tipo]) => Object.assign(ctx.createBiquadFilter(), { type: tipo }));
+      filtri.forEach((f, i) => { f.frequency.value = BANDE[i][0]; if (f.type === 'peaking') f.Q.value = 1; });
+      [ingresso, ...filtri, ctx.destination].reduce((a, b) => { a.connect(b); return b; });
+      au.forEach((a) => ctx.createMediaElementSource(a).connect(ingresso));
+      grafo = { ctx, ingresso, filtri };
+    }
+    grafo.filtri.forEach((f, i) => { f.gain.value = opz.eq[i]; });
+    // alzando una banda si abbassa l'ingresso, per non distorcere
+    grafo.ingresso.gain.value = 10 ** (-Math.max(0, ...opz.eq) / 40);
+    if (grafo.ctx.state === 'suspended') grafo.ctx.resume().catch(() => {});
+  }
+  const predefinitoDi = (eq) => (Object.entries(PREDEFINITI).find(([, [, v]]) => String(v) === String(eq)) || [''])[0];
 
   // ---------- audio ----------
   const sfumaSpegnimento = () => (timer && timer.fine ? Math.max(0, Math.min(1, (timer.fine - Date.now()) / 20000)) : 1);
@@ -148,14 +172,17 @@ window.Lettore = function (app) {
     barra.setAttribute('aria-valuetext', orologio(t) + ' di ' + orologio(d));
   }
 
-  function registraAscolto() {
-    ascoltati = [{ n: s.corrente, t: Date.now() }, ...ascoltati.filter((x) => x.n !== s.corrente)].slice(0, 100);
-    ricorda('ascoltati', ascoltati);
+  const ascoltati = () => pl.cronologia || [];
+  async function registraAscolto() {
+    const n = s.corrente;
+    pl.cronologia = [{ n, t: Date.now() }, ...ascoltati().filter((x) => x.n !== n)].slice(0, 100);
     disegnaCoda();
+    try { pl = (await invia('/api/playlist/ascoltato', { brani: [n] }, AbortSignal.timeout(15000))).dati; disegnaCoda(); }
+    catch (e) { /* gateway non raggiungibile: resta a video fino alla prossima lettura */ }
   }
 
   const suAttivo = (evento, fn) => au.forEach((a) => a.addEventListener(evento, () => { if (a === attivo()) fn(a); }));
-  suAttivo('play', () => { $('#vAudio').pause(); disegnaTasto(); });
+  suAttivo('play', () => { equalizza(); $('#vAudio').pause(); disegnaTasto(); });
   suAttivo('playing', () => { errori = 0; });
   suAttivo('pause', () => { fineSfuma(); disegnaTasto(); salva(); });
   suAttivo('durationchange', (a) => { mostraTempo(); posizioneSessione(a); });
@@ -221,7 +248,7 @@ window.Lettore = function (app) {
   function disegnaResta() {
     const t = !timer ? '' : timer.brano ? 'fine brano' : Math.max(1, Math.ceil((timer.fine - Date.now()) / 60000)) + ' min';
     $('#pResta').textContent = t;
-    $('#pOpzioni').classList.toggle('acceso', !!timer || !!opz.dissolvi);
+    $('#pOpzioni').classList.toggle('acceso', !!timer || !!opz.dissolvi || opz.eq.some(Boolean));
   }
   function disegna() {
     if (!brano) return;
@@ -270,9 +297,9 @@ window.Lettore = function (app) {
     if (p.hidden) return;
     let corpo;
     if (vistaCoda === 'ascoltati') {
-      const righe = ascoltati.filter((x) => info(x.n));
+      const righe = ascoltati().filter((x) => info(x.n));
       corpo = righe.length ? `<ul data-coda data-nome="Ascoltati di recente">${righe.map((x) => rigaCoda(x.n, 'storia').replace('</small>', ', ' + vicino(x.t) + '</small>')).join('')}</ul>
-        <p><button type="button" class="link" data-c="scorda">Cancella la cronologia</button></p>` : '<div class="empty">Qui compaiono i brani che hai ascoltato in questo browser.</div>';
+        <p><button type="button" class="link" data-c="scorda">Cancella la cronologia</button></p>` : '<div class="empty">Qui compaiono i brani che hai ascoltato, da qualunque browser di questo PC.</div>';
     } else {
       const resto = C.dopo(s);
       corpo = `<h3>In ascolto</h3><ul>${s.corrente === null ? '' : rigaCoda(s.corrente, 'ora')}</ul>
@@ -302,7 +329,7 @@ window.Lettore = function (app) {
       if (k === 'chiudi') { apriCoda(false); return $('#pCodaTasto').focus(); }
       if (k === 'coda' || k === 'ascoltati') vistaCoda = k;
       if (k === 'svuota') s.prossimi = [];
-      if (k === 'scorda') { ascoltati = []; ricorda('ascoltati', ascoltati); }
+      if (k === 'scorda') return cambia('scorda', {}, 'Cronologia cancellata');
       if (k === 'salva') return nuovaPlaylist([...(s.corrente === null ? [] : [s.corrente]), ...s.prossimi, ...C.dopo(s)]);
       disegna(); salva();
     } else if (riga && e.target.closest('[data-togli]')) {
@@ -360,7 +387,15 @@ window.Lettore = function (app) {
     disegnaPagina();
   }
   async function leggiPlaylist() {
-    try { pl = await leggi('/api/playlist'); plErrore = ''; }
+    try {
+      pl = await leggi('/api/playlist'); plErrore = '';
+      if (daImportare.length) {
+        const voci = daImportare;
+        daImportare = [];
+        try { pl = (await invia('/api/playlist/cronologia', { voci }, AbortSignal.timeout(15000))).dati; localStorage.removeItem('ascoltati'); }
+        catch (e) { daImportare = voci; }
+      }
+    }
     catch (e) { plErrore = e.message; }
     ridisegnaTutto();
   }
@@ -379,10 +414,10 @@ window.Lettore = function (app) {
   function lista(id) {
     const tutti = app.brani().filter((t) => t.numero !== null);
     const auto = (nome, descrizione, brani) => ({ id, nome, descrizione, brani: brani.map((t) => t.numero), tipo: 'auto' });
-    if (id === 'preferiti') return { id, nome: 'Brani che ti piacciono', descrizione: 'I brani con il cuore.', brani: esistono(pl.preferiti), tipo: 'preferiti' };
+    if (id === 'preferiti') return { id, nome: 'Brani che ti piacciono', descrizione: 'I brani con il cuore.', brani: esistono(pl.preferiti), tipo: 'preferiti', ib: pl.preferitiIb };
     if (id === 'migliori') return auto('I più votati', 'Quelli con 4 o 5 stelle.', tutti.filter((t) => t.voto >= 4).sort((a, b) => b.voto - a.voto));
     if (id === 'recenti') return auto('Appena prodotti', 'Gli ultimi 50 brani.', tutti.slice(0, 50));
-    if (id === 'ascoltati') return { id, nome: 'Ascoltati di recente', descrizione: 'La cronologia di questo browser.', brani: esistono(ascoltati.map((x) => x.n)), tipo: 'auto' };
+    if (id === 'ascoltati') return { id, nome: 'Ascoltati di recente', descrizione: 'La cronologia di ascolto di questo PC.', brani: esistono(ascoltati().map((x) => x.n)), tipo: 'auto' };
     if (id.startsWith('genere:')) {
       const g = id.slice(7), brani = tutti.filter((t) => t.categoria === g);
       return brani.length ? auto('Mix ' + nm(g), 'Tutti i brani di questo genere, dal più recente.', brani) : null;
@@ -428,11 +463,13 @@ window.Lettore = function (app) {
         <h2>${esc(p.nome)}</h2>
         ${p.descrizione ? `<p>${esc(p.descrizione)}</p>` : ''}
         <p class="muted">${quanti(p.brani.length)}${pieno ? ', ' + durataTot(p.brani) : ''}</p>
+        ${p.ib ? `<p class="muted">Su iBroadcast dal ${new Date(p.ib.il).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}, ${quanti(p.ib.brani)}${p.modificata > p.ib.il ? ' · <b>modificata dopo l’invio</b>' : ''}</p>` : ''}
         <div class="pl-azioni">
           <button type="button" class="btn" data-suona="${esc(chiave)}" ${pieno ? '' : 'disabled'}>${ic('play')}Riproduci</button>
           <button type="button" class="btn ghost" data-suona="${esc(chiave)}" data-casuale="1" ${pieno ? '' : 'disabled'}>${ic('casuale')}Casuale</button>
           <button type="button" class="btn ghost" data-pl="accoda" ${pieno ? '' : 'disabled'}>Aggiungi in coda</button>
           ${mia ? '<button type="button" class="btn ghost" data-pl="brani">Aggiungi brani</button><button type="button" class="btn ghost" data-pl="modifica">Rinomina</button>' : ''}
+          ${(mia || p.tipo === 'preferiti') && pieno ? `<button type="button" class="btn ghost" data-pl="ib" data-tip="Crea o aggiorna la playlist «Officina - ${esc(p.nome)}» nel tuo iBroadcast, con i brani che sono online">${p.ib ? 'Aggiorna su iBroadcast' : 'Invia a iBroadcast'}</button>` : ''}
           ${mia || p.tipo === 'preferiti' ? (pieno ? `<a class="btn ghost" href="/api/playlist/m3u?id=${encodeURIComponent(p.id)}" download data-tip="File M3U con i percorsi dei brani, per VLC e altri lettori di questo PC">Esporta</a>` : '') : `<button type="button" class="btn ghost" data-pl="copia" ${pieno ? '' : 'disabled'}>Salva come playlist</button>`}
           ${mia ? '<button type="button" class="btn danger" data-pl="elimina">Elimina</button>' : ''}
         </div></div></div>
@@ -520,12 +557,23 @@ window.Lettore = function (app) {
     if (!p) return;
     if (azione === 'brani') scegliBrani(p.id);
     if (azione === 'accoda') accoda(p.brani, false);
+    if (azione === 'ib') {
+      b.disabled = true;
+      b.textContent = 'Invio in corso…';
+      try {
+        const r = await invia('/api/playlist/ibroadcast', { id: p.id }, AbortSignal.timeout(120000));
+        pl = r.dati;
+        toast(`Inviata a iBroadcast con ${quanti(r.inviati)}${r.saltati ? `; ${r.saltati === 1 ? '1 non è online ed è stato escluso' : r.saltati + ' non sono online e sono stati esclusi'}` : ''}`);
+      } catch (err) { toast(err.message, 'err'); }
+      $('#plPagina').dataset.firma = '';
+      return disegnaPagina();
+    }
     if (azione === 'copia') nuovaPlaylist(p.brani, p.nome);
     if (azione === 'modifica') {
       const r = await chiediNome('Rinomina la playlist', p, 'Salva');
       if (r) cambia('modifica', { id: p.id, ...r }, 'Playlist salvata');
     }
-    if (azione === 'elimina' && await chiedi('Eliminare la playlist?', `«${p.nome}» verrà eliminata. I brani restano nella libreria.`, 'Elimina')) {
+    if (azione === 'elimina' && await chiedi('Eliminare la playlist?', `«${p.nome}» verrà eliminata. I brani restano nella libreria.${p.ib ? ' La copia su iBroadcast resta: eliminala dalla sua app.' : ''}`, 'Elimina')) {
       aperta = null;
       history.replaceState(null, '', '#playlist');
       cambia('elimina', { id: p.id }, 'Playlist eliminata');
@@ -570,7 +618,7 @@ window.Lettore = function (app) {
     m.style.top = Math.max(8, y + r.height > innerHeight - 8 ? y - r.height : y) + 'px';
     m.querySelector('button, a, select')?.focus({ preventScroll: true });
     m.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'SELECT' || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
       e.preventDefault(); e.stopPropagation();
       const voci = [...m.querySelectorAll('button:not(:disabled), a')];
       voci[(voci.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1) + voci.length) % voci.length]?.focus();
@@ -612,7 +660,10 @@ window.Lettore = function (app) {
     const m = apriPopover('menuOpzioni', `<label>Timer di spegnimento<select class="field" id="oTimer">${scelta(ora, [[0, 'Spento'], ...(ora === 'attivo' ? [['attivo', `Tra ${Math.max(1, Math.ceil((timer.fine - Date.now()) / 60000))} min`]] : []),
       [5, '5 minuti'], [15, '15 minuti'], [30, '30 minuti'], [45, '45 minuti'], [60, '1 ora'], [75, '1 ora e 15'], [90, '1 ora e mezza'], ['brano', 'Alla fine del brano']])}</select></label>
       <label>Dissolvenza tra i brani<select class="field" id="oDissolvi">${scelta(opz.dissolvi, [[0, 'Spenta'], [3, '3 secondi'], [6, '6 secondi'], [10, '10 secondi'], [15, '15 secondi']])}</select></label>
-      <p>Il timer sfuma il volume negli ultimi 20 secondi.</p><hr><p><b>Scorciatoie da tastiera</b></p>
+      <p>Il timer sfuma il volume negli ultimi 20 secondi.</p><hr>
+      <label>Equalizzatore<select class="field" id="oEq">${scelta(predefinitoDi(opz.eq), [...Object.entries(PREDEFINITI).map(([k, [nome]]) => [k, nome]), ['', 'Personale']])}</select></label>
+      <div class="eq">${BANDE.map(([hz, , nome], i) => `<label><span>${nome} <small>${hz < 1000 ? hz + ' Hz' : hz / 1000 + ' kHz'}</small></span><input type="range" min="-12" max="12" step="1" value="${opz.eq[i]}" data-banda="${i}" aria-label="${nome}, decibel"><output>${opz.eq[i] > 0 ? '+' : ''}${opz.eq[i]}</output></label>`).join('')}</div>
+      <hr><p><b>Scorciatoie da tastiera</b></p>
       <dl>${SCORCIATOIE.map(([k, v]) => `<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl>`, r.right - 300, r.top - 8, $('#pOpzioni'));
     m.querySelector('#oTimer').onchange = (e) => {
       const v = e.target.value;
@@ -621,6 +672,10 @@ window.Lettore = function (app) {
       fineSfuma(); volume(); disegnaResta();
     };
     m.querySelector('#oDissolvi').onchange = (e) => { opz.dissolvi = Number(e.target.value); ricorda('lettoreOpzioni', opz); disegnaResta(); };
+    const mostraEq = () => m.querySelectorAll('[data-banda]').forEach((c) => { const v = opz.eq[c.dataset.banda]; c.value = v; c.nextElementSibling.textContent = (v > 0 ? '+' : '') + v; });
+    const applicaEq = () => { mostraEq(); equalizza(); ricorda('lettoreOpzioni', opz); disegnaResta(); };
+    m.querySelector('#oEq').onchange = (e) => { const p = PREDEFINITI[e.target.value]; if (p) { opz.eq = [...p[1]]; applicaEq(); } };
+    m.querySelectorAll('[data-banda]').forEach((c) => { c.oninput = () => { opz.eq[c.dataset.banda] = Number(c.value); m.querySelector('#oEq').value = predefinitoDi(opz.eq); applicaEq(); }; });
   }
   setInterval(() => {
     if (!timer || !timer.fine) return;

@@ -19,6 +19,8 @@ const { crea: creaTesti, lms } = require('./testi');
 const { ammessa } = require('./protezione');
 const { scriviAtomico } = require('./disco');
 const { copertinaDi } = require('./id3');
+const libreria = require('./libreria');
+const playlistIb = require('./playlist-ib');
 
 // Un errore imprevisto resta scritto (il gateway parte senza finestra); il watchdog lo riavvia
 process.on('uncaughtException', (e) => {
@@ -36,7 +38,7 @@ const TOKEN_FILE = path.join(__dirname, 'token.json');
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const IB_CLIENT = process.env.IBROADCAST_CLIENT_ID || '';
 const TG_METODI = new Set(['sendMessage', 'getUpdates', 'answerCallbackQuery']);
-const IB_MODI = new Set(['createtag', 'tagtracks', 'createplaylist', 'appendplaylist', 'trash', 'empty_trash', 'ratetrack']);
+const IB_MODI = new Set(['createtag', 'tagtracks', 'createplaylist', 'appendplaylist', 'updateplaylist', 'trash', 'empty_trash', 'ratetrack']);
 
 let cache = { access: null, scadenza: 0 };
 
@@ -264,6 +266,13 @@ const server = http.createServer(async (req, res) => {
       try { dati = JSON.parse(corpo.toString('utf8') || '{}'); } catch (e) { return rispondi(400, { ok: false, error: 'JSON non valido' }); }
       const r = await controllo.gestisci(daTelegram ? '/api/controllo/voto' : req.url, dati);
       return rispondi(r.codice, r.corpo);
+    }
+    if (req.url === '/api/playlist/ibroadcast') {
+      if (req.headers['x-controllo'] !== '1') return rispondi(403, { ok: false, error: 'intestazione mancante' });
+      try {
+        const { id } = JSON.parse(corpo.toString('utf8') || '{}');
+        return rispondi(200, await playlistIb.invia(id, { schede: () => libreria.schede(process.env.OFS_LIBRERIA || 'E:\\Musica di sottofondo'), libreria: ibLibrary, chiama: ibApi }));
+      } catch (e) { return rispondi(400, { ok: false, error: e.message }); }
     }
     const archivio = req.url.startsWith('/api/playlist/') ? [playlist, '/api/playlist/'] : req.url.startsWith('/api/score/') ? [score, '/api/score/']
       : req.url.startsWith('/api/composizione/') ? [composizione, '/api/composizione/'] : req.url.startsWith('/api/testi/') ? [testi, '/api/testi/']

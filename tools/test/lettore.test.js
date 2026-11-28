@@ -111,6 +111,60 @@ test('playlist: i preferiti vanno in testa e si tolgono', () => {
   assert.deepEqual(playlist.gestisci('preferito', { brani: [2], si: false }, f).dati.preferiti, [1]);
 });
 
+test('cronologia sul gateway: l’ultimo ascolto in testa, importazione dal browser, cancellazione', () => {
+  const f = file();
+  fs.writeFileSync(f, JSON.stringify({ preferiti: [], playlist: [] })); // file di prima, senza cronologia
+  playlist.gestisci('ascoltato', { brani: [1] }, f);
+  playlist.gestisci('ascoltato', { brani: [2] }, f);
+  assert.deepEqual(playlist.gestisci('ascoltato', { brani: [1] }, f).dati.cronologia.map((x) => x.n), [1, 2]);
+  // un altro browser porta la sua: per ogni brano resta l'ascolto più recente
+  const ora = Date.now();
+  const r = playlist.gestisci('cronologia', { voci: [{ n: 2, t: ora + 5000 }, { n: 7, t: 1000 }, { n: 'x', t: 1 }, { n: 8, t: ora * 10 }, null] }, f);
+  assert.deepEqual(r.dati.cronologia.map((x) => x.n), [2, 1, 7]);
+  assert.equal(playlist.gestisci('cronologia', { voci: Array.from({ length: 300 }, (_, i) => ({ n: i + 100, t: i + 1 })) }, f).dati.cronologia.length, 100);
+  assert.deepEqual(playlist.gestisci('scorda', {}, f).dati.cronologia, []);
+  assert.throws(() => playlist.gestisci('ascoltato', { brani: ['x'] }, f));
+});
+
+test('playlist su iBroadcast: crea la prima volta, poi aggiorna; esclude i brani non online', async () => {
+  const ib = require(path.join(GW, 'playlist-ib.js'));
+  const f = file();
+  const { id } = playlist.gestisci('crea', { nome: 'Sera', descrizione: 'calma', brani: [3, 1, 2, 4] }, f);
+  const schede = [
+    { meta: { numero_traccia: 1, ibroadcast: { track_id: '101' } } }, { meta: { numero_traccia: 2, ibroadcast: { track_id: '102', rimosso: 'ieri' } } },
+    { meta: { numero_traccia: 3, ibroadcast: { track_id: '103' } } }, { meta: { numero_traccia: 4 } }, { scartato: true, meta: { numero_traccia: 1, ibroadcast: { track_id: '999' } } },
+  ];
+  const chiamate = [];
+  const online = {};
+  const api = {
+    schede: () => schede,
+    libreria: async () => ({ status: 200, json: { library: { playlists: online } } }),
+    chiama: async (mode, args) => {
+      chiamate.push([mode, args]);
+      if (mode === 'createplaylist') { online[55] = []; return { status: 200, json: { result: true, playlist_id: 55 } }; }
+      return { status: 200, json: { result: Boolean(online[args.playlist]) } };
+    },
+  };
+  const r = await ib.invia(id, api, f);
+  assert.deepEqual([r.inviati, r.saltati], [2, 2]);
+  assert.deepEqual(chiamate[0], ['createplaylist', { name: 'Officina - Sera', description: 'calma', make_public: false, tracks: [103, 101] }]);
+  assert.deepEqual([r.dati.playlist[0].ib.id, r.dati.playlist[0].ib.brani], [55, 2]);
+  await ib.invia(id, api, f);
+  assert.deepEqual([chiamate[1][0], chiamate[1][1].playlist, chiamate[1][1].tracks], ['updateplaylist', 55, [103, 101]]);
+  // cancellata dall'app: se ne crea una nuova
+  delete online[55];
+  await ib.invia(id, api, f);
+  assert.deepEqual(chiamate.slice(2).map((c) => c[0]), ['updateplaylist', 'createplaylist']);
+  // rifiuto con la playlist ancora presente: errore, nessun doppione
+  online[55] = [];
+  api.chiama = async (mode) => ({ status: 200, json: { result: false, message: 'no' } });
+  await assert.rejects(ib.invia(id, api, f), /iBroadcast non ha accettato/);
+  // preferiti e playlist senza brani online
+  playlist.gestisci('preferito', { brani: [4], si: true }, f);
+  await assert.rejects(ib.invia('preferiti', api, f), /nessun brano/i);
+  await assert.rejects(ib.invia('sconosciuta', api, f), /non trovata/);
+});
+
 test('playlist: dati non validi rifiutati; un file rovinato non viene sovrascritto', () => {
   const f = file();
   for (const [azione, r] of [['crea', { nome: ' ' }], ['crea', { nome: 'x'.repeat(81) }], ['crea', { nome: 'a', brani: ['1'] }], ['preferito', { brani: [-1], si: true }], ['boh', {}]]) {

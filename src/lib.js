@@ -375,7 +375,8 @@ function genereDi(nome) { return (CFG.categories || []).find((x) => x.name === n
 function nostroNome(nome) {
   const raccolte = [{ playlist: 'Yoga' }, { playlist: 'Musica' }, ...(CFG.raccolte || [])];
   const n = String(nome || '').toLowerCase();
-  return /^(famiglia-|categoria-|energia-|struttura-|tipo-)/.test(n)
+  // «officina - …» sono le playlist inviate dalla dashboard
+  return /^(famiglia-|categoria-|energia-|struttura-|tipo-|officina - )/.test(n)
     || raccolte.some((r) => n === slugNome(r.playlist) || n.startsWith(`${String(r.playlist).toLowerCase()} - `));
 }
 
