@@ -199,7 +199,8 @@
         <div class="toolbar">
           <input class="search" id="q" type="search" placeholder="Cerca un genere, uno strumento, uno stile…" aria-label="Cerca genere">
           <select class="field" id="gFam" aria-label="Famiglia"><option value="tutte">Tutte le famiglie</option></select>
-          <select class="field" id="gOrd" aria-label="Ordina"><option value="">Ordine del catalogo</option><option value="genere">Per nome</option><option value="brani">Con più brani</option><option value="voto">Voto migliore</option></select>
+          <select class="field" id="gOrd" aria-label="Ordina"><option value="">Ordine del catalogo</option><option value="genere">Per nome</option><option value="brani">Con più brani</option><option value="voto">Voto migliore</option><option value="raccolta">Per raccolta</option><option value="bpm">Per velocità</option></select>
+          <div class="segmenti" id="gForma" role="group" aria-label="Come mostrare i generi"><button type="button" class="fchip" data-forma="riquadri" aria-pressed="true">Riquadri</button><button type="button" class="fchip" data-forma="elenco" aria-pressed="false">Elenco</button></div>
           <span class="conteggio" id="gConta"></span>
           <button type="button" class="btn" id="gNuovo">+ Nuovo genere</button>
         </div>

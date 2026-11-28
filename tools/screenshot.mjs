@@ -20,6 +20,7 @@ const mostraTip = (selettore) => `document.querySelector('${selettore}')?.dispat
 const PAGINE = [
   { nome: '01-panoramica', pagina: 'panoramica' },
   { nome: '03-generi', pagina: 'generi' },
+  { nome: '44-generi-elenco', pagina: 'generi', dopo: `${clic('#gForma [data-forma=elenco]')};setTimeout(()=>${clic('#gcards tbody tr:nth-child(2) [data-apri-genere]')},300)`, fissa: 900 },
   { nome: '04-voti', pagina: 'voti' },
   { nome: '42-testi', pagina: 'testi', dopo: clic('#paElenco [data-apri]'), fissa: 900 },
   { nome: '43-genere-scheda', pagina: 'generi', dopo: clic('[data-scheda-genere="Canzone-italiana"]'), fissa: 900 },

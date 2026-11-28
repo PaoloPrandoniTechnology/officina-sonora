@@ -389,23 +389,28 @@
       return [g.nome, g.genere, g.stile, g.attivita, ...[].concat(g.strumenti || []), ...(g.varianti || []), ...(g.influenze || [])].join(' ').toLowerCase().includes(q);
     });
     const ordine = $('#gOrd').value;
-    if (ordine === 'genere') lista.sort((a, b) => a.genere.localeCompare(b.genere));
-    if (ordine === 'brani') lista.sort((a, b) => b.brani - a.brani);
-    if (ordine === 'voto') lista.sort((a, b) => (b.votoMedio || 0) - (a.votoMedio || 0));
+    const CONFRONTI = {
+      genere: (a, b) => a.genere.localeCompare(b.genere),
+      brani: (a, b) => b.brani - a.brani,
+      voto: (a, b) => (b.votoMedio || 0) - (a.votoMedio || 0),
+      raccolta: (a, b) => [a.raccolta, a.famiglia, a.genere].join(' ').localeCompare([b.raccolta, b.famiglia, b.genere].join(' ')),
+      bpm: (a, b) => a.bpm[0] - b.bpm[0] || a.bpm[1] - b.bpm[1],
+    };
+    if (CONFRONTI[ordine]) lista.sort(CONFRONTI[ordine]);
+    if (gInverso) lista.reverse();
     $('#gConta').textContent = lista.length + ' di ' + dati.generi.length;
     // le schede aperte restano aperte dopo l'aggiornamento
-    const aperte = new Set([...document.querySelectorAll('#gcards details[open]')].map((d) => d.dataset.g));
+    const aperte = gAperte;
     const elenco = (v) => [].concat(v || []).map((s) => `<span class="tag">${esc(s)}</span>`).join('');
-    imposta('#gcards', lista.map((g) => {
-      const tintaG = (g.colori || [])[1] || (g.colori || [])[0] || '';
-      return `<article class="gc${g.attivo ? '' : ' sospeso'}"${/^#[0-9a-f]{6}$/i.test(tintaG) ? ` style="--tinta:${tintaG}"` : ''}>
-        <h3><span>${esc(g.genere)}</span><label class="switch" data-tip="${g.attivo ? 'In produzione: clic per sospendere' : 'Sospeso: clic per produrlo di nuovo'}"><input type="checkbox" data-attiva="${esc(g.nome)}" aria-label="Produci ${esc(g.genere)}" ${g.attivo ? 'checked' : ''}><span></span></label></h3>
-        <div class="gn">${esc([g.raccolta, g.famiglia].filter(Boolean).join(', '))}${g.voce === 'testo' ? ', con testo cantato' : g.voce === 'vocalizzi' ? ', voci senza parole' : ''}${g.attivo ? '' : ' (sospeso)'}</div>
-        <div class="attivita">${esc(g.attivita)}</div>
-        <div class="dati"><div><b>${g.bpm[0]}–${g.bpm[1]}</b><small>BPM</small></div><div><b>${n0(g.brani)}</b><small>brani</small></div><div><b>${g.votoMedio === null ? '—' : n1(g.votoMedio)}</b><small>voto medio</small></div></div>
-        <div class="azioni"><button class="btn small" data-produci="${esc(g.nome)}" data-tip="Il prossimo brano sarà di questo genere">Produci ora</button><button class="btn small ghost" data-scheda-genere="${esc(g.nome)}">Modifica scheda</button><button class="btn small ghost" data-stile="${esc(g.nome)}">Stile</button><button class="btn small ghost" data-brani="${esc(g.nome)}" ${g.brani ? '' : 'disabled'}>Ascolta i brani</button></div>
-        <details data-g="${esc(g.nome)}"${aperte.has(g.nome) ? ' open' : ''}><summary>Specifiche complete</summary>
-          <div class="det">
+    const tintaDi = (g) => { const c = (g.colori || [])[1] || (g.colori || [])[0] || ''; return /^#[0-9a-f]{6}$/i.test(c) ? ` style="--tinta:${c}"` : ''; };
+    const dove = (g) => `${esc([g.raccolta, g.famiglia].filter(Boolean).join(', '))}${g.voce === 'testo' ? ', con testo cantato' : g.voce === 'vocalizzi' ? ', voci senza parole' : ''}${g.attivo ? '' : ' (sospeso)'}`;
+    const interruttore = (g) => `<label class="switch" data-tip="${g.attivo ? 'In produzione: clic per sospendere' : 'Sospeso: clic per produrlo di nuovo'}"><input type="checkbox" data-attiva="${esc(g.nome)}" aria-label="Produci ${esc(g.genere)}" ${g.attivo ? 'checked' : ''}><span></span></label>`;
+    const voto = (g) => (g.votoMedio === null ? '—' : n1(g.votoMedio));
+    // compatto: nell'elenco i nomi dei pulsanti sono brevi
+    const azioni = (g, compatto) => [['data-produci', compatto ? 'Produci' : 'Produci ora', 'Il prossimo brano sarà di questo genere', ''], ['data-scheda-genere', compatto ? 'Scheda' : 'Modifica scheda', 'Modifica la scheda del genere', ' ghost'],
+      ['data-stile', 'Stile', 'I termini che descrivono il genere al motore', ' ghost'], ['data-brani', compatto ? 'Brani' : 'Ascolta i brani', 'I brani del genere in Libreria', ' ghost']]
+      .map(([attr, nome, aiuto, tipo]) => `<button class="btn small${tipo}" ${attr}="${esc(g.nome)}" data-tip="${aiuto}"${attr === 'data-brani' && !g.brani ? ' disabled' : ''}>${nome}</button>`).join('');
+    const specifiche = (g) => `<div class="det">
             <p><b>Stile</b><br>${esc(g.stile)}</p>
             <p><b>Strumenti</b><br>${elenco(g.strumenti)}</p>
             <p><b>Strutture</b><br>${elenco(g.strutture)}</p>
@@ -416,10 +421,60 @@
             <p><b>Brani</b>: ${n0(g.brani)}, caricati ${n0(g.caricati)}, ascolti ${n0(g.ascoltiTot)}, scartati ${n0(g.scartati)}</p>
             <p><b>Ultimo brano</b>: ${data(g.ultimo)}, durata media ${sec(g.durataMedia_s)}</p>
             <p><b>Colori</b>: ${(g.colori || []).map((x) => `<i class="sw" style="background:${esc(x)}"></i>`).join(' ')}</p>
-          </div>
-        </details></article>`;
-    }).join('') || '<div class="empty">Nessun genere corrisponde alla ricerca.</div>');
+          </div>`;
+    const riquadro = (g) => `<article class="gc${g.attivo ? '' : ' sospeso'}"${tintaDi(g)}>
+        <h3><span>${esc(g.genere)}</span>${interruttore(g)}</h3>
+        <div class="gn">${dove(g)}</div>
+        <div class="attivita">${esc(g.attivita)}</div>
+        <div class="dati"><div><b>${g.bpm[0]}–${g.bpm[1]}</b><small>BPM</small></div><div><b>${n0(g.brani)}</b><small>brani</small></div><div><b>${voto(g)}</b><small>voto medio</small></div></div>
+        <div class="azioni">${azioni(g)}</div>
+        <details data-g="${esc(g.nome)}"${aperte.has(g.nome) ? ' open' : ''}><summary>Specifiche complete</summary>${specifiche(g)}</details></article>`;
+    const riga = (g) => `<tr class="${g.attivo ? '' : 'sospeso'}"${tintaDi(g)}>
+        <td class="gl-att">${interruttore(g)}</td>
+        <th scope="row"><button type="button" class="gl-nome" data-apri-genere="${esc(g.nome)}" aria-expanded="${aperte.has(g.nome)}" data-tip="Mostra o nasconde le specifiche">${esc(g.genere)}</button><small>${dove(g)}</small></th>
+        <td class="gl-uso">${esc(g.attivita)}</td>
+        <td class="num" data-nome="BPM">${g.bpm[0]}–${g.bpm[1]}</td>
+        <td class="num" data-nome="brani">${n0(g.brani)}</td>
+        <td class="num" data-nome="voto">${voto(g)}</td>
+        <td class="gl-azioni"><div>${azioni(g, true)}</div></td></tr>${aperte.has(g.nome) ? `<tr class="gl-det" data-g="${esc(g.nome)}"><td colspan="7">${specifiche(g)}</td></tr>` : ''}`;
+    // l'intestazione ordina; sulla colonna gia' scelta inverte
+    const testa = (chiave, nome, classe = '') => `<th scope="col" class="${classe}"${ordine === chiave ? ` aria-sort="${(chiave === 'brani' || chiave === 'voto') !== gInverso ? 'descending' : 'ascending'}"` : ''}><button type="button" data-ordina="${chiave}">${nome}${ordine === chiave ? ((chiave === 'brani' || chiave === 'voto') !== gInverso ? ' ↓' : ' ↑') : ''}</button></th>`;
+    const vuoto = '<div class="empty">Nessun genere corrisponde alla ricerca.</div>';
+    const inElenco = gForma === 'elenco';
+    $('#gcards').className = inElenco ? 'card piatta' : 'gcards';
+    document.querySelectorAll('#gForma button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.forma === gForma)));
+    imposta('#gcards', !lista.length ? vuoto : !inElenco ? lista.map(riquadro).join('')
+      : `<table class="glista"><thead><tr><th scope="col"><span class="solo-lettori">In produzione</span></th>${testa('genere', 'Genere')}${testa('raccolta', 'Raccolta e uso', 'gl-uso')}${testa('bpm', 'BPM', 'num')}${testa('brani', 'Brani', 'num')}${testa('voto', 'Voto', 'num')}<th scope="col"><span class="solo-lettori">Azioni</span></th></tr></thead><tbody>${lista.map(riga).join('')}</tbody></table>`);
   }
+  // forma scelta (riquadri o elenco): resta memorizzata nel browser
+  let gForma = 'riquadri';
+  try { if (localStorage.getItem('generiForma') === 'elenco') gForma = 'elenco'; } catch (e) { /* memoria del browser non disponibile */ }
+  let gInverso = false;
+  const gAperte = new Set();
+  $('#gForma').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-forma]');
+    if (!b) return;
+    gForma = b.dataset.forma;
+    try { localStorage.setItem('generiForma', gForma); } catch (x) { /* vale fino alla chiusura */ }
+    renderGeneri();
+  });
+  $('#gcards').addEventListener('click', (e) => {
+    const o = e.target.closest('[data-ordina]');
+    if (o) {
+      const k = o.dataset.ordina;
+      gInverso = $('#gOrd').value === k ? !gInverso : false;
+      $('#gOrd').value = k;
+      return renderGeneri();
+    }
+    const n = e.target.closest('[data-apri-genere]');
+    if (!n) return;
+    const nome = n.dataset.apriGenere;
+    if (!gAperte.delete(nome)) gAperte.add(nome);
+    renderGeneri();
+    document.querySelector(`#gcards [data-apri-genere="${CSS.escape(nome)}"]`)?.focus({ preventScroll: true });
+  });
+  // le specifiche aperte nei riquadri restano aperte anche passando all'elenco
+  $('#gcards').addEventListener('toggle', (e) => { const g = e.target.dataset.g; if (g) { if (e.target.open) gAperte.add(g); else gAperte.delete(g); } }, true);
   $('#gcards').addEventListener('change', async (e) => {
     const c = e.target.closest('input[data-attiva]');
     if (!c) return;
@@ -1835,7 +1890,7 @@
     document.documentElement.dataset.theme = nuovo;
     try { localStorage.setItem('tema', nuovo); } catch (e) { /* resta per questa visita */ }
   };
-  $('#gOrd').onchange = renderGeneri;
+  $('#gOrd').onchange = () => { gInverso = false; renderGeneri(); };
   const aggiornaLibreria = () => { lib.quanti = 50; disegnaLibreria(); };
   $('#lQ').oninput = (e) => { lib.q = e.target.value; aggiornaLibreria(); };
   $('#lGen').onchange = (e) => { lib.genere = e.target.value; aggiornaLibreria(); };

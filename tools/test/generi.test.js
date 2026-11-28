@@ -29,6 +29,8 @@ function banco() {
 const cartelle = [];
 fs.mkdirSync(path.join(RADICE, 'state', 'prove'), { recursive: true });
 test.after(() => { for (const d of cartelle) fs.rmSync(d, { recursive: true, force: true }); });
+// il modo di scrivere le parole lo cambia l'utente dalla dashboard: le prove ne fissano uno
+for (const c of CAT.categories) if (c.voce === 'testo') c.testi = 'approvazione';
 const canzone = CAT.categories.find((c) => c.name === 'Canzone-italiana');
 const VERSI = [{ tipo: 'verse', righe: ['La sera scende piano sul mare', 'e il vento porta voci lontane'] }, { tipo: 'chorus', righe: ['Resta con me stanotte', 'resta con me domani'] }];
 

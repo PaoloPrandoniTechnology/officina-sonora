@@ -292,6 +292,42 @@ tbody tr:hover { background: var(--panel-2); }
 .gc .det { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 .gc .det p { margin: 6px 0; }
 .gc.sospeso h3, .gc.sospeso .dati { opacity: .55; }
+/* elenco dei generi: una riga ciascuno, intestazioni che ordinano */
+.glista th, .glista td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.glista thead th { position: sticky; top: 0; z-index: 2; background: var(--panel-2); font-size: 12px; }
+.glista thead button { padding: 0; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; white-space: nowrap; }
+.glista thead [aria-sort] button { color: var(--ink); }
+.glista .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glista tbody tr:not(.gl-det):hover { background: var(--accent-soft); }
+.glista .gl-att { width: 1%; border-left: 4px solid var(--tinta, var(--line-2)); }
+.glista tbody th small { display: block; color: var(--faint); font-weight: 400; font-size: 11.5px; }
+.gl-nome { padding: 0; background: none; border: 0; color: var(--ink); font: 700 13.5px var(--testo); text-align: left; cursor: pointer; }
+.gl-nome:hover { color: var(--accent-text); }
+.gl-nome::before { content: '▸ '; color: var(--faint); }
+.gl-nome[aria-expanded="true"]::before { content: '▾ '; }
+.glista .gl-uso { color: var(--muted); font-size: 12.5px; }
+.glista .gl-azioni { width: 1%; }
+.gl-azioni div { display: flex; gap: 6px; }
+.glista tr.sospeso th, .glista tr.sospeso .num, .glista tr.sospeso .gl-uso { opacity: .55; }
+.gl-det td { background: var(--panel-2); }
+.gl-det .det { columns: 3 260px; font-size: 12.5px; color: var(--muted); }
+.gl-det .det p { margin: 0 0 8px; break-inside: avoid; }
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1180px) { .glista .gl-uso { display: none; } .gl-azioni div { flex-wrap: wrap; justify-content: flex-end; } .glista .gl-azioni { width: 160px; } }
+/* sul telefono ogni riga diventa un blocco compatto */
+@media (max-width: 720px) {
+  .glista, .glista tbody { display: block; }
+  .glista thead { display: none; }
+  .glista tbody tr { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line-2); border-left: 4px solid var(--tinta, var(--line-2)); }
+  .glista th, .glista td { border: 0; padding: 5px 8px; }
+  .glista .gl-att { border: 0; width: auto; flex: none; }
+  .glista tbody th { flex: 1 1 calc(100% - 70px); }
+  .glista .num { text-align: left; font-size: 12.5px; }
+  .glista .num::after { content: ' ' attr(data-nome); color: var(--faint); }
+  .glista .gl-azioni { width: 100%; }
+  .gl-azioni div { justify-content: flex-start; }
+  .gl-det td { flex: 1 1 100%; }
+}
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 3px; vertical-align: middle; }
 .gtable td { white-space: nowrap; }
 .gtable .nm { font-weight: 600; }
