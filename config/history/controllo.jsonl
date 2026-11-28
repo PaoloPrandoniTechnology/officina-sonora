@@ -269,3 +269,7 @@
 {"ts":"2026-11-28T20:48:31.262Z","sezione":"generi","chiave":"Funk-groove","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
 {"ts":"2026-11-28T20:48:40.396Z","sezione":"generi","chiave":"Hatha-base","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
 {"ts":"2026-11-28T20:48:46.197Z","sezione":"generi","chiave":"Restorative","prima":{"peso":1,"attivo":false},"dopo":{"peso":1,"attivo":true}}
+{"ts":"2026-11-28T21:49:53.151Z","sezione":"linee guida","chiave":"blocchi Meditazione","prima":{"revisione":["spiritual","serene"]},"dopo":{"aggiunti":["dreamy"],"esclusi":[]}}
+{"ts":"2026-11-28T21:49:53.153Z","sezione":"ricerca","chiave":"Meditazione: Descrittore di stile","prima":"nuova","dopo":"approvata: dreamy"}
+{"ts":"2026-11-28T21:49:53.166Z","sezione":"linee guida","chiave":"blocchi Meditazione","prima":{"aggiunti":["dreamy"],"esclusi":[],"revisione":["spiritual","serene"]},"dopo":{"aggiunti":[],"esclusi":[]}}
+{"ts":"2026-11-28T21:49:53.168Z","sezione":"ricerca","chiave":"Meditazione: Descrittore di stile","prima":"approvata","dopo":"annullata: dreamy"}
