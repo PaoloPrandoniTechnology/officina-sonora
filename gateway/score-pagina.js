@@ -330,7 +330,7 @@ window.PaginaScore = function (app) {
     const e = evento(), box = $('#scNota');
     if (!box) return;
     const bott = (azione, testo, spento) => `<button type="button" class="btn small ghost" data-n="${azione}" ${spento ? 'disabled' : ''}>${testo}</button>`;
-    imposta(box, !e ? '<span class="muted">Clic su una nota per modificarla, doppio clic su uno spazio vuoto per aggiungerne una, clic sulla riga degli accordi per cambiarli.</span>'
+    imposta(box, !e ? `<span class="muted">${aspetto === 'pent' ? 'Clic su una nota o una pausa per modificarla. Per aggiungere note con il doppio clic e cambiare gli accordi usa il piano roll.' : 'Clic su una nota per modificarla, doppio clic su uno spazio vuoto per aggiungerne una, clic sulla riga degli accordi per cambiarli.'}</span>`
       : `<b>${e.midi === null ? 'Pausa' : nota(e.midi)}</b> <span class="muted">${e.durata}/32, battuta ${sel.b + 1} di ${esc(sez(valido.sezioni[sel.s].nome).toLowerCase())}</span>
       ${e.midi === null ? bott('crea', 'Trasforma in nota') : bott('su', 'Più acuta') + bott('giu', 'Più grave') + bott('su8', 'Ottava su') + bott('giu8', 'Ottava giù') + bott('pausa', 'Togli')}
       ${bott('dividi', 'Dividi', e.durata < 2)}${bott('unisci', 'Unisci alla successiva', !(valido.sezioni[sel.s].battute[sel.b][sel.voce] || [])[sel.i + 1])}`);
@@ -736,7 +736,7 @@ window.PaginaScore = function (app) {
     if (d.aspetto) {
       aspetto = d.aspetto;
       try { localStorage.setItem('scoreAspetto', aspetto); } catch (err) { /* solo per questa visita */ }
-      return disegnaRoll();
+      disegnaRoll(); return disegnaNota();
     }
     if (d.diff) {
       const [s, bi] = d.diff.split(',').map(Number);

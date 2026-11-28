@@ -1318,7 +1318,7 @@ Windows 11 con GPU NVIDIA (qui una RTX 3060 Laptop da 6 GB).
 | YuE2 Studio | `E:\MusicAI\YuE2 Studio` | motore yue2.cpp sulla porta 18087 (CUDA), LoRA in `data\adapters` |
 | ffmpeg | `E:\MusicAI\ffmpeg` | mastering |
 | LM Studio | porta 1234 | modello `google/gemma-4-e4b`, ripiego dei testi |
-| Chiavi Gemini, Groq, OpenRouter (facoltative) | `secrets\` | piani gratuiti, vedi [Servizi di testo](#servizi-di-testo) |
+| Chiavi Gemini, Groq, OpenRouter, Cloudflare (facoltative) | `secrets\` | piani gratuiti, vedi [Servizi di testo](#servizi-di-testo) |
 | Account iBroadcast e bot Telegram | | token cifrati in `secrets\` |
 
 Non sono nel repository: n8n, i file `avvia-automazione.vbs` e `ferma-automazione.vbs` (in `E:\n8n`), motore e
@@ -1333,6 +1333,8 @@ modelli, libreria audio, `secrets\`, `state\`, gli sfondi e `config\telegram.jso
 - **Con le chiavi inserite, i testi escono dal computer**: titoli, descrizioni, generi, voti, note sui brani e
   messaggi scritti al bot vanno al servizio che risponde. I piani gratuiti possono usare questi dati per migliorare i
   propri modelli: non scrivere nelle note informazioni personali.
+- L’[agente di ricerca](#ricerca) scarica solo pagine pubbliche (mai indirizzi di casa o di questo PC), ne tratta il
+  testo come materiale da leggere e non applica nulla senza approvazione.
 - Solo il **gateway** li conosce; i blocchi n8n lo chiamano su `127.0.0.1`.
 - Se `config\parametri.json` o le linee guida risultano illeggibili, la dashboard rifiuta di salvare invece di
   sovrascriverli.
@@ -1379,7 +1381,7 @@ Log: `state\tick.log` (produzione), `state\watchdog.log` (servizi), `state\super
 | `src\lib*.js`, `src\cover.js` | funzioni condivise |
 | `src\compositore\` | compositore di quiete (`compositore.js`), compositore estro (`estro.js` forma, `armonia.js` accordi, `melodia.js` fraseggio, `materiale.js` richiami, forme, controlli e unione con le tue modifiche), scrittura e validazione dello score ABC (`abc.js`) |
 | `config\` | catalogo, vocabolario di stile, linee guida e storico, parametri |
-| `gateway\` | servizio locale e dashboard (`dashboard.html`, `.css`, `.js`; `score-pagina.js`, `score.css` e `score.js` pagina Score; `testi.js` catena dei modelli di testo, `composizione.js`, `composizione-pagina.js`, `composizione-editor.js` (modello delle voci e mini timeline), `composizione-banco.js` (banco di lavoro) e `composizione-lettore.js` (suono e riproduzione) pagina Composizione, `generi.js` e `generi-editor.js` schede dei generi, `parole.js`, `parole-pagina.js` e `parole-modello.js` pagina Testi, `libreria.js` indice delle schede, `id3.js` copertine, `disco.js` scrittura atomica; `lettore.js` e `.css` lettore e playlist, `coda.js` logica della coda, `playlist.js` salvataggio) |
+| `gateway\` | servizio locale e dashboard (`dashboard.html`, `.css`, `.js`; `score-pagina.js`, `score.css` e `score.js` pagina Score; `testi.js` catena dei modelli di testo, `composizione.js`, `composizione-pagina.js`, `composizione-editor.js` (modello delle voci e mini timeline), `composizione-banco.js` (banco di lavoro) e `composizione-lettore.js` (suono e riproduzione) pagina Composizione, `generi.js` e `generi-editor.js` schede dei generi, `parole.js`, `parole-pagina.js` e `parole-modello.js` pagina Testi, `score-vista.js` pentagramma e confronto, `playlist-ib.js` invio delle playlist a iBroadcast, `ricerca.js`, `web.js` e `ricerca-pagina.js` agente di ricerca, `libreria.js` indice delle schede, `id3.js` copertine, `disco.js` scrittura atomica; `lettore.js` e `.css` lettore e playlist, `coda.js` logica della coda, `playlist.js` salvataggio) |
 | `tools\` | manutenzione (per esempio `modelli-brani.js`, che segna il modello sui brani vecchi), prove sul motore (`prove\`), test (`test\`) |
 | `docs\superpowers\` | documenti di progetto e piani |
 | `docs\ricerche\` · `docs\report\` | [ricerca sulla composizione](docs/ricerche/2026-11-28-composizione.md) · [report sui brani creativi](docs/report/2026-11-28-brani-creativi.md) |
@@ -1435,11 +1437,8 @@ In ordine di priorità. Il disegno completo è in
 | 1 | **Selezione sull'audio**: 2-3 versioni per brano e pubblicazione della migliore, giudicata da un modello (per esempio Meta Audiobox Aesthetics o SongEval) | richiede di scaricare pacchetto e pesi, e di verificarli sugli strumentali |
 | 2 | **Ascoltare e votare** i brani del nuovo percorso, poi correggere i descrittori `en` e le soglie dello score | la qualità musicale non è verificabile dai test |
 | 3 | **Confrontare a orecchio** le tre scelte di LoRA (strumentale, genere, nessuna) e le scale degli slider | le scale non sono validate a orecchio |
-| 4 | **Score**: pentagramma oltre al piano roll, e confronto fra due versioni | il piano roll non è una partitura |
-| 5 | **Lettore**: equalizzatore, playlist inviate a iBroadcast, cronologia comune a più browser | oggi restano su questo PC e nel browser |
-| 6 | **Rotazione**: verificare dopo la prima eliminazione che la quota di iBroadcast scenda davvero | l'API di svuotamento non è documentata e i file potrebbero restare in *Unavailable Files* |
-| 6 | **Schede artistiche** più ricche per i generi attivi: forme e varianti vere al posto di quelle segnaposto | generi più distinti |
-| 7 | **Agente di ricerca locale**, con approvazione in dashboard | miglioramento artistico continuo |
-| 8 | **Servizi di testo dalla dashboard**: accendere, spegnere e ordinare (le chiavi si inseriscono già); aggiungere Cloudflare Workers AI | oggi si modifica `config\servizi.json` |
+| 4 | **Rotazione**: controllare nel Track Dashboard la prima eliminazione vera (la verifica automatica non vede gli *Unavailable Files*) | la rotazione non è ancora mai servita |
+| 5 | **Provare Cloudflare Workers AI** con un account reale e, se serve, cambiare modello | provato solo con servizi finti |
+| 6 | **Ricerca**: altre fonti oltre a Wikipedia e un modello che legga meglio la teoria | le proposte oggi sono soprattutto descrittori |
 | 9 | **Prova di un motore musicale in rete** (ACE-Step su Hugging Face, pochi brani al giorno) | valutata e non attivata: vedi [analisi](docs/superpowers/specs/2026-11-28-motori-cloud-design.md) |
 | 10 | **Copertine**: confrontare le scene per significato; avviare la ripubblicazione dalla dashboard | oggi il confronto è sulle parole e `ripubblica.js` si lancia a mano |

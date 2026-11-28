@@ -37,6 +37,9 @@ const PAGINE = [
   { nome: '30-opzioni-ascolto', pagina: 'libreria', dopo: ascolta('#pOpzioni'), fissa: 900 },
   { nome: '31-score-archivio', pagina: 'score' },
   { nome: '32-score-editor', pagina: 'score', dopo: clic('#scTabella tbody tr:nth-child(5) [data-score]') },
+  // lo score di un brano sul pentagramma, a confronto con quello di un altro
+  { nome: '45-score-pentagramma', pagina: 'score', dopo: `(async()=>{const w=(ms)=>new Promise(r=>setTimeout(r,ms));document.querySelector('#scTabella [data-score]').click();await w(1200);document.querySelector('[data-aspetto=pent]').click();document.querySelector('[data-sc=confronta]').click();await w(900);const s=document.querySelector('#finestra select');s.value=[...s.options].filter((o)=>o.value.startsWith('brano:'))[1].value;document.querySelector('#finestra button[value=ok]').click();await w(900);document.querySelector('.sc-carta').scrollIntoView();scrollBy(0,-60)})()`, fissa: 1300, attendi: 4500 },
+  { nome: '46-ricerca', pagina: 'ricerca', fissa: 900 },
   { nome: '33-score-da-produrre', pagina: 'score/produzione' },
   { nome: '34-score-come-nascono', pagina: 'score/regole' },
   { nome: '37-composizione-accordi', pagina: 'composizione', fissa: 1200 },
@@ -113,7 +116,7 @@ try {
       await misura(larghezza, altezza);
       await attesa(800);
     }
-    if (p.dopo) { await valuta(p.dopo); await attesa(1200); }
+    if (p.dopo) { await valuta(p.dopo); await attesa(p.attendi || 1200); }
     // una pagina aperta da un clic si fotografa per intero
     if (p.dopo && !p.fissa) { await misura(larghezza, 900); await attesa(500); await misura(larghezza, Math.min(MAX_ALTEZZA, Math.max(900, await valuta('document.documentElement.scrollHeight')))); await attesa(800); }
     const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
