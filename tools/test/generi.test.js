@@ -167,3 +167,23 @@ test('brano cantato: stile con lingua e voce, parole nel concept, LoRA con parol
   assert.equal(env.corpo.lyrics, testo.lyrics);
   assert.equal(env.corpo.abc, undefined);
 });
+
+test('produzione: un genere sospeso non viene mai scelto', () => {
+  const base = banco();
+  const vecchie = [L.CFG.categories, L.CFG.generiOverride, L.CFG.comandi, L.CFG.root, L.CFG.paroleFile];
+  try {
+    const [acceso, spento] = CAT.categories.filter((c) => c.voce !== 'testo');
+    L.CFG.categories = [acceso, spento]; L.CFG.comandi = {}; L.CFG.root = base; L.CFG.paroleFile = path.join(base, 'state', 'parole.json');
+    L.CFG.generiOverride = { [spento.name]: { peso: 1, attivo: false } };
+    // l'unico genere attivo e' tra gli ultimi brani: la varieta' non deve ripescare quello sospeso
+    assert.equal(L.pickSlot({ recent: [{ categoria: acceso.name }] }, {}).category.name, acceso.name);
+    // l'unico genere attivo aspetta un testo: ci si ferma
+    L.CFG.categories = [canzone, spento];
+    assert.equal(L.pickSlot({}, {}), null);
+    // tutti sospesi: ci si ferma, salvo «Produci ora»
+    L.CFG.categories = [spento];
+    assert.equal(L.pickSlot({}, {}), null);
+    L.CFG.comandi = { produciGenere: spento.name };
+    assert.equal(L.pickSlot({}, {}).category.name, spento.name);
+  } finally { [L.CFG.categories, L.CFG.generiOverride, L.CFG.comandi, L.CFG.root, L.CFG.paroleFile] = vecchie; }
+});

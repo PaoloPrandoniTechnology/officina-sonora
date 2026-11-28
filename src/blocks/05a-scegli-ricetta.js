@@ -19,7 +19,7 @@ if (daScrivere) {
   } catch (e) { log(`bozza di testo per ${daScrivere.name} non riuscita: ${e.message}`); }
 }
 const slot = pickSlot(state, guidance);
-if (!slot) { log('nessun genere pronto: servono generi nel catalogo e, per quelli cantati, un testo approvato'); return [{ json: { state, skip: true } }]; }
+if (!slot) { log('nessun genere pronto: serve un genere attivo e, se cantato, un testo approvato'); return [{ json: { state, skip: true } }]; }
 // «Produci ora» resta in attesa finche' il genere non viene scelto (a quello cantato puo' mancare il testo approvato)
 const voluto = CFG.comandi.produciGenere;
 if (voluto && (voluto === slot.category.name || !CFG.categories.some((c) => c.name === voluto))) { log(`produzione forzata: genere ${voluto}`); aggiornaComandi({ produciGenere: null }); }

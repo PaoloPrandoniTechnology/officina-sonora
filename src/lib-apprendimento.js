@@ -162,7 +162,14 @@ function pickSlot(state, guidance) {
   const pronti = CFG.categories.filter((c) => generePronto(c, state));
   const forzato = CFG.comandi && CFG.comandi.produciGenere;
   if (forzato && CFG.categories.some((c) => c.name === forzato) && !pronti.some((c) => c.name === forzato)) log(`"${forzato}" aspetta un testo approvato: intanto scelgo un altro genere`);
-  for (const cat of pronti) {
+  // Peso e stato (attivo/sospeso) per genere da config\parametri.json
+  const ov = (n) => CFG.generiOverride[n] || { peso: 1, attivo: true };
+  // «Produci ora», o uno score scelto a mano per un brano nuovo, vale anche per un genere sospeso
+  const richieste = readJsonSafe(path.join(CFG.dir, 'state', 'score.json'), {}).richieste || [];
+  const attesa = richieste.find((r) => !r.titolo && !(state.scoreUsati || {})[r.id] && pronti.some((c) => c.name === r.categoria));
+  const voluto = pronti.some((c) => c.name === forzato) ? forzato : attesa && attesa.categoria;
+  // I sospesi escono subito, prima del filtro di varieta': altrimenti con pochi generi attivi tornerebbero in gioco
+  for (const cat of pronti.filter((c) => (voluto ? c.name === voluto : ov(c.name).attivo))) {
     const strutture = (guidance.struttura_pref && guidance.struttura_pref[cat.name]) || cat.strutture;
     const range = durRangeBpm(guidance, cat);
     for (const struttura of strutture) {
@@ -178,23 +185,11 @@ function pickSlot(state, guidance) {
   const ultime = (state.recent || []).slice(-5).map((r) => r.categoria);
   const altre = candidati.filter((c) => !ultime.includes(c.cat.name));
   let pool = altre.length ? altre : candidati;
-  if (forzato && pronti.some((c) => c.name === forzato)) pool = candidati; // "produci ora" ignora la varieta' recente
   // Rotazione tra i generi: prima si sceglie il genere, con peso più alto per quelli meno rappresentati
   // in libreria (i generi senza brani pesano di più). Poi si applica la logica di ricetta solo a quel genere.
   const conta = {};
   for (const t of tracks) conta[t.meta.categoria] = (conta[t.meta.categoria] || 0) + 1;
-  // Peso e stato (attivo/sospeso) per genere da config\parametri.json; "produci ora" forza un genere
-  const ov = (n) => CFG.generiOverride[n] || { peso: 1, attivo: true };
-  const tutti = [...new Set(pool.map((c) => c.cat.name))];
-  let nomi = tutti.filter((n) => ov(n).attivo);
-  if (CFG.comandi && CFG.comandi.produciGenere && tutti.includes(CFG.comandi.produciGenere)) nomi = [CFG.comandi.produciGenere];
-  else {
-    // uno score scelto a mano per un brano nuovo porta avanti il suo genere
-    const archivio = readJsonSafe(path.join(CFG.dir, 'state', 'score.json'), {});
-    const attesa = (archivio.richieste || []).find((r) => !r.titolo && !(state.scoreUsati || {})[r.id] && pronti.some((c) => c.name === r.categoria));
-    if (attesa) { nomi = [attesa.categoria]; pool = candidati; }
-  }
-  if (!nomi.length) nomi = tutti; // tutti sospesi: la produzione non si ferma
+  const nomi = [...new Set(pool.map((c) => c.cat.name))];
   const pesi = nomi.map((n) => ov(n).peso / Math.pow(1 + (conta[n] || 0), 2));
   let r = Math.random() * pesi.reduce((a, b) => a + b, 0);
   let sceltaCat = nomi[nomi.length - 1];

@@ -165,7 +165,7 @@
       if (L.totale >= 10 && (!ultimoVoto || Date.now() - Date.parse(ultimoVoto) > 3 * 86400000)) {
         riga('nota', ultimoVoto ? 'Non voti un brano da più di tre giorni: il sistema impara dai tuoi voti.' : 'Nessun voto ancora: il sistema impara dai tuoi voti.', vai_('voti', 'Vota ora'));
       }
-      if (dati.generi.length && !dati.generi.some((g) => g.attivo)) riga('', 'Tutti i generi sono sospesi: la produzione li usa lo stesso. Attivane qualcuno.', vai_('generi', 'Apri i generi'));
+      if (dati.generi.length && !dati.generi.some((g) => g.attivo)) riga('', 'Tutti i generi sono sospesi: non si producono brani nuovi. Attivane qualcuno.', vai_('generi', 'Apri i generi'));
     }
     $('#avvisi').hidden = !righe.length;
     imposta('#avvisi', righe.join(''));

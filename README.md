@@ -404,7 +404,8 @@ da correggere con l'ascolto.
   Il tipo (cartella e tag) segue l'energia del genere. Un tuo voto pesa
   come 100 dati automatici. Le ricette nuove entrano come esperimenti, in numero limitato.
 - **Rotazione.** I generi con meno brani in libreria hanno la precedenza, corretta dal peso che gli assegni;
-  gli ultimi generi prodotti non tornano subito.
+  gli ultimi generi prodotti non tornano subito. I generi sospesi non escono mai: li producono solo
+  *Produci ora* e uno score scelto a mano per un brano nuovo.
 - **Linee guida.** Il blocco 4 aggiorna parole di stile, durate, bpm e strutture preferite (`config\guidance.json`).
 
 ---
@@ -653,8 +654,8 @@ L'**elenco** mette un genere per riga, per confrontarli a colpo d'occhio: le int
 
 | Comando (riquadro o riga) | Cosa fa |
 |---|---|
-| **Interruttore** | acceso = il genere viene prodotto, spento = sospeso |
-| **Produci ora** | il prossimo brano sarà di quel genere (una volta sola) |
+| **Interruttore** | acceso = il genere viene prodotto, spento = sospeso: non esce mai (con tutti spenti la produzione aspetta) |
+| **Produci ora** | il prossimo brano sarà di quel genere, anche se sospeso (una volta sola) |
 | **Modifica scheda** (*Scheda*) | apre l'[editor del genere](#creare-o-modificare-un-genere) |
 | **Stile** | apre le [linee guida](#linee-guida) del genere |
 | **Ascolta i brani** (*Brani*) | apre la libreria filtrata su quel genere |
