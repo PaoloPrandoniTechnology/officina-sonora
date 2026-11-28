@@ -27,7 +27,7 @@ process.on('uncaughtException', (e) => {
 });
 const STATICI = { '/dashboard': ['dashboard.html', 'text/html'], '/dashboard.css': ['dashboard.css', 'text/css'], '/dashboard.js': ['dashboard.js', 'text/javascript'],
   '/coda.js': ['coda.js', 'text/javascript'], '/lettore.js': ['lettore.js', 'text/javascript'], '/lettore.css': ['lettore.css', 'text/css'],
-  '/score-pagina.js': ['score-pagina.js', 'text/javascript'], '/parole-modello.js': ['parole-modello.js', 'text/javascript'],
+  '/score-pagina.js': ['score-pagina.js', 'text/javascript'], '/score-vista.js': ['score-vista.js', 'text/javascript'], '/parole-modello.js': ['parole-modello.js', 'text/javascript'],
   '/parole-pagina.js': ['parole-pagina.js', 'text/javascript'], '/generi-editor.js': ['generi-editor.js', 'text/javascript'], '/parole.css': ['parole.css', 'text/css'], '/composizione-pagina.js': ['composizione-pagina.js', 'text/javascript'], '/composizione-editor.js': ['composizione-editor.js', 'text/javascript'], '/composizione-lettore.js': ['composizione-lettore.js', 'text/javascript'], '/composizione-banco.js': ['composizione-banco.js', 'text/javascript'], '/score.css': ['score.css', 'text/css'] };
 const MAX_CORPO = 300 * 1024 * 1024;
 

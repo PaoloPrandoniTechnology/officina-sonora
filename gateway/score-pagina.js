@@ -31,6 +31,10 @@ window.PaginaScore = function (app) {
   let valido = null;        // ultimo score leggibile: il piano roll resta su quello
   let sel = null;           // evento scelto: { s, b, voce, i }
   let zoom = 3;             // pixel per trentaduesimo
+  let aspetto = 'roll';     // 'roll' (piano roll) o 'pent' (pentagramma)
+  try { if (localStorage.getItem('scoreAspetto') === 'pent') aspetto = 'pent'; } catch (e) { /* resta il piano roll */ }
+  let confronto = null;     // l'altro score: { testo, nome, score }
+  let diff = null;          // differenze fra quello aperto e l'altro
   const ricorda = () => { try { localStorage.setItem('scoreEditor', JSON.stringify({ testo: doc.testo, nome: doc.nome, categoria: doc.categoria, bozza: doc.bozza, brano: doc.brano, salvato: doc.salvato })); } catch (e) { /* solo per questa visita */ } };
   const modificato = () => doc.testo.trim() !== '' && doc.testo !== doc.salvato;
 
@@ -70,7 +74,7 @@ window.PaginaScore = function (app) {
     if (modificato() && doc.testo !== nuovo.testo && !(await chiedi('Lasciare le modifiche?', 'Lo score aperto nell\'editor ha modifiche non salvate.', 'Lascia le modifiche'))) return;
     Object.assign(doc, { testo: '', nome: '', categoria: '', bozza: null, brano: '', ...nuovo, annulla: [], ripeti: [] });
     doc.salvato = nuovo.salvato ?? doc.testo;
-    sel = null; valido = null;
+    sel = null; valido = null; confronto = null;
     ferma(); esamina(); ricorda();
     app.vai('score/editor');
   }
@@ -139,6 +143,7 @@ window.PaginaScore = function (app) {
       if (!suono) return;
       const t = ctx.currentTime - avvio;
       const b = [...ev.battute].reverse().find((x) => x.t <= t);
+      if (b && aspetto === 'pent') segnaBattuta(`${b.s},${b.b}`);
       const linea = $('#scTesta'), scorri = $('#scRoll');
       if (b && linea && scorri) {
         const g = geometria.battute.find((x) => x.s === b.s && x.b === b.b);
@@ -161,7 +166,21 @@ window.PaginaScore = function (app) {
     suono.ctx.close();
     suono = null;
     $('#scTesta')?.setAttribute('visibility', 'hidden');
+    segnaBattuta(null);
     disegnaTastoSuona();
+  }
+  // sul pentagramma l'ascolto si segue battuta per battuta
+  function segnaBattuta(quale) {
+    const box = $('#scPent');
+    if (!box) return;
+    const nuova = quale && box.querySelector(`[data-bat="${quale}"]`);
+    const prima = box.querySelector('.p-battuta.suona');
+    if (prima === nuova) return;
+    prima?.classList.remove('suona');
+    if (!nuova) return;
+    nuova.classList.add('suona');
+    const y = Number(nuova.getAttribute('y')), h = Number(nuova.getAttribute('height'));
+    if (y < box.scrollTop || y + h > box.scrollTop + box.clientHeight) box.scrollTop = y - 30;
   }
   const disegnaTastoSuona = () => { const b = $('#scSuona'); if (b) b.innerHTML = suono ? ic('pausa') + 'Ferma' : ic('play') + (sel ? 'Ascolta dalla sezione' : 'Ascolta'); };
 
@@ -171,6 +190,8 @@ window.PaginaScore = function (app) {
   function disegnaRoll() {
     const box = $('#scRoll');
     if (!box) return;
+    diff = confronto && valido ? window.ScoreVista.confronta(A, valido, confronto.score) : null;
+    disegnaPent();
     if (!valido) { box.innerHTML = '<div class="empty">Apri uno score dall\'archivio, componine uno nuovo o incolla il testo qui sotto.</div>'; $('#scTasti').innerHTML = ''; return; }
     const note = valido.sezioni.flatMap((s) => s.battute.flatMap((b) => [...(b.ins || []), ...(b.vocal || [])])).filter((n) => n.midi !== null).map((n) => n.midi);
     let min = Math.min(...note, 72) - 3, max = Math.max(...note, 60) + 3;
@@ -185,6 +206,7 @@ window.PaginaScore = function (app) {
       s.battute.forEach((b, bi) => {
         const w = lunghezza * zoom;
         battute.push({ s: si, b: bi, x, w, lunghezza });
+        if (diff && diff.segnateA.has(`${si},${bi}`)) pezzi += `<rect class="r-diversa" x="${x}" y="${TESTA}" width="${w}" height="${h - TESTA}"/>`;
         righe += `<line class="r-battuta" x1="${x}" x2="${x}" y1="${TESTA - 18}" y2="${h}"/>`;
         for (let q = 8; q < lunghezza; q += 8) righe += `<line class="r-quarto" x1="${x + q * zoom}" x2="${x + q * zoom}" y1="${TESTA}" y2="${h}"/>`;
         for (const a of b.accordi || []) {
@@ -216,6 +238,90 @@ window.PaginaScore = function (app) {
     let tasti = '';
     for (let m = min; m <= max; m++) if (m % 12 === 0) tasti += `<text class="axis" x="26" y="${y(m) + ALTO - 1}" text-anchor="end">${nota(m)}</text>`;
     $('#scTasti').innerHTML = `<svg width="30" height="${h}" aria-hidden="true">${tasti}</svg>`;
+  }
+
+  // ---------- pentagramma ----------
+  function disegnaPent() {
+    const box = $('#scPent');
+    if (!box) return;
+    const pent = aspetto === 'pent';
+    box.hidden = !pent;
+    radice.querySelector('.sc-piano').hidden = pent;
+    radice.querySelector('.sc-zoom').hidden = pent;
+    for (const b of radice.querySelectorAll('[data-aspetto]')) b.setAttribute('aria-pressed', String(b.dataset.aspetto === aspetto));
+    if (!pent) return;
+    if (!valido) { box.innerHTML = '<div class="empty">Apri uno score dall\'archivio, componine uno nuovo o incolla il testo qui sotto.</div>'; return; }
+    const scorso = box.scrollTop;
+    box.innerHTML = window.ScoreVista.pentagramma(A, valido, { larghezza: Math.max(360, box.clientWidth - 24), segnate: diff ? diff.segnateA : undefined, scelta: sel ? `${sel.s},${sel.b},${sel.voce},${sel.i}` : null });
+    box.scrollTop = scorso;
+    box.classList.toggle('vecchio', !analisi || !analisi.score);
+  }
+
+  // ---------- confronto fra due versioni ----------
+  function disegnaConfronto() {
+    const box = $('#scConfronto');
+    if (!box) return;
+    box.hidden = !confronto;
+    if (!confronto) { box.innerHTML = ''; delete box.dataset.firma; return; }
+    if (!diff) return imposta(box, '<h2>Confronto</h2><div class="empty">Serve uno score leggibile nell\'editor.</div>');
+    const mie = analisi && analisi.score ? analisi : null, sue = A.analizza(confronto.testo);
+    const misure = [['Durata', (a) => durata(a.secondi)], ['Velocità', (a) => a.bpm + ' bpm'], ['Tonalità', (a) => A.nomeTonalita(a.tonalita)], ['Metro', (a) => a.metro],
+      ['Sezioni', (a) => a.sezioni.length], ['Battute', (a) => a.battute], ['Note', (a) => a.note], ['Cambi di accordo', (a) => a.accordi], ['Battute ripetute', (a) => perc(a.ripetizione)]];
+    const TIPI = { diversa: 'diversa', 'solo-a': 'solo in questo', 'solo-b': 'solo nell’altro' };
+    const dove = (x, score) => `${sez(score.sezioni[x.s].nome)}, battuta ${x.b + 1}`;
+    const righe = diff.righe.filter((r) => r.tipo !== 'uguale');
+    imposta(box, `<div class="toolbar"><h2>Confronto con «${esc(confronto.nome)}»</h2><button type="button" class="btn small ghost" data-sc="chiudiConfronto">Chiudi il confronto</button></div>
+      <table class="sc-misure-due"><thead><tr><th></th><th>Questo</th><th>${esc(confronto.nome)}</th></tr></thead><tbody>${misure.map(([nome, v]) => {
+        const a = mie ? String(v(mie)) : '—', b = String(v(sue));
+        return `<tr${a === b ? '' : ' class="diversa"'}><td>${nome}</td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`;
+      }).join('')}</tbody></table>
+      <p>${diff.diverse ? `${diff.diverse === 1 ? '1 battuta diversa' : diff.diverse + ' battute diverse'}, evidenziate nei due score.` : 'Le battute sono tutte uguali.'}</p>
+      ${righe.length ? `<p class="sc-diverse">${righe.slice(0, 60).map((r) => (r.a
+        ? `<button type="button" class="btn small ghost" data-diff="${r.a.s},${r.a.b}">${esc(dove(r.a, valido))}: ${TIPI[r.tipo]}</button>`
+        : `<span class="tag">${esc(dove(r.b, confronto.score))} dell’altro: ${TIPI[r.tipo]}</span>`)).join(' ')}${righe.length > 60 ? ` <span class="muted">e altre ${righe.length - 60}</span>` : ''}</p>` : ''}
+      <div class="sc-pent" tabindex="0" aria-label="Pentagramma dello score di confronto">${window.ScoreVista.pentagramma(A, confronto.score, { larghezza: Math.max(360, ($('#scConfronto').clientWidth || 900) - 60), segnate: diff.segnateB })}</div>`);
+  }
+  function confrontaCon(testo, nome) {
+    const pulito = testo.replace(/\r\n/g, '\n');
+    const r = A.leggiAbc(pulito);
+    if (!r.score) return toast(`«${nome}» non è leggibile: ${r.errori[0]}`, 'err');
+    confronto = { testo: pulito, nome, score: r.score };
+    disegnaEditor();
+    $('#scConfronto').scrollIntoView({ block: 'nearest' });
+  }
+  async function scegliConfronto() {
+    await leggiQuadro();
+    if (!quadro) return;
+    if (!archivio) { try { archivio = await leggi('/api/score/brani'); } catch (e) { archivio = []; } }
+    const gruppo = (nome, voci) => (voci.length ? `<optgroup label="${nome}">${voci.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</optgroup>` : '');
+    finestra.innerHTML = `<form method="dialog"><h2 id="fTitolo">Confronta con un altro score</h2>
+      <label>Score<select class="field" name="quale">${
+        gruppo('Questo score', modificato() && doc.salvato ? [['salvato', 'Com\'era quando l\'hai aperto o salvato']] : [])
+        + gruppo('Bozze', quadro.bozze.map((b) => ['bozza:' + b.id, b.nome]))
+        + gruppo('Brani', archivio.filter((b) => b.numero !== null && b.valido).map((b) => ['brano:' + b.numero, `${b.titolo} (${nm(b.categoria)})`]))
+        + gruppo('Rifiutati dal controllo', quadro.scartati.map((s) => ['rifiutato:' + s.id, `${s.titolo}, ${data(s.il)}`]))
+      }</select></label>
+      <label>Oppure un file .abc<input type="file" name="file" accept=".abc,.txt,text/plain"></label>
+      <div class="f-tasti"><button class="btn ghost" value="" formnovalidate>Annulla</button><button class="btn" value="ok">Confronta</button></div></form>`;
+    const f = finestra.querySelector('form'), c = f.elements;
+    f.onsubmit = async (e) => {
+      if (!e.submitter || e.submitter.value !== 'ok') return;
+      const file = c.file.files[0];
+      const [tipo, id] = c.quale.value.split(':');
+      try {
+        if (file) {
+          if (file.size > 200000) return toast('File troppo grande per uno score', 'err');
+          return confrontaCon(await file.text(), file.name.replace(/\.(abc|txt)$/i, ''));
+        }
+        if (tipo === 'salvato') return confrontaCon(doc.salvato, 'versione precedente');
+        if (tipo === 'bozza') { const b = quadro.bozze.find((x) => x.id === id); return b && confrontaCon(b.abc, b.nome); }
+        if (tipo === 'brano') { const b = await leggi('/api/score/brano?n=' + id); return confrontaCon(b.abc, b.titolo); }
+        if (tipo === 'rifiutato') { const x = await leggi('/api/score/scartato?id=' + id); return confrontaCon(x.abc, x.titolo + ' (rifiutato)'); }
+        toast('Non c\'è ancora nulla con cui confrontare: salva una bozza o scegli un file', 'err');
+      } catch (x) { toast(x.message, 'err'); }
+    };
+    finestra.onclose = null;
+    finestra.showModal();
   }
 
   const evento = () => (sel && valido ? ((valido.sezioni[sel.s] || { battute: [] }).battute[sel.b] || {})[sel.voce]?.[sel.i] : null);
@@ -332,7 +438,7 @@ window.PaginaScore = function (app) {
     if (sel && !evento()) sel = null;
     const area = $('#scTestoAbc');
     if (!daTastiera && area.value !== doc.testo) area.value = doc.testo;
-    disegnaRoll(); disegnaNota(); disegnaSezioni(); disegnaMisure(); disegnaTastoSuona();
+    disegnaRoll(); disegnaNota(); disegnaSezioni(); disegnaMisure(); disegnaConfronto(); disegnaTastoSuona();
     const ok = !!(analisi && analisi.score);
     for (const b of radice.querySelectorAll('[data-richiede="valido"]')) b.disabled = !ok;
     radice.querySelector('[data-sc="annulla"]').disabled = !doc.annulla.length;
@@ -359,15 +465,19 @@ window.PaginaScore = function (app) {
         <div class="toolbar">
           <button type="button" class="btn small" id="scSuona" data-sc="suona" data-richiede="valido"></button>
           <button type="button" class="btn small ghost" data-sc="annulla">Annulla</button><button type="button" class="btn small ghost" data-sc="ripeti">Ripeti</button>
+          <span class="sc-campo sub-nav" role="group" aria-label="Come vedere lo score"><button type="button" data-aspetto="roll">Piano roll</button><button type="button" data-aspetto="pent">Pentagramma</button></span>
+          <button type="button" class="btn small ghost" data-sc="confronta" data-richiede="valido" data-tip="Mette a fianco un altro score e segna le battute diverse">Confronta</button>
           <label class="sc-campo">Velocità <input class="field num" type="number" id="scBpm" min="30" max="220"></label>
           <span class="sc-campo">Trasponi <button type="button" class="btn small ghost" data-t="-1" data-richiede="valido" aria-label="Trasponi giù di un semitono">−1</button><button type="button" class="btn small ghost" data-t="1" data-richiede="valido" aria-label="Trasponi su di un semitono">+1</button></span>
           <button type="button" class="btn small ghost" data-sc="strumentale" data-richiede="valido" data-tip="Sposta le note della voce agli strumenti; gli accordi restano">Voce agli strumenti</button>
           <span class="sc-campo sc-zoom">Larghezza <input type="range" id="scZoom" min="1" max="8" step="0.5" value="${zoom}" aria-label="Larghezza delle battute"></span>
         </div>
         <div class="sc-piano"><div id="scTasti"></div><div id="scRoll" tabindex="0" aria-label="Piano roll: frecce per spostarsi e cambiare altezza, Canc per togliere, Spazio per ascoltare"></div></div>
+        <div id="scPent" class="sc-pent" tabindex="0" hidden aria-label="Pentagramma: clic su una nota per sceglierla, frecce per spostarsi e cambiare altezza, Canc per toglierla"></div>
         <div id="scNota" class="sc-nota"></div>
         <div class="legenda"><span><i class="r-lg ins"></i>Strumenti (Ins)</span><span><i class="r-lg vocal"></i>Voce (Vocal)</span></div>
       </div>
+      <div class="card sc-carta" id="scConfronto" hidden></div>
       <div class="grid">
         <div class="card c8"><h2>Sezioni</h2><div id="scSezioni"></div></div>
         <div class="card c4"><h2>Controllo</h2><div id="scMisure"></div></div>
@@ -406,7 +516,14 @@ window.PaginaScore = function (app) {
       disegnaRoll(); disegnaNota(); disegnaTastoSuona();
     };
     roll.ondblclick = (e) => { const p = puntoRoll(e); if (p && p.y >= TESTA && !e.target.closest('.r-nota') && analisi && analisi.score) aggiungiNota(p.g, p.pos, p.midi); };
-    roll.onkeydown = (e) => {
+    $('#scPent').onclick = (e) => {
+      const r = analisi && analisi.score && e.target.closest('[data-ev]');
+      if (!r) return;
+      const [s, b, voce, i] = r.dataset.ev.split(',');
+      sel = { s: +s, b: +b, voce, i: +i };
+      disegnaRoll(); disegnaNota(); disegnaTastoSuona();
+    };
+    $('#scPent').onkeydown = roll.onkeydown = (e) => {
       const azione = e.key === 'ArrowUp' ? (e.shiftKey ? 'su8' : 'su') : e.key === 'ArrowDown' ? (e.shiftKey ? 'giu8' : 'giu') : e.key === 'Delete' || e.key === 'Backspace' ? 'pausa' : null;
       if (azione && sel) { e.preventDefault(); e.stopPropagation(); azioneNota(azione); } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && sel) { e.preventDefault(); e.stopPropagation(); selezionaVicino(e.key === 'ArrowLeft' ? -1 : 1); }
       else if (e.key === ' ') { e.preventDefault(); e.stopPropagation(); suona(); } else if (e.key === 'Escape' && sel) { sel = null; disegnaRoll(); disegnaNota(); disegnaTastoSuona(); }
@@ -616,6 +733,21 @@ window.PaginaScore = function (app) {
     const b = e.target.closest('button');
     if (!b) return;
     const d = b.dataset;
+    if (d.aspetto) {
+      aspetto = d.aspetto;
+      try { localStorage.setItem('scoreAspetto', aspetto); } catch (err) { /* solo per questa visita */ }
+      return disegnaRoll();
+    }
+    if (d.diff) {
+      const [s, bi] = d.diff.split(',').map(Number);
+      sel = { s, b: bi, voce: 'ins', i: 0 };
+      if (!evento()) sel = null;
+      disegnaRoll(); disegnaNota(); disegnaTastoSuona();
+      const g = geometria.battute.find((x) => x.s === s && x.b === bi);
+      if (g) $('#scRoll').scrollLeft = g.x;
+      if (aspetto === 'pent') { const r = $('#scPent'), q = r.querySelector(`[data-bat="${d.diff}"]`); if (q) r.scrollTop = Number(q.getAttribute('y')) - 30; }
+      return $(aspetto === 'pent' ? '#scPent' : '#scRoll').scrollIntoView({ block: 'center' });
+    }
     if (d.n) return azioneNota(d.n);
     if (d.t) return modifica((s) => A.trasponi(s, Number(d.t)));
     if (d.sez) {
@@ -644,6 +776,7 @@ window.PaginaScore = function (app) {
     if (d.annulla) { try { await invia('/api/score/annulla', { id: d.annulla }); toast('Richiesta annullata'); } catch (err) { toast(err.message, 'err'); } return aggiorna(); }
     const azioni = {
       suona, nuovo, produci, scarica, salva: salvaBozza,
+      confronta: scegliConfronto, chiudiConfronto: () => { confronto = null; disegnaEditor(); },
       annulla: () => storia(doc.annulla, doc.ripeti), ripeti: () => storia(doc.ripeti, doc.annulla),
       strumentale: () => { try { cambiaTesto(A.strumentale(doc.testo).abc); } catch (err) { toast(err.message, 'err'); } },
       ripara: () => { const r = A.ripara(doc.testo, {}); if (!r) return toast('Non c\'è una parte iniziale valida da recuperare', 'err'); cambiaTesto(r.abc); toast(`Recuperati ${durata(r.secondi)} di musica`); },

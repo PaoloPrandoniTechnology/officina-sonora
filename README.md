@@ -836,6 +836,15 @@ le **bozze** e gli **score rifiutati** dal controllo, con il motivo. I brani pi�
 | lavorare sul testo | riquadro *Testo ABC*: si controlla mentre scrivi |
 | tornare indietro | *Annulla* e *Ripeti* (Ctrl+Z, Ctrl+Y); Ctrl+S salva la bozza |
 | conservare | *Salva bozza* oppure *Scarica .abc* |
+| leggerlo come uno spartito | *Pentagramma* al posto di *Piano roll*: clic su una nota per sceglierla, poi gli stessi pulsanti e tasti; per aggiungere note si usa il piano roll |
+| confrontare due versioni | *Confronta* con la versione di partenza, una bozza, lo score di un brano, uno rifiutato o un file |
+
+![Il pentagramma con il confronto fra due versioni](docs/screenshots/45-score-pentagramma.png)
+
+**Confronto.** A video compaiono le misure affiancate (durata, velocità, tonalità, battute, note, accordi), l'elenco
+delle battute diverse (clic per andarci) e il secondo score sul pentagramma; le differenze sono evidenziate in entrambi.
+Le battute si allineano anche se ne hai inserite o tolte. Il pentagramma usa la sola chiave di violino ed è pensato per
+leggere e controllare: per una stampa curata scarica l'`.abc` e aprilo in un programma di notazione.
 
 Il riquadro **Controllo** applica le stesse regole della produzione: quello che qui è valido viene accettato dal motore.
 Segnala anche durata non ammessa, voci in un genere strumentale, velocità fuori dal genere e troppe ripetizioni. Se il
