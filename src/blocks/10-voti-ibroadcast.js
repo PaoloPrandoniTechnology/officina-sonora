@@ -129,6 +129,15 @@ for (const b of nostri) {
     log(`voti iBroadcast: scheda di ${meta.titolo} non aggiornata: ${e.message}`);
   }
 }
+// Verifica dell'ultima eliminazione: l'API di svuotamento non è documentata, quindi si controlla la libreria
+let rotazione = ultimo.rotazione || null;
+if (rotazione && (!rotazione.verifica || rotazione.verifica.esito !== 'ok')) {
+  const v = verificaRimozione(tracce, rotazione.ids, CFG.spazioIb.soglia);
+  rotazione = { ...rotazione, verifica: { il: new Date().toISOString(), ...v } };
+  const gb = (b) => (b / 1e9).toFixed(2) + ' GB';
+  if (v.esito === 'ok') log(`spazio iBroadcast: eliminazione verificata, da ${gb(rotazione.prima)} a ${gb(v.usato)}`);
+  else log(`spazio iBroadcast: verifica non riuscita, ${v.rimasti ? v.rimasti + ' brani eliminati sono ancora in libreria' : 'occupati ancora ' + gb(v.usato)}. Controlla "Unavailable Files" nel Track Dashboard`);
+}
 // Spazio: dopo aver registrato i voti si eliminano da iBroadcast i brani di troppo. I file sul PC restano.
 // Il segno "rimosso" si scrive prima di cestinare: così il brano non diventa un voto 1 né viene ricaricato.
 const via = daRimuovere(tracce, nostri.map((b) => ({ id: b.id, meta: readJsonSafe(b.json, b.meta) })), CFG.spazioIb.soglia, CFG.spazioIb.obiettivo);
@@ -159,11 +168,14 @@ if (via.length) {
     }
     // se lo svuotamento fallisce i brani restano nel cestino e al giro successivo sono i primi della lista
     await chiedi('empty_trash', via);
+    const prima = spazioUsato(tracce).usato;
+    rotazione = { il: new Date().toISOString(), ids: via, prima, atteso: prima - via.reduce((s, id) => s + (Number(tracce[id].size) || 0), 0) };
     log(`spazio iBroadcast: eliminati ${via.length} brani (restano sul PC). Per liberare del tutto la quota controlla "Unavailable Files" nel Track Dashboard`);
   } catch (e) {
     log('spazio iBroadcast: eliminazione non riuscita: ' + e.message);
   }
 }
-fs.writeFileSync(VOTI_FILE,JSON.stringify({ lastRun: Date.now(), tempoApplicati: ultimo.tempoApplicati || [], ultimoEsito: { aggiornati, ascoltiTot } }, null, 2));
+const spazio = { il: new Date().toISOString(), ...spazioUsato(tracce), soglia: CFG.spazioIb.soglia };
+fs.writeFileSync(VOTI_FILE, JSON.stringify({ lastRun: Date.now(), tempoApplicati: ultimo.tempoApplicati || [], ultimoEsito: { aggiornati, ascoltiTot }, spazio, ...(rotazione ? { rotazione } : {}) }, null, 2));
 if (aggiornati) log(`voti iBroadcast: ${aggiornati} brani aggiornati dai segnali dell'app`);
 return [{ json: { voti: 'ok', aggiornati, ascoltiTot } }];

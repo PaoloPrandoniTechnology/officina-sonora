@@ -90,10 +90,24 @@ CFG.spazioIb = { soglia: 4.7e9, obiettivo: 4.5e9 };
 
 // Id da eliminare da iBroadcast. Prima tutto il cestino (occupa spazio); poi i brani del sistema: voto 1, voto 2,
 // senza voto o 3, voto 4, a parità i più vecchi. I voti 5 e i brani caricati a mano non si toccano.
+// Spazio occupato su iBroadcast, cestino compreso
+function spazioUsato(tracce) {
+  const ids = Object.keys(tracce).filter((id) => id !== 'map');
+  const somma = (lista) => lista.reduce((s, id) => s + (Number(tracce[id].size) || 0), 0);
+  return { usato: somma(ids), brani: ids.length, cestino: somma(ids.filter((id) => tracce[id].trashed)) };
+}
+
+// Dopo un'eliminazione (la libreria riletta): i brani sono spariti e lo spazio è sceso sotto la soglia?
+function verificaRimozione(tracce, ids, soglia) {
+  const { usato } = spazioUsato(tracce);
+  const rimasti = ids.filter((id) => tracce[id]).length;
+  return { usato, rimasti, esito: rimasti ? 'rimasti' : usato >= soglia ? 'quota' : 'ok' };
+}
+
 function daRimuovere(tracce, nostri, soglia, obiettivo) {
   const peso = (id) => Number(tracce[id].size) || 0;
   const ids = Object.keys(tracce).filter((id) => id !== 'map');
-  let usato = ids.reduce((s, id) => s + peso(id), 0);
+  let usato = spazioUsato(tracce).usato;
   if (usato < soglia) return [];
   const via = ids.filter((id) => tracce[id].trashed);
   usato -= via.reduce((s, id) => s + peso(id), 0);

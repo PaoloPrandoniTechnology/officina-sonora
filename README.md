@@ -1058,6 +1058,8 @@ La pagina «tecnica»: utile quando qualcosa non va.
 - **Stato dei servizi** e **sorveglianza**: il *battito del watchdog* (il guardiano che riavvia i programmi) deve
   essere di pochi secondi. *Ultimo intervento del supervisore* indica l'ultima volta che è servito un riavvio:
   **un valore alto è un buon segno**.
+- **Spazio iBroadcast** e **Ultima rotazione**: quanto occupa la libreria in rete (cestino compreso) e se l'ultima
+  [eliminazione](#spazio-la-rotazione-dei-brani) ha davvero liberato spazio.
 - **Log di produzione**: il diario, in ora locale. Filtra *errori*, *avvisi* o *riusciti*, cerca il titolo di un brano,
   **Copia** per incollarlo altrove. Se scorri verso l'alto resta fermo; torna in fondo per seguire le righe nuove.
 
@@ -1155,6 +1157,13 @@ I brani con **voto 5** e quelli che hai caricato a mano (se non nel cestino) non
 iBroadcast è **definitiva** (cestino e svuotamento); MP3, scheda e voto **restano sul PC** e il brano non viene
 ricaricato (`ibroadcast.rimosso` nella scheda). Secondo iBroadcast i file svuotati dal cestino possono restare in
 *Unavailable Files* nel Track Dashboard: se lo spazio non si libera, cancellali da lì.
+
+**Verifica automatica.** L'API di svuotamento non è documentata, quindi il giro successivo rilegge la libreria e
+controlla che i brani eliminati siano spariti e che lo spazio sia sceso sotto la soglia. L'esito è nel log, in
+[Log e sistema](#log-e-sistema) (*Spazio iBroadcast* e *Ultima rotazione*) e, se negativo, in un avviso della Panoramica
+(ripetendosi diventa anche un avviso Telegram). La verifica vede solo ciò che la libreria dichiara: lo spazio occupato
+dagli *Unavailable Files* si controlla nel Track Dashboard. Al 28/11/2026 la rotazione non è ancora mai servita (circa
+2,4 GB su 5).
 
 ---
 

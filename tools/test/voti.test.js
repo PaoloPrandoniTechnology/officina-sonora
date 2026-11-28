@@ -60,13 +60,13 @@ test('firma: cambia correggendo un voto', () => {
 // Esegue un blocco vero su una libreria temporanea, con il gateway finto.
 // dopoLettura simula un altro processo che scrive appena il blocco ha letto una scheda.
 const codiceIb = codice + '\n' + ['lib-ibroadcast.js', 'cover.js'].map((f) => fs.readFileSync(path.join(RADICE, 'src', f), 'utf8')).join('\n');
-async function eseguiBlocco(nome, { gw, input = {}, dopoLettura = () => {}, cfg = {}, ib = false }, dir) {
+async function eseguiBlocco(nome, { gw, input = {}, dopoLettura = () => {}, cfg = {}, ib = false, log = () => {} }, dir) {
   const finto = { ...fs, readFileSync: (f, ...a) => { const r = fs.readFileSync(f, ...a); dopoLettura(f); return r; } };
   const c = vm.createContext({ require: (m) => (m === 'fs' ? finto : require(m)), console, process, Buffer, setTimeout, clearTimeout, URL, Promise });
   vm.runInContext(ib ? codiceIb : codice, c);
   Object.assign(vm.runInContext('CFG', c), { dir, root: path.join(dir, 'libreria'), scartati: path.join(dir, 'libreria', '_scartati'), ...cfg });
   c.gw = gw;
-  c.log = () => {};
+  c.log = log;
   const blocco = fs.readFileSync(path.join(RADICE, 'src', 'blocks', nome), 'utf8');
   const esegui = vm.runInContext(`(async function ($input) {\n${blocco}\n})`, c);
   return esegui({ first: () => ({ json: input }) });
@@ -354,6 +354,36 @@ test('spazio iBroadcast: sotto soglia nulla; sopra, prima il cestino, poi voto p
   assert.deepEqual([...daRimuovere(tracce, nostri, 80, 50)], ['7', '3', '6']);
   assert.deepEqual([...daRimuovere(tracce, nostri, 80, 0)], ['7', '3', '6', '1', '5', '2']);
 });
+
+test('blocco 10: dopo l’eliminazione controlla che i brani spariscano e lo spazio scenda', () => conLibreria(async (dir, lib) => {
+  fs.writeFileSync(path.join(lib, 'a.json'), JSON.stringify({ titolo: 'A', voto: null, generato_il: '2026-11-01', ibroadcast: { track_id: '1' } }));
+  const tracks = { 1: { size: 15 }, 2: { size: 10 } };
+  const cfg = { spazioIb: { soglia: 20, obiettivo: 10 } };
+  const gw = async (rotta) => (rotta === '/ib/library' ? { json: { library: { tracks, playlists: {}, tags: {} } } } : { status: 200, json: { result: true } });
+  const righe = [];
+  const stato = () => leggi(path.join(dir, 'state', 'voti-ibroadcast.json'));
+  const rifai = async () => {
+    const f = path.join(dir, 'state', 'voti-ibroadcast.json');
+    fs.writeFileSync(f, JSON.stringify({ ...leggi(f), lastRun: 0 }));
+    await eseguiBlocco('10-voti-ibroadcast.js', { gw, cfg, log: (r) => righe.push(r) }, dir);
+  };
+  await eseguiBlocco('10-voti-ibroadcast.js', { gw, cfg }, dir);
+  assert.deepEqual(stato().spazio, { ...stato().spazio, usato: 25, brani: 2, cestino: 0, soglia: 20 });
+  assert.deepEqual([stato().rotazione.ids, stato().rotazione.prima, stato().rotazione.atteso, stato().rotazione.verifica], [['1'], 25, 10, undefined]);
+  // iBroadcast mostra ancora il brano: spazio non liberato, e si dice
+  tracks[1].trashed = true;
+  cfg.spazioIb.soglia = 1000; // nessuna nuova eliminazione in questo giro
+  await rifai();
+  assert.deepEqual([stato().rotazione.verifica.esito, stato().rotazione.verifica.rimasti], ['rimasti', 1]);
+  assert.match(righe.join(String.fromCharCode(10)), /spazio iBroadcast: verifica non riuscita/);
+  // il brano sparisce: verificato
+  delete tracks[1];
+  await rifai();
+  assert.deepEqual([stato().rotazione.verifica.esito, stato().rotazione.verifica.usato], ['ok', 10]);
+  const il = stato().rotazione.verifica.il;
+  await rifai();
+  assert.equal(stato().rotazione.verifica.il, il, 'una verifica riuscita non si ripete');
+}));
 
 test('blocco 10: oltre la soglia elimina, segna la scheda e non scambia la rimozione per un voto', () => conLibreria(async (dir, lib) => {
   const a = path.join(lib, 'a.json');

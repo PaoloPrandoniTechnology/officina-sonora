@@ -88,6 +88,13 @@ function ultimeEsecuzioni() {
   } catch (e) { return []; }
 }
 
+// Spazio su iBroadcast e ultima rotazione, come li ha lasciati il blocco 10
+function spazioIb() {
+  const d = leggiJson(path.join(STATE, 'voti-ibroadcast.json'), {});
+  const r = d.rotazione;
+  return { spazio: d.spazio || null, rotazione: r ? { il: r.il, eliminati: r.ids.length, prima: r.prima, atteso: r.atteso, verifica: r.verifica || null } : null };
+}
+
 async function leggiStato() {
   const [n8n, yue, lmAttivo, ps] = await Promise.all([
     ping('http://127.0.0.1:5678/healthz'),
@@ -142,6 +149,7 @@ async function leggiStato() {
     watchdog: { battito_s: eta(path.join(STATE, 'watchdog.heartbeat')) },
     supervisore: { ultimeRighe: supervisoreLog, ultimoRun_s: eta(path.join(STATE, 'supervisore.log')) },
     sistema: { disco_E_liberoGb: liberoGb },
+    ibroadcast: spazioIb(),
     esecuzioni: ultimeEsecuzioni(),
     logProduzione: coda(path.join(STATE, 'tick.log'), 200),
   };

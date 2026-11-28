@@ -156,6 +156,8 @@
     if (inPausa(s)) riga('', 'La produzione è in pausa.', '<button class="btn small" data-riprendi>Riprendi la produzione</button>');
     const disco = s.sistema.disco_E_liberoGb;
     if (disco !== null && disco < 20) riga(disco < 5 ? 'grave' : '', `Sul disco E: restano ${disco} GB. Libera spazio o i brani non verranno salvati.`);
+    const ib = (s.ibroadcast || {}).rotazione;
+    if (ib && ib.verifica && ib.verifica.esito !== 'ok') riga('', 'Lo spazio su iBroadcast non risulta liberato dopo l’ultima eliminazione: controlla «Unavailable Files» nel Track Dashboard.', vai_('log', 'Dettagli'));
     if (s.pipeline.daCaricare > 2) riga('', `${s.pipeline.daCaricare} brani aspettano di essere caricati su iBroadcast.`, vai_('log', 'Apri il log'));
     const persi = (s.pipeline.abbandonati || []).filter((f) => Date.now() - Date.parse(f.at) < 86400000);
     if (persi.length) riga('', `Abbandonato nelle ultime 24 ore: «${persi[0].titolo}» (${persi[0].motivo})${persi.length > 1 ? ` e altri ${persi.length - 1}` : ''}.`, vai_('log', 'Apri il log'));
@@ -190,6 +192,15 @@
     return `<div class="srv"><span data-tip="${esc(t.modello + (t.errore ? ' · ultimo errore: ' + t.errore : ''))}">Testi: ${esc(t.nome)}</span><span class="pill ${classe}">${esc(testo)}</span></div>`;
   }
 
+  // Spazio su iBroadcast e controllo dell'ultima rotazione
+  function righeSpazio(ib) {
+    const gb = (b) => n1(b / 1e9) + ' GB';
+    const sp = ib && ib.spazio, r = ib && ib.rotazione;
+    const v = r && r.verifica;
+    const esito = !r ? 'mai servita' : `${data(r.il)}, ${n0(r.eliminati)} brani: ${!v ? 'in attesa di verifica' : v.esito === 'ok' ? 'verificata (da ' + gb(r.prima) + ' a ' + gb(v.usato) + ')' : 'spazio non liberato'}`;
+    return `<span>Spazio iBroadcast</span><span data-tip="Somma dei brani in libreria, cestino compreso; il piano gratuito ha 5 GB">${sp ? gb(sp.usato) + ' di 5 GB, ' + n0(sp.brani) + ' brani' : '—'}</span><span>Ultima rotazione</span><span>${esc(esito)}</span>`;
+  }
+
   function disegnaStato(s) {
     statoUltimo = s;
     const g = guasti(s), pausa = inPausa(s);
@@ -215,7 +226,7 @@
       <span data-tip="Il supervisore controlla ogni 5 minuti e scrive solo quando deve riavviare qualcosa.">Ultimo intervento del supervisore</span><span>${ago(s.supervisore.ultimoRun_s)}</span>
       <span>Brani in coda</span><span>${n0(s.pipeline.coda)}</span><span>Da caricare</span><span>${n0(s.pipeline.daCaricare)}</span><span>Brani generati</span><span>${n0(s.pipeline.brani)}</span>
       <span>Scartati dal controllo</span><span>${n0(s.pipeline.scartati)}</span>
-      <span>Disco E: libero</span><span>${s.sistema.disco_E_liberoGb === null ? '—' : n0(s.sistema.disco_E_liberoGb) + ' GB'}</span></div>`);
+      <span>Disco E: libero</span><span>${s.sistema.disco_E_liberoGb === null ? '—' : n0(s.sistema.disco_E_liberoGb) + ' GB'}</span>${righeSpazio(s.ibroadcast)}</div>`);
 
     imposta('#esec', (s.esecuzioni || []).map((e) => `<div class="srv"><span>${esc(e.startedAt ? data(/Z|\+\d\d/.test(e.startedAt) ? e.startedAt : e.startedAt.replace(' ', 'T') + 'Z') : 'in avvio')}</span><span class="pill ${e.status === 'success' ? 'ok' : e.status === 'running' ? 'w' : 'ko'}">${esc({ success: 'riuscita', error: 'errore', running: 'in corso', crashed: 'interrotta', waiting: 'in attesa', canceled: 'annullata' }[e.status] || e.status)}</span></div>`).join('') || '<div class="empty">Nessun dato</div>');
 
