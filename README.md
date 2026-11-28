@@ -74,6 +74,7 @@ riavvia; se l'hai fermato tu, non lo riavvia. **Vota con regolarità**: senza vo
 | **Non superare i 5 GB** di iBroadcast | è automatico: vedi [rotazione](#spazio-la-rotazione-dei-brani); dai voto 5 ai brani da conservare |
 | **Vedere, ascoltare e modificare uno score** | pagina [Score](#score) |
 | **Creare un genere** nuovo o cambiarne la scheda | [Creare o modificare un genere](#creare-o-modificare-un-genere) |
+| Cercare **idee nuove** per un genere (accordi, forme, descrittori, temi) | pagina [Ricerca](#ricerca): approvi tu |
 | Scrivere o approvare le **parole** di un brano cantato | [Testi](#testi) |
 | **Vedere, cambiare o aggiungere** accordi, motivi, assoli, richiami e forme | [Composizione](#composizione) |
 | **Decidere come nascono gli score** nuovi | [Score → Come nascono](#come-nascono) |
@@ -182,6 +183,7 @@ le librerie condivise (`src\lib.js`, `lib-apprendimento.js`, `lib-messaggi.js`).
 |---|---|
 | `gateway\server.js` (porta 5790) | Unico processo che conosce i token; parla con iBroadcast e Telegram, analizza l'audio, serve dashboard, voti e copertine. |
 | `gateway\testi.js` | Catena dei modelli di testo: servizi in rete, poi gemma, che carica solo quando serve. |
+| `gateway\ricerca.js`, `web.js` | L’agente di [ricerca](#ricerca): scarica pagine pubbliche e propone cambiamenti, da approvare. |
 | `watchdog.ps1` | Ogni minuto tiene vivi gateway, n8n, LM Studio e motore; libera la GPU durante i render. |
 | `supervisore.ps1` | Ogni 5 minuti riavvia il watchdog se è morto o se il suo battito è fermo da 15 minuti. |
 | `stop.ps1` | Ferma watchdog, n8n, motore e gateway. |
@@ -436,6 +438,7 @@ Non devi premere nulla per aggiornarla: lo stato si rinfresca ogni 5 secondi, i 
 | Produzione | [Testi](#testi) | Quali parole cantano i brani? |
 | Produzione | [Score](#score) | Che musica scritta c'è dietro un brano, e come la voglio? |
 | Produzione | [Composizione](#composizione) | Quali accordi, motivi e assoli usa il compositore? Come aggiungo i miei? |
+| Produzione | [Ricerca](#ricerca) | Quali idee nuove ci sono, e quali accetto? |
 | Produzione | [Controllo](#controllo) | Come cambio il comportamento? |
 | Analisi | [Andamento](#andamento) | Il sistema sta migliorando? |
 | Analisi | [Qualità e tempi](#qualità-e-tempi) | Cosa è andato storto? Quanto ci mette? |
@@ -1014,6 +1017,37 @@ spazi vuoti sono pause. `Esc` non chiude se ci sono modifiche non salvate.
 I filtri (stile, modo, parte, andamento, *solo le tue*) e la ricerca restringono l'elenco. Le tue modifiche stanno
 in `config\composizione.json` (le voci di serie restano nel codice) e sono registrate nello [Storico](#storico). Il
 compositore dei generi di quiete e gli strumenti dei generi non passano da questa pagina.
+
+---
+
+### Ricerca
+
+L’**agente di ricerca** cerca in rete teoria e arrangiamento di un genere e ne ricava proposte. **Nulla cambia senza il
+tuo «Approva»**.
+
+![La pagina Ricerca: proposte con fonte ed effetto](docs/screenshots/46-ricerca.png)
+
+| Comando | Cosa fa |
+|---|---|
+| *Cerca ogni giorno, dalle* | una volta al giorno, dall’ora scelta (di serie le 10), un genere **attivo**: quello cercato meno di recente. Spegnilo per cercare solo a mano |
+| *Cerca ora* | cerca subito il genere scelto (qualche minuto) |
+| *Approva* · *Rifiuta* | applica la proposta, o la scarta (non verrà riproposta) |
+| *Annulla* | toglie ciò che una proposta approvata aveva aggiunto |
+
+| Proposta | Per quali generi | Dove finisce |
+|---|---|---|
+| **Giro di accordi** | strumentali creativi | [Composizione → Accordi](#composizione), come voce tua |
+| **Forma** | strumentali creativi | [Composizione → Forme](#composizione), come voce tua |
+| **Descrittore di stile** (solo termini del vocabolario di atmosfera, ritmo, timbro e mix) | tutti | [Linee guida](#linee-guida) del genere |
+| **Tema** per le parole | cantati | temi nella scheda del genere |
+
+Come lavora: legge due voci di **Wikipedia** in inglese (il genere e un aspetto di teoria che cambia ogni volta) e, se
+risponde, qualche pagina trovata con DuckDuckGo (che spesso rifiuta le richieste automatiche: in quel caso si fa
+senza). I [servizi di testo](#servizi-di-testo) ricavano le proposte, il codice scarta quelle non valide o già
+presenti. Il testo delle pagine è solo materiale da leggere: non può cambiare nulla da sé. Si scaricano soltanto pagine
+pubbliche (mai indirizzi di casa o di questo PC), entro 1 MB e 15 secondi. In rete vanno il nome del genere e parole di
+teoria musicale. Le proposte sono **spunti** di un modello di testo: ascolta prima di fidarti. Archivio in
+`state\ricerca.json`; ogni decisione è nello [Storico](#storico).
 
 ---
 

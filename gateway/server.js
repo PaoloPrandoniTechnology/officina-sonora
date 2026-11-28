@@ -29,7 +29,7 @@ process.on('uncaughtException', (e) => {
 });
 const STATICI = { '/dashboard': ['dashboard.html', 'text/html'], '/dashboard.css': ['dashboard.css', 'text/css'], '/dashboard.js': ['dashboard.js', 'text/javascript'],
   '/coda.js': ['coda.js', 'text/javascript'], '/lettore.js': ['lettore.js', 'text/javascript'], '/lettore.css': ['lettore.css', 'text/css'],
-  '/score-pagina.js': ['score-pagina.js', 'text/javascript'], '/score-vista.js': ['score-vista.js', 'text/javascript'], '/parole-modello.js': ['parole-modello.js', 'text/javascript'],
+  '/score-pagina.js': ['score-pagina.js', 'text/javascript'], '/score-vista.js': ['score-vista.js', 'text/javascript'], '/ricerca-pagina.js': ['ricerca-pagina.js', 'text/javascript'], '/parole-modello.js': ['parole-modello.js', 'text/javascript'],
   '/parole-pagina.js': ['parole-pagina.js', 'text/javascript'], '/generi-editor.js': ['generi-editor.js', 'text/javascript'], '/parole.css': ['parole.css', 'text/css'], '/composizione-pagina.js': ['composizione-pagina.js', 'text/javascript'], '/composizione-editor.js': ['composizione-editor.js', 'text/javascript'], '/composizione-lettore.js': ['composizione-lettore.js', 'text/javascript'], '/composizione-banco.js': ['composizione-banco.js', 'text/javascript'], '/score.css': ['score.css', 'text/css'] };
 const MAX_CORPO = 300 * 1024 * 1024;
 
@@ -146,6 +146,21 @@ function inLibreria(file) {
 const testi = creaTesti();
 const schedeGeneri = generi.crea({ testi, brani: () => Object.fromEntries(datiAnalisi().generi.map((g) => [g.nome, g.brani])) });
 const archivioParole = parole.crea({ testi });
+// L'agente di ricerca scrive i descrittori approvati dalle stesse regole delle Linee guida
+const agente = require('./ricerca').crea({
+  testi,
+  guida: {
+    leggi(genere) {
+      let b = {};
+      try { b = (JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'guidance.json'), 'utf8')).blocchi_generi || {})[genere] || {}; } catch (e) { /* nessuna linea guida */ }
+      return { aggiunti: b.aggiunti || [], esclusi: b.esclusi || [] };
+    },
+    async salva(genere, blocchi) {
+      const r = await controllo.gestisci('/api/controllo/guida', { campo: 'blocchi', ambito: genere, ...blocchi });
+      if (r.codice !== 200) throw new Error(r.corpo.error);
+    },
+  },
+});
 async function analizzaAudio(file) {
   const abs = inLibreria(file);
   const { MPEGDecoder } = require('mpg123-decoder');
@@ -243,6 +258,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && req.url === '/api/playlist') return rispondi(200, playlist.leggi());
     if (req.method === 'GET' && req.url === '/api/generi') return rispondi(200, schedeGeneri.lettura());
     if (req.method === 'GET' && req.url === '/api/parole') return rispondi(200, archivioParole.lettura());
+    if (req.method === 'GET' && req.url === '/api/ricerca') return rispondi(200, agente.lettura());
     if (req.method === 'GET' && req.url.startsWith('/api/playlist/m3u?')) {
       const id = new URLSearchParams(req.url.slice(req.url.indexOf('?'))).get('id');
       const d = playlist.leggi();
@@ -276,12 +292,13 @@ const server = http.createServer(async (req, res) => {
     }
     const archivio = req.url.startsWith('/api/playlist/') ? [playlist, '/api/playlist/'] : req.url.startsWith('/api/score/') ? [score, '/api/score/']
       : req.url.startsWith('/api/composizione/') ? [composizione, '/api/composizione/'] : req.url.startsWith('/api/testi/') ? [testi, '/api/testi/']
-      : req.url.startsWith('/api/generi/') ? [schedeGeneri, '/api/generi/'] : req.url.startsWith('/api/parole/') ? [archivioParole, '/api/parole/'] : null;
+      : req.url.startsWith('/api/generi/') ? [schedeGeneri, '/api/generi/'] : req.url.startsWith('/api/parole/') ? [archivioParole, '/api/parole/']
+      : req.url.startsWith('/api/ricerca/') ? [agente, '/api/ricerca/'] : null;
     if (archivio) {
       if (req.headers['x-controllo'] !== '1') return rispondi(403, { ok: false, error: 'intestazione mancante' });
       try {
         const r = await archivio[0].gestisci(req.url.slice(archivio[1].length), JSON.parse(corpo.toString('utf8') || '{}'));
-        if (archivio[0] === schedeGeneri) scadi();
+        if (archivio[0] === schedeGeneri || archivio[0] === agente) scadi();
         return rispondi(200, r);
       }
       catch (e) { return rispondi(400, { ok: false, error: e.message }); }
@@ -338,4 +355,11 @@ const server = http.createServer(async (req, res) => {
 
 // porta occupata: c'è già un gateway attivo, questo si chiude senza segnalare nulla
 server.on('error', (e) => { if (e.code !== 'EADDRINUSE') throw e; process.exit(0); });
-server.listen(PORT, '127.0.0.1', () => console.log(`gateway in ascolto su 127.0.0.1:${PORT}`));
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`gateway in ascolto su 127.0.0.1:${PORT}`);
+  // la ricerca del giorno parte solo dal gateway di produzione, non da quelli di prova su altre porte
+  if (String(PORT) !== '5790') return;
+  setInterval(() => agente.seDovuta().catch((e) => {
+    try { fs.appendFileSync(path.join(__dirname, '..', 'state', 'gateway-errori.log'), `${new Date().toISOString()} ricerca: ${e.message}\n`); } catch (x) { /* nulla da fare */ }
+  }), 10 * 60000).unref();
+});

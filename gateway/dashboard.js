@@ -1556,6 +1556,7 @@
   });
   // ---------- testi cantati (parole-pagina.js) e schede dei generi (generi-editor.js) ----------
   const paroleCantate = window.PaginaParole({ $, esc, toast, chiedi, invia, leggi });
+  const ricercaAgente = window.PaginaRicerca({ $, esc, imposta, toast, chiedi, invia, leggi, data });
   const editorGeneri = window.EditorGeneri({ $, esc, toast, chiedi, invia, leggi, salvato: async () => { await caricaControllo(true); await aggiornaDati(); } });
   $('#gNuovo').addEventListener('click', () => editorGeneri.apri(''));
   // ---------- composizione (composizione-pagina.js) ----------
@@ -1857,7 +1858,7 @@
   setInterval(() => { if ($('#t-andamento').classList.contains('on')) caricaAndamento(); }, 30000);
 
   // ---------- navigazione ----------
-  const TITOLI = { panoramica: 'Panoramica', libreria: 'Libreria', playlist: 'Playlist', testi: 'Testi', score: 'Score', composizione: 'Composizione', voti: 'Voti', generi: 'Generi', controllo: 'Controllo', andamento: 'Andamento', qualita: 'Qualità e tempi', log: 'Log e sistema' };
+  const TITOLI = { panoramica: 'Panoramica', libreria: 'Libreria', playlist: 'Playlist', testi: 'Testi', score: 'Score', composizione: 'Composizione', ricerca: 'Ricerca', voti: 'Voti', generi: 'Generi', controllo: 'Controllo', andamento: 'Andamento', qualita: 'Qualità e tempi', log: 'Log e sistema' };
   function vai(indirizzo) {
     const parti = String(indirizzo || '').split('/');
     let tab = parti[0];
@@ -1885,6 +1886,7 @@
     if (tab === 'score') score.pagina(parti[1]); else score.ferma();
     if (tab === 'testi') paroleCantate.pagina(); else paroleCantate.ferma();
     if (tab === 'composizione') composizione.pagina(parti[1]); else composizione.ferma();
+    if (tab === 'ricerca') ricercaAgente.pagina();
     lettore.navigato();
   }
   document.getElementById('nav').addEventListener('click', (e) => {
