@@ -1262,6 +1262,7 @@ Log: `state\tick.log` (produzione), `state\watchdog.log` (servizi), `state\super
 | `tools\` | manutenzione (per esempio `modelli-brani.js`, che segna il modello sui brani vecchi), prove sul motore (`prove\`), test (`test\`) |
 | `docs\superpowers\` | documenti di progetto e piani |
 | `docs\ricerche\` · `docs\report\` | [ricerca sulla composizione](docs/ricerche/2026-11-28-composizione.md) · [report sui brani creativi](docs/report/2026-11-28-brani-creativi.md) |
+| `docs\pink-floyd\` | [ricerca sui Pink Floyd](docs/pink-floyd/LEGGIMI.md) e [progetto dei generi](docs/superpowers/specs/2026-11-28-pink-floyd-design.md) (non ancora realizzati) |
 | `docs\skills\` | [skill di composizione](docs/skills/LEGGIMI.md) di terzi, solo da consultare, con le loro licenze |
 | `officina-sonora-workflow.json` | workflow generato |
 
