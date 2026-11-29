@@ -2,6 +2,11 @@
 
 **Una piccola fabbrica di musica di sottofondo che lavora da sola sul tuo computer.**
 
+> ## ▶️ [Prova subito la demo online](https://paoloprandonitechnology.github.io/officina-sonora/)
+>
+> **Tutta la dashboard nel tuo browser, senza installare nulla.** Ascolta, vota, cambia le impostazioni: è una
+> modalità dimostrativa, niente viene elaborato davvero e ricaricando la pagina si riparte.
+
 Inventa brani di qualsiasi genere (strumentali, con vocalizzi o **cantati con parole**), controlla che siano riusciti, li mette
 in ordine e li carica sul tuo spazio musicale in rete (**iBroadcast**) con copertina e playlist. Tu ascolti, dai un
 voto e, se vuoi, chiedi cambiamenti: il sistema ne tiene conto per i brani successivi.
