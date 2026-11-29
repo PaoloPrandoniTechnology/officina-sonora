@@ -7,6 +7,18 @@
 > **Tutta la dashboard nel tuo browser, senza installare nulla.** Ascolta, vota, cambia le impostazioni: è una
 > modalità dimostrativa, niente viene elaborato davvero e ricaricando la pagina si riparte.
 
+### L’intelligenza artificiale gira sul tuo PC: gratis, per sempre
+
+**Basta un computer con una scheda video** (NVIDIA, anche solo 6 GB di memoria, con Windows 11).
+
+- 🖥️ **Elaborazione in locale:** musica, canto e copertine nascono sulla tua scheda video. Anche i testi possono essere
+  scritti tutti in casa, dal modello **gemma**.
+- 💶 **Nessun servizio a pagamento:** niente abbonamenti, crediti o costi per brano. Paghi solo la corrente.
+- ♾️ **Per sempre:** per creare musica non dipendi da nessun fornitore che possa cambiare prezzo o chiudere.
+- 🌐 **In rete solo se vuoi o per pubblicare:** i servizi di testo in rete sono **facoltativi**, usati con i loro piani
+  gratuiti; i brani finiti vanno sul tuo account **iBroadcast** (piano gratuito da 5 GB) e i messaggi passano da
+  **Telegram**. I dettagli sono in [Cosa resta sul tuo computer e cosa va in rete](#cosa-resta-sul-tuo-computer-e-cosa-va-in-rete).
+
 Inventa brani di qualsiasi genere (strumentali, con vocalizzi o **cantati con parole**), controlla che siano riusciti, li mette
 in ordine e li carica sul tuo spazio musicale in rete (**iBroadcast**) con copertina e playlist. Tu ascolti, dai un
 voto e, se vuoi, chiedi cambiamenti: il sistema ne tiene conto per i brani successivi.
