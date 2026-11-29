@@ -1422,6 +1422,21 @@ ascolto in `state\prove\`. Occupa la GPU: va eseguito solo a produzione ferma.
 
 ---
 
+### Demo in rete
+
+Una copia della dashboard che gira tutta nel browser, per GitHub Pages: il server del gateway è quello vero,
+sopra file in memoria, e produzione, modelli di testo, iBroadcast e ricerca in rete sono simulati. Le modifiche
+del visitatore durano fino al ricaricamento. I dati sono una copia ripulita (senza chiavi, account,
+identificativi, percorsi e log veri) con 8 estratti audio di 30 secondi; gli altri brani suonano uno di questi.
+
+```powershell
+node tools/demo.mjs
+```
+
+genera il sito in `state\demo` (per provarlo: `python -m http.server 5801 --bind 127.0.0.1 --directory state/demo`,
+poi [http://localhost:5801](http://localhost:5801)); con `--pubblica` lo mette sul ramo `gh-pages`. Se trova un
+dato riservato si ferma. I dati pubblicati sono quelli del momento: per aggiornarli si rigenera.
+
 ## 14. Miglioramenti futuri
 
 In ordine di priorità. Il disegno completo è in
