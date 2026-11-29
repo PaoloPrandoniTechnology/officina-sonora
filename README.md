@@ -1380,7 +1380,7 @@ Windows 11 con GPU NVIDIA (qui una RTX 3060 Laptop da 6 GB).
 | Componente | Dove | Note |
 |---|---|---|
 | n8n 2.x | `E:\n8n` | installato con npm |
-| Node.js 24 | nel PATH | gateway e test |
+| Node.js 22.5 o superiore (qui 24) | nel PATH | gateway (`node:sqlite`) e test |
 | YuE2 Studio | `E:\MusicAI\YuE2 Studio` | motore yue2.cpp sulla porta 18087 (CUDA), LoRA in `data\adapters` |
 | ffmpeg | `E:\MusicAI\ffmpeg` | mastering |
 | LM Studio | porta 1234 | modello `google/gemma-4-e4b`, ripiego dei testi |
@@ -1389,6 +1389,24 @@ Windows 11 con GPU NVIDIA (qui una RTX 3060 Laptop da 6 GB).
 
 Non sono nel repository: n8n, i file `avvia-automazione.vbs` e `ferma-automazione.vbs` (in `E:\n8n`), motore e
 modelli, libreria audio, `secrets\`, `state\`, gli sfondi e `config\telegram.json`.
+
+### Installatore
+
+Scarica `Installa-OfficinaSonora.ps1` dalla [ultima release](https://github.com/PaoloPrandoniTechnology/officina-sonora/releases/latest)
+e avvialo da PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Installa-OfficinaSonora.ps1
+```
+
+Chiede solo la cartella di installazione (Invio = `E:\n8n\officina-sonora`). Poi copia il codice senza segreti, stato
+né file personali, crea `state\` e `secrets\`, installa i pacchetti del gateway con `npm ci` e stampa cosa è pronto e
+cosa manca (obbligatorio o facoltativo). Una reinstallazione aggiorna il codice e lascia intatti `config\`, `state\`
+e `secrets\`. Senza Node.js 22.5 o superiore si ferma e dice dove scaricarlo.
+
+**Limite noto:** il codice usa ancora percorsi fissi su `E:\` (stato, ffmpeg, YuE2, libreria dei brani). Con una
+cartella diversa il gateway legge e scrive lo stato in `E:\n8n\officina-sonora`: l'installatore lo segnala. Renderli
+configurabili è il primo punto di [Miglioramenti futuri](#14-miglioramenti-futuri).
 
 ---
 
@@ -1454,6 +1472,7 @@ Log: `state\tick.log` (produzione), `state\watchdog.log` (servizi), `state\super
 | `docs\pink-floyd\` | [ricerca sui Pink Floyd](docs/pink-floyd/LEGGIMI.md) e [progetto dei generi](docs/superpowers/specs/2026-11-28-pink-floyd-design.md) (realizzati) |
 | `docs\skills\` | [skill di composizione](docs/skills/LEGGIMI.md) di terzi, solo da consultare, con le loro licenze |
 | `officina-sonora-workflow.json` | workflow generato |
+| `Installa-OfficinaSonora.ps1` | installatore della [release](#installatore): copia i sorgenti in una cartella, installa le dipendenze del gateway e spiega cosa manca. Per la release: `git archive --format=zip -o officina-sonora.zip HEAD` e allega lo zip e lo script |
 
 ```powershell
 node --test tools/test/*.test.js
@@ -1513,6 +1532,7 @@ In ordine di priorità. Il disegno completo è in
 
 | # | Miglioramento | Perché |
 |---|---|---|
+| 0 | **Percorsi configurabili**: sostituire i percorsi fissi su `E:\` (stato, ffmpeg, YuE2) con una cartella di installazione, così l'installatore funziona ovunque | oggi una copia in un'altra cartella legge e scrive lo stato in `E:\n8n\officina-sonora`; richiede anche di ripubblicare il workflow |
 | 0 | **Ascoltare i generi Floyd**: votare i primi brani e correggere descrittori, forme e materiale | la somiglianza non è misurabile dai test |
 | 0 | **Provare il cantato**: approvare un testo, accendere un genere cantato e ascoltare; correggere descrittori, LoRA e stima della durata | l’italiano non è tra le lingue dichiarate da YuE2 e l’effetto non è misurabile dai test |
 | 0 | **Score cantato nostro**: far scrivere la melodia vocale al compositore, sillaba per sillaba | oggi nei brani con voci la melodia la decide il motore |
