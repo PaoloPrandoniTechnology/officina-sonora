@@ -31,8 +31,9 @@ function daRipubblicare(brani, mappa) {
   }).sort((a, b) => (a.meta.numero_traccia || 0) - (b.meta.numero_traccia || 0));
 }
 
+// Le tabelle hanno o una mappa dei campi (tracks, playlists) o oggetti semplici (tags: {name, tracks, archived})
 const righe = (tabella) => Object.entries(tabella || {}).filter(([k]) => k !== 'map')
-  .map(([id, v]) => ({ id, ...Object.fromEntries(Object.entries(tabella.map).map(([k, i]) => [k, v[i]])) }));
+  .map(([id, v]) => ({ id, ...(tabella.map ? Object.fromEntries(Object.entries(tabella.map).map(([k, i]) => [k, v[i]])) : v) }));
 const stelle = (lib, id) => Number((righe(lib.tracks).find((t) => t.id === String(id)) || {}).rating) || 0;
 
 // Cosa ha fatto l'utente sul brano e va portato sulla copia nuova
