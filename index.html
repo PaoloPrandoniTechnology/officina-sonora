@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Officina Sonora</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232851d8'/%3E%3Cpath d='M3 7v2M5.5 5v6M8 3v10M10.5 5.5v5M13 7v2' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  // tema e menu scelti si applicano prima del disegno, per non lampeggiare
+  try { const t = localStorage.getItem('tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; if (localStorage.getItem('menu') === 'stretto') document.documentElement.dataset.menu = 'stretto'; } catch (e) { /* memoria del browser non disponibile */ }
+</script>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="lettore.css">
+<link rel="stylesheet" href="score.css">
+<link rel="stylesheet" href="parole.css">
+</head>
+<body>
+<a class="salta" href="#principale">Vai al contenuto</a>
+
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-panoramica" viewBox="0 0 16 16"><path d="M2.5 7 8 2.5 13.5 7v6.5h-4V10h-3v3.5h-4z"/></symbol>
+  <symbol id="i-libreria" viewBox="0 0 16 16"><path d="M3 2.5v11M6 2.5v11M9 3l4 10.5"/></symbol>
+  <symbol id="i-voti" viewBox="0 0 16 16"><path d="M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.2 4.3 13.3l.8-4.1L2 6.3l4.2-.5z"/></symbol>
+  <symbol id="i-generi" viewBox="0 0 16 16"><path d="M2.5 2.5h4.5V7H2.5zM9 2.5h4.5V7H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></symbol>
+  <symbol id="i-controllo" viewBox="0 0 16 16"><path d="M4 2v6M4 11v3M12 2v3M12 8v6M8 2v1.5M8 6.5V14"/><circle cx="4" cy="9.5" r="1.5"/><circle cx="12" cy="6.5" r="1.5"/><circle cx="8" cy="5" r="1.5"/></symbol>
+  <symbol id="i-andamento" viewBox="0 0 16 16"><path d="M2 13.5h12M2.5 10.5l3.5-4 3 2.5 4.5-5.5"/></symbol>
+  <symbol id="i-qualita" viewBox="0 0 16 16"><path d="M8 1.8l5 2v4c0 3.2-2 5.300-5 6.400-3-1.100-5-3.200-5-6.400v-4z"/><path d="M5.8 8l1.6 1.6 3-3.2"/></symbol>
+  <symbol id="i-log" viewBox="0 0 16 16"><path d="M2.5 3.5 5 6 2.5 8.500M7 9.500h6.500M7 12.500h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8 13 8l-8.500 5.200z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prima" viewBox="0 0 16 16"><path d="M13 3.500v9L6 8zM3.500 3h1.700v10H3.500z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-dopo" viewBox="0 0 16 16"><path d="M3 3.500v9L10 8zM10.800 3h1.700v10h-1.700z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></symbol>
+  <symbol id="i-playlist" viewBox="0 0 16 16"><path d="M2.5 3.5h9M2.5 7h6M2.5 10.5h4M12.5 12V6.5l1.5 1.5"/><circle cx="11" cy="12" r="1.6"/></symbol>
+  <symbol id="i-casuale" viewBox="0 0 16 16"><path d="M2 4.5h2.5l6 7H14M2 11.5h2.5l1.6-1.9M8.9 6.4l1.6-1.9H14M12 2.5l2 2-2 2M12 9.5l2 2-2 2"/></symbol>
+  <symbol id="i-ripeti" viewBox="0 0 16 16"><path d="M3 8V6.5a2 2 0 0 1 2-2h8M11 2.5l2 2-2 2M13 8v1.5a2 2 0 0 1-2 2H3M5 13.5l-2-2 2-2"/></symbol>
+  <symbol id="i-cuore" viewBox="0 0 16 16"><path d="M8 13.5C4.5 11 2 8.8 2 6.1 2 4.4 3.3 3 5 3c1.2 0 2.3.7 3 1.8C8.7 3.7 9.8 3 11 3c1.7 0 3 1.4 3 3.1 0 2.7-2.5 4.9-6 7.4z"/></symbol>
+  <symbol id="i-altro" viewBox="0 0 16 16"><path d="M3 8h.01M8 8h.01M13 8h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-coda" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h6M2.5 12h6M11 8.5v5l3.5-2.5z"/></symbol>
+  <symbol id="i-orologio" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 16 16"><path d="M2.5 6h2.5L8.5 3v10L5 10H2.5zM11 5.8a3 3 0 0 1 0 4.4M12.7 4a5.5 5.5 0 0 1 0 8"/></symbol>
+  <symbol id="i-muto" viewBox="0 0 16 16"><path d="M2.5 6h2.5L8.5 3v10L5 10H2.5zM11 6l3.5 4M14.5 6 11 10"/></symbol>
+  <symbol id="i-grande" viewBox="0 0 16 16"><path d="M3.5 10 8 5.5l4.5 4.5"/></symbol>
+  <symbol id="i-piccolo" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6"/></symbol>
+  <symbol id="i-schermo" viewBox="0 0 16 16"><path d="M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3"/></symbol>
+  <symbol id="i-trascina" viewBox="0 0 16 16"><path d="M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-score" viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h5M2 10h4M2 13.5h12M11.5 11V5l2.5 1.5"/><circle cx="10" cy="11" r="1.6"/></symbol>
+  <symbol id="i-composizione" viewBox="0 0 16 16"><path d="M2.5 2.5h11v11h-11zM6 2.5v7M10 2.5v7M2.5 9.5h11M8 9.5v4"/></symbol>
+  <symbol id="i-ricerca" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></symbol>
+  <symbol id="i-testi" viewBox="0 0 16 16"><path d="M2.5 3h8M2.5 6.5h8M2.5 10h5M2.5 13.5h5M13.5 5.5v6.5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 2.5h11v11h-11zM6 2.5v11M11.5 6 9.5 8l2 2"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.500"/><path d="M8 2.500a5.500 5.500 0 0 1 0 11z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app">
+  <div class="lato">
+    <div class="marchio"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Officina Sonora</b></div>
+    <nav id="nav" aria-label="Pagine">
+      <p>Ascolto</p>
+      <button data-tab="panoramica" aria-current="page"><svg class="ic"><use href="#i-panoramica"/></svg>Panoramica</button>
+      <button data-tab="libreria"><svg class="ic"><use href="#i-libreria"/></svg>Libreria</button>
+      <button data-tab="playlist"><svg class="ic"><use href="#i-playlist"/></svg>Playlist</button>
+      <button data-tab="voti"><svg class="ic"><use href="#i-voti"/></svg>Voti<span class="conta" id="navVoti" hidden></span></button>
+      <p>Produzione</p>
+      <button data-tab="generi"><svg class="ic"><use href="#i-generi"/></svg>Generi</button>
+      <button data-tab="testi"><svg class="ic"><use href="#i-testi"/></svg>Testi</button>
+      <button data-tab="score"><svg class="ic"><use href="#i-score"/></svg>Score</button>
+      <button data-tab="composizione"><svg class="ic"><use href="#i-composizione"/></svg>Composizione</button>
+      <button data-tab="ricerca"><svg class="ic"><use href="#i-ricerca"/></svg>Ricerca</button>
+      <button data-tab="controllo"><svg class="ic"><use href="#i-controllo"/></svg>Controllo</button>
+      <p>Analisi</p>
+      <button data-tab="andamento"><svg class="ic"><use href="#i-andamento"/></svg>Andamento</button>
+      <button data-tab="qualita"><svg class="ic"><use href="#i-qualita"/></svg>Qualità e tempi</button>
+      <button data-tab="log"><svg class="ic"><use href="#i-log"/></svg>Log e sistema</button>
+    </nav>
+    <button type="button" id="bMenu" aria-controls="nav" aria-expanded="true"><svg class="ic"><use href="#i-menu"/></svg><span>Riduci il menu</span></button>
+    <div class="lato-piede">Demo pubblica: dati di esempio</div>
+  </div>
+
+  <main id="principale" tabindex="-1">
+    <div class="testata">
+      <div class="testata-titolo">
+        <h1 id="titolo">Panoramica</h1>
+        <p id="sotto">Caricamento dei dati…</p>
+      </div>
+      <div class="testata-azioni">
+        <details class="sistema" id="sistema">
+          <summary><i class="dot" id="sisDot"></i><span id="sisTesto">Controllo dei servizi…</span></summary>
+          <div class="tendina"><div id="servizi"></div><small id="cAgg"></small></div>
+        </details>
+        <div class="produzione">
+          <span><i class="dot" id="prodDot"></i><span id="prodTesto">Produzione</span></span>
+          <button class="btn small" id="bProd" disabled>Metti in pausa</button>
+        </div>
+        <button class="btn small ghost icona" id="bTema" aria-label="Cambia tema chiaro o scuro" data-tip="Tema chiaro o scuro"><svg class="ic"><use href="#i-tema"/></svg></button>
+      </div>
+    </div>
+    <div id="offline" role="alert" hidden>Il gateway non risponde: i dati mostrati non sono aggiornati. Riprovo ogni 5 secondi.</div>
+
+    <!-- PANORAMICA -->
+    <section class="tab on" id="t-panoramica">
+      <div class="grid">
+        <div class="card c12" id="linea" aria-live="polite"></div>
+        <div class="c12" id="avvisi" hidden></div>
+        <div class="c12 numeri" id="numeri">
+          <button data-vai="libreria"><b id="k-tot">—</b><span>brani in libreria</span></button>
+          <button data-vai="andamento"><b id="k-ore">—</b><span>ore di musica</span></button>
+          <button data-vai="voti"><b id="k-voti">—</b><span>brani votati</span></button>
+          <button data-vai="voti"><b id="k-media">—</b><span>voto medio su 5</span></button>
+        </div>
+        <div class="card c8">
+          <h2>Appena prodotti <button class="link" data-vai="libreria">Tutta la libreria</button></h2>
+          <div class="copertine" id="ultimiBrani" data-coda data-nome="Appena prodotti"></div>
+        </div>
+        <div class="card c4">
+          <h2>In coda</h2>
+          <div id="coda"></div>
+        </div>
+        <div class="card c8">
+          <h2>Brani al giorno <small id="tl-tot"></small></h2>
+          <div id="timeline"></div>
+        </div>
+        <div class="card c4">
+          <h2>Famiglie di genere</h2>
+          <div id="donut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRERIA -->
+    <section class="tab" id="t-libreria">
+      <div class="toolbar">
+        <input class="search" id="lQ" type="search" placeholder="Cerca per titolo, genere o tipo (tasto /)" aria-label="Cerca un brano">
+        <select class="field" id="lGen" aria-label="Filtra per genere"><option value="">Tutti i generi</option></select>
+        <select class="field" id="lRaccoltaF" aria-label="Filtra per raccolta"><option value="">Tutte le raccolte</option></select>
+        <select class="field" id="lModF" aria-label="Filtra per modello dei testi"><option value="">Tutti i modelli</option></select>
+        <select class="field" id="lVotoF" aria-label="Filtra per voto"><option value="">Tutti i voti</option><option value="no">Non votati</option><option value="si">Votati</option><option value="alti">4 e 5 stelle</option><option value="bassi">1 e 2 stelle</option><option value="cuore">Che ti piacciono</option></select>
+        <span class="conteggio" id="lConta"></span>
+      </div>
+      <div class="toolbar">
+        <button class="btn" data-suona="libreria"><svg class="ic"><use href="#i-play"/></svg>Riproduci</button>
+        <button class="btn ghost" data-suona="libreria" data-casuale="1"><svg class="ic"><use href="#i-casuale"/></svg>Casuale</button>
+        <button class="btn ghost" id="lSalva">Salva come playlist</button>
+        <span class="muted nota-barra">Per tutti i brani trovati con ricerca e filtri</span>
+      </div>
+      <div class="card piatta" data-coda="libreria" data-nome="Libreria"><div class="scroll"><table class="libreria" id="recenti"></table></div></div>
+      <div class="sotto-tabella"><button class="btn small ghost" id="lAltri">Mostra altri 50</button><span class="muted" id="lCar"></span></div>
+    </section>
+
+    <!-- PLAYLIST: indice e dettaglio, disegnati da lettore.js -->
+    <section class="tab" id="t-playlist"><div id="plPagina"></div></section>
+
+    <!-- VOTI -->
+    <section class="tab" id="t-voti">
+      <div class="grid">
+        <div class="card c8">
+          <h2><span id="vCodaTit">Da votare (0)</span> <small><kbd>1</kbd>–<kbd>5</kbd> vota · <kbd>Spazio</kbd> ascolta · <kbd>S</kbd> salta</small></h2>
+          <div class="toolbar"><select class="field" id="vFiltro" aria-label="Filtra per genere"><option value="">Tutti i generi</option></select></div>
+          <div class="in-voto"><div id="vCop"></div><div class="in-voto-testo" id="vBrano"><div class="empty">Caricamento…</div></div></div>
+          <audio id="vAudio" controls preload="none"></audio>
+          <div class="ascolto">
+            <div class="stelle-voto" id="vStelle" role="group" aria-label="Voto">
+              <button data-v="1" aria-label="Voto 1 su 5" aria-pressed="false">★<small>1</small></button>
+              <button data-v="2" aria-label="Voto 2 su 5" aria-pressed="false">★<small>2</small></button>
+              <button data-v="3" aria-label="Voto 3 su 5" aria-pressed="false">★<small>3</small></button>
+              <button data-v="4" aria-label="Voto 4 su 5" aria-pressed="false">★<small>4</small></button>
+              <button data-v="5" aria-label="Voto 5 su 5" aria-pressed="false">★<small>5</small></button>
+            </div>
+            <input class="field" id="vNotaTxt" maxlength="300" placeholder="Nota facoltativa, per esempio: troppo lento" aria-label="Nota sul brano">
+            <button class="btn ghost" id="vSalta">Salta</button>
+          </div>
+        </div>
+        <div class="card c4">
+          <h2>Votati di recente <small>clic per correggere</small></h2>
+          <div id="vVotati"></div>
+        </div>
+        <div class="card c4">
+          <h2>Quante stelle hai dato</h2>
+          <div id="vDonut"></div>
+        </div>
+        <div class="card c8">
+          <h2>Voto medio per genere <small id="vNota"></small></h2>
+          <div id="vCat"></div>
+        </div>
+        <div class="card c6"><h2>Brani più apprezzati</h2><div id="vMiglio" data-coda data-nome="Brani più apprezzati"></div></div>
+        <div class="card c6"><h2>Brani da rivedere</h2><div id="vPeggio" data-coda data-nome="Brani da rivedere"></div></div>
+      </div>
+    </section>
+
+    <!-- GENERI -->
+    <!-- TESTI -->
+    <section class="tab" id="t-testi"><div id="paPagina"></div></section>
+    <section class="tab" id="t-ricerca"><div id="riPagina"></div></section>
+
+    <section class="tab" id="t-generi">
+      <div class="sub-nav" id="gsub" role="group" aria-label="Vista dei generi">
+        <button data-g-vista="schede" aria-pressed="true">Schede</button>
+        <button data-g-vista="pesi" aria-pressed="false">Attivazione e frequenza</button>
+      </div>
+      <div id="g-schede">
+        <div class="toolbar">
+          <input class="search" id="q" type="search" placeholder="Cerca un genere, uno strumento, uno stile…" aria-label="Cerca genere">
+          <select class="field" id="gFam" aria-label="Famiglia"><option value="tutte">Tutte le famiglie</option></select>
+          <select class="field" id="gOrd" aria-label="Ordina"><option value="">Ordine del catalogo</option><option value="genere">Per nome</option><option value="brani">Con più brani</option><option value="voto">Voto migliore</option><option value="raccolta">Per raccolta</option><option value="bpm">Per velocità</option></select>
+          <div class="segmenti" id="gForma" role="group" aria-label="Come mostrare i generi"><button type="button" class="fchip" data-forma="riquadri" aria-pressed="true">Riquadri</button><button type="button" class="fchip" data-forma="elenco" aria-pressed="false">Elenco</button></div>
+          <span class="conteggio" id="gConta"></span>
+          <button type="button" class="btn" id="gNuovo">+ Nuovo genere</button>
+        </div>
+        <div class="gcards" id="gcards"></div>
+      </div>
+      <div id="c-generi" hidden></div>
+    </section>
+
+    <!-- SCORE: disegnato da score-pagina.js -->
+    <section class="tab" id="t-score">
+      <div class="sub-nav" id="scSub" role="group" aria-label="Sezioni degli score">
+        <button data-vista="archivio" aria-pressed="true">Archivio</button>
+        <button data-vista="editor" aria-pressed="false">Editor</button>
+        <button data-vista="produzione" aria-pressed="false">Da produrre</button>
+        <button data-vista="regole" aria-pressed="false">Come nascono</button>
+      </div>
+      <div id="scPagina"></div>
+    </section>
+
+    <!-- COMPOSIZIONE: disegnata da composizione-pagina.js -->
+    <section class="tab" id="t-composizione">
+      <div class="sub-nav" id="cmSub" role="group" aria-label="Materiale musicale">
+        <button data-scheda="armonia" aria-pressed="true">Accordi</button>
+        <button data-scheda="motivo" aria-pressed="false">Motivi</button>
+        <button data-scheda="cadenza" aria-pressed="false">Chiusure</button>
+        <button data-scheda="assolo" aria-pressed="false">Assoli</button>
+        <button data-scheda="riff" aria-pressed="false">Riff</button>
+        <button data-scheda="richiamo" aria-pressed="false">Richiami</button>
+        <button data-scheda="forma" aria-pressed="false">Forme</button>
+      </div>
+      <div id="cmPagina"></div>
+    </section>
+
+    <!-- ANDAMENTO -->
+    <section class="tab" id="t-andamento">
+      <div class="toolbar an-filtri">
+        <label>Periodo<select class="field" id="aPeriodo"><option value="1">Ultime 24 ore</option><option value="2">Ultime 48 ore</option><option value="7" selected>Ultimi 7 giorni</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="">Tutto</option></select></label>
+        <label>Passo<select class="field" id="aPasso"><option value="">Automatico</option><option value="ora">Per ora</option><option value="giorno">Per giorno</option></select></label>
+        <label>Raccolta<select class="field" id="aRaccolta"><option value="">Tutti</option></select></label>
+        <label>Famiglia<select class="field" id="aFamiglia"><option value="">Tutte</option></select></label>
+        <label>Genere<select class="field" id="aGenere"><option value="">Tutti i generi</option></select></label>
+        <label>Tipo<select class="field" id="aTipo"><option value="">Tutti</option></select></label>
+        <label>Struttura<select class="field" id="aStruttura"><option value="">Tutte</option></select></label>
+        <label>Modello dei testi<select class="field" id="aModello"><option value="">Tutti</option></select></label>
+        <label class="riga"><input type="checkbox" id="aModifiche" checked> Segna le modifiche nei grafici</label>
+        <button type="button" class="btn ghost small" id="aAzzera">Azzera filtri</button>
+      </div>
+      <p id="aNota" role="status"></p>
+      <div class="grid">
+        <div class="card c12">
+          <h2>Il sistema sta migliorando? <small>ultimi 7 giorni contro i 7 precedenti, con i filtri scelti</small></h2>
+          <div class="esiti" id="aEsito"><div class="empty">Caricamento…</div></div>
+        </div>
+        <div class="card c12"><h2>Indici del periodo <small id="aConfronto"></small></h2><div class="an-kpi" id="aKpi"></div></div>
+        <div class="card c12"><h2>Modelli a confronto <small>chi ha scritto titolo, descrizione, bpm e durata · clic sul nome per filtrare</small></h2><p class="muted" id="aModEsito"></p><div class="scroll" id="aModelli"></div></div>
+        <div class="card c12"><h2>Affidabilità dei servizi di testo <small>tutte le richieste dal 28/11/2026, senza filtri</small></h2><div class="scroll" id="aServizi"></div></div>
+        <div class="card c12"><h2>Brani generati <small>accettati e scartati</small></h2><div id="aProduzione"></div></div>
+        <div class="card c6"><h2>Voto medio <small>punti vuoti: meno di 5 voti</small></h2><div id="aVoto"></div></div>
+        <div class="card c6"><h2>Brani scartati (%)</h2><div id="aScarti"></div></div>
+        <div class="card c6"><h2>Secondi di render per secondo di musica <small>più basso è meglio</small></h2><div id="aResa"></div></div>
+        <div class="card c6"><h2>Render medio per brano (s)</h2><div id="aRender"></div></div>
+        <div class="card c6"><h2>Brani rigenerati (%) <small>almeno un secondo tentativo</small></h2><div id="aRigenerati"></div></div>
+        <div class="card c6"><h2>Durata ottenuta sulla richiesta (%)</h2><div id="aDurata"></div></div>
+        <div class="card c6"><h2>Ore di musica buona</h2><div id="aOre"></div></div>
+        <div class="card c6"><h2>Errori <small>tutti i generi</small></h2><div id="aErrori"></div></div>
+        <div class="card c6"><h2>Distribuzione dei voti</h2><div id="aDistribuzione"></div></div>
+        <div class="card c6"><h2>Motivi di scarto</h2><div id="aMotivi"></div></div>
+        <div class="card c12"><h2>Errori più frequenti <small>tutti i generi</small></h2><div id="aErroriTop"></div></div>
+        <div class="card c12"><h2>Dettaglio per genere <small>clic sul nome per filtrare, sulla colonna per ordinare</small></h2><div class="scroll" id="aGeneri"></div></div>
+        <div class="card c6"><details><summary id="aModTitolo">Modifiche nel periodo</summary><div class="scroll" id="aModElenco"></div></details></div>
+        <div class="card c6"><details><summary>Dati dei grafici in tabella</summary><div class="scroll" id="aTabella"></div></details></div>
+      </div>
+    </section>
+
+    <!-- QUALITA E TEMPI -->
+    <section class="tab" id="t-qualita">
+      <div class="grid">
+        <div class="card c4"><h2>Brani scartati dal controllo</h2><div id="qRing"></div></div>
+        <div class="card c8"><h2>Motivi di scarto</h2><div id="qMotivi"></div></div>
+        <div class="card c6"><h2>Generi con più scarti</h2><div id="qCat"></div></div>
+        <div class="card c6"><h2>Errori nelle ultime 24 ore <small id="eTot"></small></h2><div id="eTop"></div></div>
+        <div class="card c8"><h2>Tempo di creazione contro durata richiesta <small>ultimi 40 brani</small></h2><div id="rChart"></div></div>
+        <div class="card c4"><h2>Tempi di render</h2><div id="rStats"></div></div>
+        <div class="card c6"><h2>Velocità dei brani <small>battiti al minuto, fasce da 10</small></h2><div id="bpmChart"></div></div>
+        <div class="card c6"><h2>Tipi di brano</h2><div id="tipi"></div></div>
+      </div>
+    </section>
+
+    <!-- CONTROLLO: ogni modifica viene validata dal gateway e registrata nello storico -->
+    <section class="tab" id="t-controllo">
+      <div class="sub-nav" id="csub" role="group" aria-label="Sezioni di controllo">
+        <button data-s="produzione" aria-pressed="true">Produzione</button>
+        <button data-s="guida" aria-pressed="false">Linee guida</button>
+        <button data-s="note" aria-pressed="false">Note per genere</button>
+        <button data-s="parametri" aria-pressed="false">Parametri</button>
+        <button data-s="messaggi" aria-pressed="false">Messaggi</button>
+        <button data-s="chiavi" aria-pressed="false">Chiavi</button>
+        <button data-s="storico" aria-pressed="false">Storico</button>
+      </div>
+      <div id="c-produzione" class="cpane"></div>
+      <div id="c-parametri" class="cpane" hidden></div>
+      <div id="c-guida" class="cpane" hidden></div>
+      <div id="c-note" class="cpane" hidden></div>
+      <div id="c-messaggi" class="cpane" hidden></div>
+      <div id="c-chiavi" class="cpane" hidden></div>
+      <div id="c-storico" class="cpane" hidden></div>
+    </section>
+
+    <!-- LOG -->
+    <section class="tab" id="t-log">
+      <div class="grid">
+        <div class="card c4"><h2>Servizi</h2><div id="servizi2"></div></div>
+        <div class="card c4"><h2>Sorveglianza</h2><div id="sorv"></div></div>
+        <div class="card c4"><h2>Ultime esecuzioni n8n</h2><div id="esec"></div></div>
+        <div class="card c12">
+          <h2>Log di produzione <small>ultime 200 righe, ora di questo PC</small></h2>
+          <div class="toolbar">
+            <div id="logTipi" class="segmenti" role="group" aria-label="Tipo di riga">
+              <button class="fchip" data-l="tutto" aria-pressed="true">Tutto</button><button class="fchip" data-l="e" aria-pressed="false">Errori</button><button class="fchip" data-l="w" aria-pressed="false">Avvisi</button><button class="fchip" data-l="o" aria-pressed="false">Riusciti</button></div>
+            <input class="search" id="logQ" type="search" placeholder="Cerca nel log, per esempio il titolo di un brano" aria-label="Cerca nel log">
+            <span class="conteggio" id="logConta"></span>
+            <button class="btn small ghost" id="logCopia">Copia</button>
+          </div>
+          <div class="log" id="logBox" tabindex="0" aria-label="Log di produzione"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="player" hidden role="region" aria-label="Lettore">
+  <div class="p-sinistra">
+    <button type="button" class="p-brano" id="pInfo" data-tip="Apre la scheda del brano"><span id="pCop"></span><span class="p-testi"><b id="pTit"></b><small id="pSub"></small></span></button>
+    <button type="button" id="pCuore" aria-label="Mi piace" data-tip="Mi piace" class="cuore" aria-pressed="false"><svg class="ic"><use href="#i-cuore"/></svg></button>
+    <button type="button" id="pAltro" aria-label="Altre azioni sul brano" data-tip="Altre azioni sul brano"><svg class="ic"><use href="#i-altro"/></svg></button>
+  </div>
+  <div class="p-centro">
+    <div class="p-tasti">
+      <button type="button" id="pCasuale" aria-label="Ordine casuale" data-tip="Ordine casuale" class="modo" aria-pressed="false"><svg class="ic"><use href="#i-casuale"/></svg></button>
+      <button type="button" id="pPrima" aria-label="Brano precedente" data-tip="Brano precedente"><svg class="ic"><use href="#i-prima"/></svg></button>
+      <button type="button" id="pPlay" class="grande" aria-label="Ascolta"><svg class="ic"><use href="#i-play"/></svg></button>
+      <button type="button" id="pDopo" aria-label="Brano successivo" data-tip="Brano successivo"><svg class="ic"><use href="#i-dopo"/></svg></button>
+      <button type="button" id="pRipeti" class="modo" aria-label="Ripeti" data-tip="Ripeti" aria-pressed="false"><svg class="ic"><use href="#i-ripeti"/></svg><small aria-hidden="true">1</small></button>
+    </div>
+    <div class="p-tempo"><span id="pOra">0:00</span><input type="range" id="pBarra" min="0" max="1000" value="0" aria-label="Posizione nel brano"><button type="button" id="pFine" data-tip="Clic: durata o tempo che resta">0:00</button></div>
+  </div>
+  <div class="p-destra">
+    <div class="stelle-mini" id="pStelle" role="group" aria-label="Voto del brano in ascolto"></div>
+    <button type="button" id="pOpzioni" aria-label="Timer di spegnimento, dissolvenza e scorciatoie" data-tip="Timer, dissolvenza e scorciatoie"><svg class="ic"><use href="#i-orologio"/></svg><small id="pResta"></small></button>
+    <button type="button" id="pCodaTasto" aria-label="Coda di ascolto" data-tip="Coda di ascolto" class="modo" aria-pressed="false" aria-controls="pCoda"><svg class="ic"><use href="#i-coda"/></svg></button>
+    <span class="p-volume"><button type="button" id="pMuto" aria-label="Silenzia" data-tip="Silenzia" aria-pressed="false"><svg class="ic"><use href="#i-volume"/></svg></button><input type="range" id="pVol" min="0" max="100" value="100" aria-label="Volume"></span>
+    <button type="button" id="pGrande" aria-label="Ingrandisci il lettore" data-tip="Ingrandisci il lettore" aria-pressed="false"><svg class="ic"><use href="#i-grande"/></svg></button>
+    <button type="button" id="pSchermo" aria-label="Schermo intero" data-tip="Schermo intero"><svg class="ic"><use href="#i-schermo"/></svg></button>
+    <button type="button" id="pChiudi" aria-label="Chiudi il lettore" data-tip="Chiudi il lettore"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <aside id="pCoda" hidden aria-label="Coda di ascolto"></aside>
+  <audio id="pAudio" preload="none"></audio>
+  <audio id="pAudio2" preload="none"></audio>
+</div>
+
+<dialog id="finestra" aria-labelledby="fTitolo"></dialog>
+<dialog id="scheda" aria-labelledby="sTitolo"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-bg" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTit">
+  <div class="modal"><h3 id="mTit"></h3><p id="mTesto"></p>
+    <div class="acts"><button class="btn ghost" id="mNo">Annulla</button><button class="btn danger" id="mSi">Conferma</button></div></div>
+</div>
+<script>window.DEMO_SCRIPT = ["coda.js","lettore.js","abc.js","score-vista.js","score-pagina.js","composizione-editor.js","composizione-lettore.js","composizione-banco.js","composizione-pagina.js","parole-modello.js","parole-pagina.js","generi-editor.js","ricerca-pagina.js","dashboard.js"];</script>
+<script src="demo-server.js"></script>
+<script src="demo-boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+/* Pagina Score: archivio, editor a piano roll, brani da produrre, impostazioni. Colori da dashboard.css. */
+.sc-testa #scNome { flex: 1 1 220px; }
+.sc-testa label.btn { cursor: pointer; }
+.sc-note { margin: -4px 0 10px; font-size: 12.5px; min-height: 18px; }
+.sc-note #scStato.da-salvare { color: var(--warn); }
+.sc-campo .field.num { height: 28px; width: 76px; }
+.sc-carta { margin-bottom: 14px; }
+.sc-campo { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.sc-zoom { margin-left: auto; }
+.sc-zoom input { width: 100px; }
+.sc-piano { display: flex; border: 1px solid var(--line-2); border-radius: 4px; background: var(--panel-2); max-height: min(60vh, 620px); overflow-y: auto; min-height: 120px; }
+#scTasti { flex: none; width: 30px; border-right: 1px solid var(--line); }
+#scTasti svg, #scRoll svg { display: block; }
+#scRoll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; height: max-content; min-height: 100%; user-select: none; }
+#scRoll.vecchio { opacity: .45; }
+#scRoll .empty { padding: 40px 16px; }
+.r-nero { fill: var(--ink); opacity: .045; }
+.r-sezione { fill: var(--accent-soft); }
+.r-sezione.pari { fill: var(--line); }
+.r-nome { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.r-accordo { fill: var(--muted); font: 600 11px var(--testo); pointer-events: none; }
+.r-battuta { stroke: var(--line-2); }
+.r-quarto { stroke: var(--line); }
+.r-nota { fill: var(--s1); cursor: pointer; }
+.r-nota.vocal { fill: var(--s2); }
+.r-nota:hover { filter: brightness(1.25); }
+.r-nota.scelta { stroke: var(--ink); stroke-width: 2; }
+.r-pausa { fill: var(--accent); opacity: .14; pointer-events: none; }
+.r-testa { stroke: var(--danger); stroke-width: 1.5; pointer-events: none; }
+.sc-nota { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 40px; padding-top: 10px; font-size: 13px; }
+.legenda i.r-lg { width: 12px; height: 8px; border-radius: 2px; background: var(--s1); }
+.legenda i.r-lg.vocal { background: var(--s2); }
+.sc-sezioni td { padding: 4px 8px; }
+.sc-sezioni td:first-child { width: 30px; color: var(--faint); }
+.sc-sezioni .field { height: 28px; }
+.sc-sezioni .tasto-riga:disabled { opacity: .25; cursor: default; }
+.sc-errori { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.sc-testo { width: 100%; margin-top: 10px; font: 12px/1.6 var(--mono); white-space: pre; resize: vertical; }
+#menuAccordo form { display: grid; gap: 6px; padding: 6px 8px; }
+#menuAccordo label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+#menuAccordo button { width: auto; justify-self: start; background: var(--accent); color: var(--accent-ink); text-align: center; }
+.sc-riepilogo { margin-bottom: 14px; padding: 4px 6px; }
+.sc-sotto { margin-top: 14px; }
+.sc-sotto .srv > div:first-child { display: block; }
+.sc-tasti { display: flex; align-items: center; gap: 6px; flex: none; }
+.sc-brano { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.sc-brano > div { min-width: 0; }
+.sc-brano b, .sc-brano small { display: block; }
+.sc-brano small { font-size: 12px; }
+.sc-flusso { margin-bottom: 14px; }
+.sc-flusso ol { margin: 0; padding-left: 20px; font-size: 13px; color: var(--muted); }
+.sc-flusso li { margin: 3px 0; }
+.sc-flusso b { color: var(--ink); }
+#t-score .prow .ctl .field { width: 100%; max-width: 340px; }
+.sc-salva { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 12px 0; background: var(--bg); }
+body.suona .sc-salva { bottom: 86px; }
+@media (max-width: 880px) { .sc-zoom { margin-left: 0; } }
+
+/* Pagina Composizione: schede del materiale musicale */
+.cm-aiuto { margin-bottom: 14px; }
+.cm-aiuto p { margin: 0 0 6px; font-size: 13px; max-width: 90ch; }
+.cm-elenco { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.cm-voce { display: flex; flex-direction: column; gap: 8px; }
+.cm-voce.spenta pre, .cm-voce.spenta h3 { opacity: .55; }
+.cm-voce h3 { margin: 0; font-size: 13.5px; }
+.cm-voce p { margin: 0; font-size: 12.5px; }
+.cm-tasti { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-riga > span { flex: 0 0 82px; font-size: 12px; color: var(--muted); }
+.cm-tasto { min-width: 34px; height: 28px; padding: 0 8px; font-size: 12.5px; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 4px; }
+.cm-tasto:disabled { opacity: .35; cursor: not-allowed; }
+.cm-tasto[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.cm-generi, .cm-spiega { margin: 0 0 8px; font-size: 12.5px; }
+.cm-pannello { margin-top: 12px; padding: 10px 12px 4px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; }
+.cm-pannello .cm-scelta { margin: 0 0 10px; font-size: 13px; }
+.cm-controlli { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
+.cm-controlli .ok { color: var(--muted); }
+.cm-controlli .no { color: var(--danger); font-weight: 600; }
+.cm-controlli .nota { color: var(--warn); }
+/* timeline */
+.tl { display: grid; grid-template-columns: repeat(var(--colonne, 4), minmax(0, 1fr)); gap: 8px 6px; }
+.tl-forma { display: block; }
+.tl-battuta { min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 3px; border-radius: 5px; border: 1px solid var(--line); }
+.tl-battuta > small { font-size: 10.5px; line-height: 1; color: var(--faint); }
+.tl-battuta { position: relative; }
+.tl-corsia { display: flex; gap: 2px; min-width: 0; }
+.tl-blocco { min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; min-height: 40px; padding: 3px 0; overflow: hidden; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: 4px; font-size: 12px; }
+button.tl-blocco:hover { border-color: var(--accent); }
+.tl-blocco b { font: 600 12px var(--mono); white-space: nowrap; }
+.tl-blocco span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.tl-blocco.pausa { background: transparent; border-style: dashed; }
+.tl-ritmo .figura:not(.pausa) { background: var(--accent-soft); }
+.tl-note { height: 92px; align-items: stretch; }
+.tl-note .figura { justify-content: flex-end; background: linear-gradient(to top, var(--accent-soft) var(--alto, 0%), transparent var(--alto, 0%)); }
+.tl-blocco[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -2px; background-color: var(--accent-soft); }
+.tl-forma .tl-corsia { flex-wrap: wrap; }
+.tl-forma .tl-blocco { flex-basis: 96px !important; min-height: 52px; }
+.tl-forma .tl-blocco b { font-family: var(--testo); }
+.tl-forma .tl-blocco span { white-space: normal; text-align: center; }
+.tl-forma .extra { border-style: dashed; }
+.tl-forma .ruolo-rit { background: var(--accent-soft); }
+.tl.mini { gap: 4px; }
+.tl.mini .tl-battuta { padding: 2px; }
+.tl.mini .tl-blocco { min-height: 26px; padding: 1px 0; }
+.tl.mini .tl-note { height: 52px; }
+.tl.mini .tl-ritmo .tl-blocco { min-height: 18px; font-size: 10px; }
+.tl.mini .tl-ritmo b, .tl.mini .tl-note b { font-size: 9.5px; }
+.tl.mini .tl-accordi b { font-size: 11px; }
+.tl-forma.mini .tl-blocco { flex-basis: 76px !important; min-height: 34px; }
+.tl-forma.mini b { font: 600 10.5px var(--testo); }
+.tl-testa { display: none; }
+/* riproduzione: nastro che scorre, tastiera, poche cose */
+.cm-voce.in-ascolto { grid-column: 1 / -1; }
+.cm-voce.in-ascolto > .tl, .cm-voce.in-ascolto > .cm-tasti, .cm-voce.in-ascolto > p { display: none; }
+.cm-qui:empty { display: none; }
+.cm-riga > span.aiuto { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.lt { margin: 6px 0 10px; padding: 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); }
+.lt-ora { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
+.lt-ora strong { min-width: 3.4em; font-size: 40px; line-height: 1; color: var(--danger); }
+.lt-ora strong.muta { color: var(--faint); font-size: 24px; }
+.lt-ora span { font-size: 17px; font-weight: 600; }
+.lt-ora small { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.lt-info { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line-2); background: none; color: var(--muted); font: 600 12px var(--testo); cursor: help; }
+.lt-scena { position: relative; height: 230px; overflow: hidden; border-radius: 8px; background: var(--panel-2); }
+.lt-nastro { position: absolute; inset: 0 auto 0 0; will-change: transform; }
+.lt-scena::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 30%; background: var(--panel); opacity: .45; z-index: 2; pointer-events: none; }
+.lt-testa { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--danger); z-index: 4; pointer-events: none; }
+.lt-battuta { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-2); }
+.lt-battuta small { position: absolute; left: 5px; bottom: 3px; font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+.lt-accordi { position: absolute; left: 0; top: 8px; height: 46px; }
+.lt-accordo { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); white-space: nowrap; }
+.lt-accordo b { font-size: 16px; line-height: 1.1; }
+.lt-accordo span { font-size: 10.5px; color: var(--muted); }
+.lt-accordo.ora { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lt-accordo.ora span { color: var(--accent-ink); }
+.lt-note { position: absolute; left: 0; top: 70px; bottom: 36px; }
+.lt-nota { position: absolute; min-width: 22px; height: 22px; margin-bottom: -11px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: var(--s1); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 0 0 2px var(--panel-2); }
+.lt-nota.ora { background: var(--danger); z-index: 1; transform: scaleY(1.35); }
+.lt-tastiera { position: relative; height: 92px; margin-top: 10px; user-select: none; }
+.lt-tastiera i { position: absolute; top: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font: normal 10px var(--testo); box-sizing: border-box; }
+.lt-bianco { height: 100%; background: #fbfbf8; color: #8a8a85; border: 1px solid #b9b9b3; border-radius: 0 0 4px 4px; }
+.lt-nero { height: 58%; z-index: 1; background: #26262a; color: #fff; border-radius: 0 0 3px 3px; }
+.lt-tastiera span { visibility: hidden; font-weight: 700; }
+.lt-tastiera i.suona-accordo { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lt-tastiera i.suona-melodia { background: var(--danger); border-color: var(--danger); color: #fff; }
+.lt-tastiera i.suona-accordo span, .lt-tastiera i.suona-melodia span { visibility: visible; }
+.lt-barra { position: relative; height: 8px; margin-top: 12px; border-radius: 4px; background: var(--line); cursor: pointer; }
+.lt-barra i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); pointer-events: none; }
+.lt-barra::after { content: ''; position: absolute; inset: -7px 0; }
+.lt-tasti { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.lt-sincro { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.lt-sincro button { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line-2); border-radius: 4px; background: var(--panel); color: var(--ink); }
+.lt-sincro b { min-width: 4.6em; text-align: center; font: 12px var(--mono); }
+@media (max-width: 640px) { .lt { padding: 10px; } .lt-ora strong { font-size: 30px; } .lt-ora small { margin-left: 0; flex-basis: 100%; order: 3; } .lt-scena { height: 190px; } .lt-tastiera { height: 64px; } .lt-tastiera span { font-size: 8px; } .lt-sincro { margin-left: 0; } }
+@media (max-width: 640px) { .tl { grid-template-columns: repeat(min(var(--colonne, 4), 2), minmax(0, 1fr)); } .cm-riga > span { flex-basis: 100%; } .cm-storia { margin-left: 0; } }
+/* ---------- banco di lavoro: righello, accordi, griglia delle note, riproduzione ---------- */
+.cm-form, .cm-elenco > * { min-width: 0; }
+.cm-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 6px; }
+#finestra:has(.bn) { width: 98vw; max-width: 98vw; height: 96vh; max-height: 96vh; padding: 12px 14px; }
+.bn { display: flex; flex-direction: column; gap: 8px; min-height: 100%; }
+header.bn-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+header.bn-testa h2 { margin: 0; font-size: 17px; }
+header.bn-testa > span { margin-right: auto; }
+.bn-nome { flex: 1 1 220px; max-width: 420px; margin-right: auto; }
+.bn-dove { border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-size: 12.5px; }
+.bn-dove summary { cursor: pointer; color: var(--muted); }
+.bn-dove[open] summary { margin-bottom: 8px; }
+.bn-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 8px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; }
+.bn-play { min-width: 96px; }
+.bn-barra [aria-pressed="true"].btn { background: var(--accent-soft); border-color: var(--accent); }
+#bnPosizione { min-width: 11.5em; font: 600 13px var(--mono); }
+.bn-gruppo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.bn-destra { margin-left: auto; }
+.bn-etich { font-size: 12px; color: var(--muted); margin: 0 2px 0 8px; }
+.bn-guida { margin: 0; font-size: 12.5px; color: var(--muted); }
+.bn-campo { position: relative; flex: 1 0 auto; overflow: auto; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel-2); overscroll-behavior: contain; }
+.bn-richiamo { height: 40vh; min-height: 300px; flex-grow: 0; }
+.bn-motivo, .bn-cadenza, .bn-assolo, .bn-armonia, .bn-forma { flex-grow: 0; }
+.bn-foglio { display: flex; width: max-content; min-width: 100%; user-select: none; -webkit-user-select: none; }
+.bn-etichette { flex: none; position: sticky; left: 0; z-index: 6; background: var(--panel); border-right: 1px solid var(--line-2); }
+.bn-angolo { position: sticky; top: 0; z-index: 7; height: 28px; background: var(--panel); border-bottom: 1px solid var(--line-2); }
+.bn-richiamo .bn-nome-corsia { position: sticky; top: 28px; z-index: 7; background: var(--panel); }
+.bn-nome-corsia { display: flex; align-items: center; padding-left: 8px; height: 56px; font-size: 11.5px; color: var(--muted); border-bottom: 1px solid var(--line-2); }
+.bn-etichetta { display: flex; align-items: center; padding-left: 8px; font-size: 11.5px; border-bottom: 1px solid var(--line); box-sizing: border-box; white-space: nowrap; }
+.bn-etichetta.nera { background: #3a3a40; color: #fff; }
+.bn-etichetta.suona { background: var(--danger); color: #fff; font-weight: 700; }
+.bn-corpo { position: relative; flex: none; }
+.bn-righello { position: sticky; top: 0; z-index: 5; height: 28px; cursor: pointer; touch-action: none; border-bottom: 1px solid var(--line-2); background: var(--panel) repeating-linear-gradient(to right, var(--line-2) 0 1px, transparent 1px var(--battito)) 0 100% / 100% 7px no-repeat; }
+.bn-righello span { position: absolute; top: 3px; bottom: 0; padding-left: 5px; border-left: 2px solid var(--faint); font: 600 11px var(--mono); color: var(--muted); pointer-events: none; overflow: hidden; }
+.bn-accordi { position: relative; height: 56px; border-bottom: 1px solid var(--line-2); background: var(--panel-2); }
+.bn-richiamo .bn-accordi { position: sticky; top: 28px; z-index: 4; }
+.bn-armonia .bn-accordi { height: 150px; }
+.bn-accordo { position: absolute; top: 3px; bottom: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 2px; overflow: hidden; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 7px; white-space: nowrap; }
+.bn-accordo:hover { border-color: var(--accent); }
+.bn-accordo b { font-size: 14px; }
+.bn-accordo span { font: 11px var(--mono); color: var(--muted); }
+.bn-accordo small { font-size: 11px; color: var(--muted); }
+.bn-accordo[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-soft); }
+.bn-griglia { position: relative; cursor: crosshair; touch-action: pan-x pan-y; }
+.bn-riga { position: absolute; left: 0; right: 0; border-bottom: 1px solid var(--line); box-sizing: border-box; pointer-events: none; }
+.bn-riga.nera { background: var(--line); }
+.bn-riga.do { border-bottom-color: var(--faint); }
+.bn-linee { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to right, var(--faint) 0 2px, transparent 2px var(--battuta)), repeating-linear-gradient(to right, var(--line-2) 0 1px, transparent 1px var(--battito)), repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px var(--passo)); }
+.bn-nota { position: absolute; z-index: 2; box-sizing: border-box; display: flex; align-items: center; padding: 0 4px; overflow: hidden; background: var(--s1); color: #fff; border: 1px solid var(--panel); border-radius: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: grab; touch-action: none; }
+.bn-nota:active { cursor: grabbing; }
+.bn-nota span { pointer-events: none; }
+.bn-nota i, .bn-sezione i { position: absolute; top: 0; bottom: 0; right: 0; width: min(10px, 40%); cursor: ew-resize; touch-action: none; background: rgba(255, 255, 255, .35); }
+.bn-nota[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: -1px; z-index: 3; }
+.bn-nota.suona { background: var(--danger); }
+.bn-accordo.suona { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.bn-accordo.suona span, .bn-accordo.suona small { color: var(--accent-ink); }
+.bn-sezioni { position: relative; height: 120px; }
+.bn-sezione { position: absolute; top: 8px; bottom: 8px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 10px 0 4px; overflow: hidden; background: var(--panel); border: 1px solid var(--line-2); border-radius: 7px; font-size: 12.5px; white-space: nowrap; cursor: grab; touch-action: none; }
+.bn-sezione span { font-size: 11px; color: var(--muted); }
+.bn-sezione i { background: var(--line-2); }
+.bn-sezione.extra { border-style: dashed; }
+.bn-sezione.ruolo-rit { background: var(--accent-soft); }
+.bn-sezione[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bn-sezione.suona { background: var(--accent); color: var(--accent-ink); }
+.bn-sezione.suona span { color: var(--accent-ink); }
+.bn-corpo > .bn-testa { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--danger); z-index: 8; pointer-events: none; display: block; }
+.bn-corpo > .bn-testa::before { content: ''; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: var(--danger); }
+.bn-piano { flex: none; height: 54px; margin-top: 0; }
+.bn-piano span { font-size: 9px; }
+.bn .cm-pannello { margin-top: 0; }
+.bn footer .cm-controlli { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.bn footer .err { margin: 4px 0 0; }
+.bn-piano[hidden] { display: none; }
+@media (max-width: 640px) { #finestra:has(.bn) { padding: 8px; } .bn-destra { margin-left: 0; } .bn-piano { height: 40px; } .bn-richiamo { height: 44vh; min-height: 240px; } }
+
+
+/* pentagramma */
+.sc-campo.sub-nav { margin: 0; gap: 12px; border-bottom: 0; }
+.sc-pent { border: 1px solid var(--line-2); border-radius: 4px; background: var(--panel-2); max-height: min(60vh, 620px); overflow: auto; padding: 4px 8px; user-select: none; }
+.sc-pent.vecchio { opacity: .45; }
+.sc-pent .empty { padding: 40px 16px; }
+.pentagramma { display: block; fill: var(--ink); }
+.p-rigo, .p-stanghetta { stroke: var(--faint); stroke-width: 1; }
+.p-chiave { font: 34px "Segoe UI Symbol", "Noto Music", serif; }
+.p-segno { font: 15px "Segoe UI Symbol", serif; }
+.p-metro { font: 700 17px Georgia, serif; text-anchor: middle; }
+.p-accordo { font-size: 12px; font-weight: 600; fill: var(--accent-text); }
+.p-sezione { font-size: 12px; font-weight: 700; }
+.p-voce { font-size: 10px; fill: var(--faint); }
+.p-pausa { font: 24px "Segoe UI Symbol", "Noto Music", serif; }
+.p-nota { cursor: pointer; }
+.p-presa { fill: transparent; }
+.p-testa { fill: currentColor; }
+.p-vuota { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.p-gambo { stroke: currentColor; stroke-width: 1.2; }
+.p-coda, .p-legatura { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.p-nota, .p-trave, .p-sotto-trave { color: var(--ink); }
+.p-trave, .p-sotto-trave { fill: var(--ink); }
+.p-nota.vocal { color: var(--s2); }
+.p-nota:hover, .p-nota.scelta { color: var(--accent-text); }
+.p-nota.scelta .p-presa { fill: var(--accent-soft); }
+.p-battuta { fill: transparent; }
+.p-battuta.segnata { fill: rgba(224, 138, 30, .22); }
+.p-battuta.suona { fill: var(--accent-soft); }
+.r-diversa { fill: rgba(224, 138, 30, .22); pointer-events: none; }
+.sc-misure-due { width: auto; min-width: 360px; }
+.sc-misure-due tr.diversa td { font-weight: 700; }
+.sc-diverse { display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow: auto; }
+.sc-piano[hidden], .sc-pent[hidden], .sc-zoom[hidden], #scConfronto[hidden] { display: none; }
