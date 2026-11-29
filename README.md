@@ -1424,6 +1424,8 @@ ascolto in `state\prove\`. Occupa la GPU: va eseguito solo a produzione ferma.
 
 ### Demo in rete
 
+**Si prova qui: <https://paoloprandonitechnology.github.io/officina-sonora/>**
+
 Una copia della dashboard che gira tutta nel browser, per GitHub Pages: il server del gateway è quello vero,
 sopra file in memoria, e produzione, modelli di testo, iBroadcast e ricerca in rete sono simulati. Le modifiche
 del visitatore durano fino al ricaricamento. I dati sono una copia ripulita (senza chiavi, account,
