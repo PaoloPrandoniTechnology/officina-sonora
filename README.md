@@ -8,6 +8,53 @@ voto e, se vuoi, chiedi cambiamenti: il sistema ne tiene conto per i brani succe
 
 ![La Panoramica della dashboard: fasi del brano in lavorazione, numeri e ultimi brani con copertina](docs/screenshots/01-panoramica.png)
 
+## Cos’è, spiegato semplice
+
+Immagina una **piccola radio privata** che compone da sola la propria musica. Accendi il computer, avvii il programma
+e, un brano dopo l’altro, ti ritrovi una libreria di musica nuova: ogni pezzo ha un titolo, una copertina e un genere.
+Non serve saper suonare, leggere la musica o programmare: **ascolti, dai un voto da 1 a 5 e basta**. Chi vuole può
+anche intervenire su tutto, dagli accordi alle parole delle canzoni, scegliendo con pulsanti.
+
+### Cosa fa il programma e cosa fai tu
+
+| Il programma, da solo | Tu, quando vuoi |
+|---|---|
+| sceglie il genere e inventa titolo e descrizione | accendi o spegni i [generi](#generi) che ti interessano |
+| scrive lo spartito e crea l’audio | ascolti dalla [libreria](#libreria) o dalle [playlist](#playlist) |
+| controlla che il brano sia riuscito e, se no, lo rifà | dai un [voto](#7-votare-i-brani) |
+| crea la copertina, ordina e carica il brano in rete | chiedi un cambiamento [a parole](#note-per-genere) |
+| impara dai tuoi voti | controlli ogni tanto la [Panoramica](#panoramica) |
+
+Un brano richiede in genere **5-10 minuti** di lavoro del computer, e se ne produce uno alla volta.
+Il percorso completo è raccontato in [Come funziona](#2-come-funziona).
+
+### Cosa serve e quanto costa
+
+- Un computer **Windows 11 con scheda grafica NVIDIA** (qui bastano 6 GB di memoria video).
+- Alcuni programmi gratuiti installati una volta sola, e un account **iBroadcast** (lo spazio in rete dove finisce la
+  musica, qui 5 GB) con un bot **Telegram** per ricevere i messaggi. L’elenco è in
+  [Requisiti e installazione](#10-requisiti-e-installazione).
+- Il progetto è cucito su **un computer preciso** (per esempio usa cartelle sotto `E:\`): installarlo altrove richiede
+  di adattare percorsi e programmi, e non è una procedura guidata.
+- I servizi di testo in rete sono facoltativi e usati con i **piani gratuiti**. Il costo che resta è la corrente.
+
+### Cosa resta sul tuo computer e cosa va in rete
+
+| Sul tuo computer | In rete |
+|---|---|
+| la creazione della musica e delle copertine | i brani finiti, caricati sul tuo spazio iBroadcast |
+| la dashboard, raggiungibile solo da questo PC | titoli, descrizioni, voti e note, **se** inserisci le chiavi dei servizi di testo |
+| la libreria, le password e le chiavi (cifrate) | i messaggi scambiati con il bot Telegram |
+| il modello di testo di riserva (gemma) | le ricerche di idee: nome del genere e parole di teoria musicale |
+
+I dettagli sono in [Sicurezza](#11-sicurezza).
+
+### Da dove cominciare
+
+1. Guarda com’è fatto: la [galleria di tutte le schermate](#15-galleria-di-tutte-le-schermate), in tema chiaro e scuro.
+2. Segui la [Guida rapida](#1-guida-rapida): quattro passi per il primo brano.
+3. Se qualcosa non va, vai a [Risoluzione dei problemi](#12-risoluzione-dei-problemi).
+
 ## Le parole da conoscere
 
 | Parola | Significato |
@@ -42,6 +89,7 @@ voto e, se vuoi, chiedi cambiamenti: il sistema ne tiene conto per i brani succe
 12. [Risoluzione dei problemi](#12-risoluzione-dei-problemi)
 13. [Per chi sviluppa](#13-per-chi-sviluppa)
 14. [Miglioramenti futuri](#14-miglioramenti-futuri)
+15. [Galleria di tutte le schermate](#15-galleria-di-tutte-le-schermate) (tema chiaro e scuro)
 
 ---
 
@@ -424,7 +472,8 @@ La **dashboard** è la pagina web da cui controlli tutto. Si apre con il browser
 Non devi premere nulla per aggiornarla: lo stato si rinfresca ogni 5 secondi, i numeri della libreria ogni 30.
 
 > **Le immagini** di questa guida mostrano le pagine **intere**: se una pagina è più lunga dello schermo, nel browser
-> si scorre verso il basso. Fai clic su un'immagine per ingrandirla.
+> si scorre verso il basso. Fai clic su un’immagine per ingrandirla. Tutte le schermate, anche in **tema scuro**, sono
+> raccolte nella [galleria](#15-galleria-di-tutte-le-schermate).
 
 ### Indice delle pagine
 
@@ -463,7 +512,7 @@ più spazio alla pagina; **Allarga il menu** lo riporta intero. La scelta resta 
 - **Avviso rosso in cima**: la pagina non riesce a collegarsi. I numeri a video sono vecchi; riprova da sola.
 - Ogni pagina ha il suo indirizzo: puoi salvarla tra i **preferiti**.
 
-![Tema scuro](docs/screenshots/23-tema-scuro.png)
+![Tema scuro](docs/screenshots/scuro/01-panoramica.png)
 
 ### Il lettore
 
@@ -1411,7 +1460,8 @@ n8n in esecuzione applica la nuova versione da sé; il render in corso continua.
 è rimasto quello originario. Se cambi file in `gateway\`, riavvia anche il gateway.
 
 **Screenshot e diagramma:** `tools\screenshot.ps1` (gateway attivo; usa `tools\screenshot.mjs`, che fotografa le
-pagine per intero) e `node tools\diagramma.mjs`. Per immagini con playlist di esempio senza toccare le tue, avvia un
+pagine per intero nei due temi: il chiaro in `docs\screenshots`, lo scuro in `docs\screenshots\scuro`; una
+schermata nuova va aggiunta anche alla [galleria](#15-galleria-di-tutte-le-schermate)) e `node tools\diagramma.mjs`. Per immagini con playlist di esempio senza toccare le tue, avvia un
 secondo gateway con `OFS_PORTA` e `OFS_PLAYLIST` impostate e lancia gli screenshot con la stessa `OFS_PORTA`.
 `tools\pubblica.ps1 -Messaggio "..."` li rigenera, committa e invia su GitHub.
 
@@ -1459,3 +1509,621 @@ In ordine di priorità. Il disegno completo è in
 | 6 | **Ricerca**: altre fonti oltre a Wikipedia e un modello che legga meglio la teoria | le proposte oggi sono soprattutto descrittori |
 | 9 | **Prova di un motore musicale in rete** (ACE-Step su Hugging Face, pochi brani al giorno) | valutata e non attivata: vedi [analisi](docs/superpowers/specs/2026-11-28-motori-cloud-design.md) |
 | 10 | **Copertine**: confrontare le scene per significato; avviare la ripubblicazione dalla dashboard | oggi il confronto è sulle parole e `ripubblica.js` si lancia a mano |
+
+---
+
+## 15. Galleria di tutte le schermate
+
+Ogni schermata **per intero**, a sinistra nel tema chiaro e a destra nel tema scuro (si cambia con il pulsante ◑ in
+alto a destra; all’inizio la dashboard segue Windows). Le immagini lunghe mostrano tutta la pagina, anche la parte che
+sullo schermo si raggiunge scorrendo. **Fai clic su un’immagine per vederla a grandezza naturale.** Gli elenchi dentro
+un riquadro con la propria barra di scorrimento (per esempio il diario in *Log e sistema*) compaiono come sullo schermo.
+Le playlist mostrate sono di esempio.
+
+| Gruppo | Schermate |
+|---|---|
+| Ascolto | [Panoramica](#schermata-panoramica) · [Libreria](#schermata-libreria) · [Scheda di un brano](#schermata-scheda-di-un-brano) · [Menu di un brano](#schermata-menu-di-un-brano) · [Lettore](#schermata-lettore) · [Coda di ascolto](#schermata-coda-di-ascolto) · [Lettore grande](#schermata-lettore-grande) · [Opzioni di ascolto](#schermata-opzioni-di-ascolto) · [Playlist](#schermata-playlist) · [Una playlist aperta](#schermata-una-playlist-aperta) · [Voti](#schermata-voti) |
+| Produzione | [Generi a riquadri](#schermata-generi-a-riquadri) · [Generi in elenco](#schermata-generi-in-elenco) · [Modifica di un genere](#schermata-modifica-di-un-genere) · [Attivazione e frequenza](#schermata-attivazione-e-frequenza) · [Testi](#schermata-testi) · [Score: archivio](#schermata-score-archivio) · [Score: piano roll](#schermata-score-piano-roll) · [Score: pentagramma e confronto](#schermata-score-pentagramma-e-confronto) · [Score: da produrre](#schermata-score-da-produrre) · [Score: come nascono](#schermata-score-come-nascono) · [Composizione: accordi](#schermata-composizione-accordi) · [Composizione: motivi](#schermata-composizione-motivi) · [Composizione: chiusure](#schermata-composizione-chiusure) · [Composizione: assoli](#schermata-composizione-assoli) · [Composizione: riff di basso](#schermata-composizione-riff-di-basso) · [Composizione: richiami](#schermata-composizione-richiami) · [Composizione: forme](#schermata-composizione-forme) · [Modifica degli accordi](#schermata-modifica-degli-accordi) · [Modifica di un richiamo](#schermata-modifica-di-un-richiamo) · [Ascolto di una voce](#schermata-ascolto-di-una-voce) · [Ricerca](#schermata-ricerca) |
+| Controllo | [Produzione](#schermata-produzione) · [Parametri](#schermata-parametri) · [Linee guida generali](#schermata-linee-guida-generali) · [Linee guida di un genere](#schermata-linee-guida-di-un-genere) · [Suggerimento su un termine](#schermata-suggerimento-su-un-termine) · [Tempo e struttura](#schermata-tempo-e-struttura) · [Note per il sistema](#schermata-note-per-il-sistema) · [Note per genere](#schermata-note-per-genere) · [Messaggi](#schermata-messaggi) · [Chiavi](#schermata-chiavi) · [Storico](#schermata-storico) |
+| Analisi | [Andamento](#schermata-andamento) · [Modelli a confronto](#schermata-modelli-a-confronto) · [Qualità e tempi](#schermata-qualità-e-tempi) · [Log e sistema](#schermata-log-e-sistema) |
+| Menu e telefono | [Menu ridotto](#schermata-menu-ridotto) · [Schermo stretto](#schermata-schermo-stretto) · [Schermo stretto, pagina intera](#schermata-schermo-stretto-pagina-intera) |
+
+### Schermata: Panoramica
+
+La pagina di partenza: cosa sta facendo il sistema, i numeri e gli ultimi brani.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/01-panoramica.png"><img src="docs/screenshots/01-panoramica.png" alt="Panoramica, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/01-panoramica.png"><img src="docs/screenshots/scuro/01-panoramica.png" alt="Panoramica, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Libreria
+
+Tutti i brani, con ricerca e filtri.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/06-libreria.png"><img src="docs/screenshots/06-libreria.png" alt="Libreria, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/06-libreria.png"><img src="docs/screenshots/scuro/06-libreria.png" alt="Libreria, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Scheda di un brano
+
+Si apre dal titolo: com’è fatto il brano e cosa puoi farci.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/22-scheda.png"><img src="docs/screenshots/22-scheda.png" alt="Scheda di un brano, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/22-scheda.png"><img src="docs/screenshots/scuro/22-scheda.png" alt="Scheda di un brano, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Menu di un brano
+
+I comandi rapidi su un singolo brano.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/29-menu-brano.png"><img src="docs/screenshots/29-menu-brano.png" alt="Menu di un brano, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/29-menu-brano.png"><img src="docs/screenshots/scuro/29-menu-brano.png" alt="Menu di un brano, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Lettore
+
+La barra di ascolto in basso.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/18-lettore.png"><img src="docs/screenshots/18-lettore.png" alt="Lettore, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/18-lettore.png"><img src="docs/screenshots/scuro/18-lettore.png" alt="Lettore, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Coda di ascolto
+
+Cosa suonerà dopo.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/27-coda.png"><img src="docs/screenshots/27-coda.png" alt="Coda di ascolto, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/27-coda.png"><img src="docs/screenshots/scuro/27-coda.png" alt="Coda di ascolto, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Lettore grande
+
+Copertina e comandi in primo piano.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/28-lettore-grande.png"><img src="docs/screenshots/28-lettore-grande.png" alt="Lettore grande, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/28-lettore-grande.png"><img src="docs/screenshots/scuro/28-lettore-grande.png" alt="Lettore grande, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Opzioni di ascolto
+
+Timer di spegnimento, dissolvenza, equalizzatore e scorciatoie.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/30-opzioni-ascolto.png"><img src="docs/screenshots/30-opzioni-ascolto.png" alt="Opzioni di ascolto, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/30-opzioni-ascolto.png"><img src="docs/screenshots/scuro/30-opzioni-ascolto.png" alt="Opzioni di ascolto, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Playlist
+
+Le tue raccolte di brani.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/25-playlist.png"><img src="docs/screenshots/25-playlist.png" alt="Playlist, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/25-playlist.png"><img src="docs/screenshots/scuro/25-playlist.png" alt="Playlist, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Una playlist aperta
+
+Ordine dei brani e comandi della raccolta.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/26-playlist-dettaglio.png"><img src="docs/screenshots/26-playlist-dettaglio.png" alt="Una playlist aperta, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/26-playlist-dettaglio.png"><img src="docs/screenshots/scuro/26-playlist-dettaglio.png" alt="Una playlist aperta, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Voti
+
+Un brano alla volta da giudicare.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/04-voti.png"><img src="docs/screenshots/04-voti.png" alt="Voti, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/04-voti.png"><img src="docs/screenshots/scuro/04-voti.png" alt="Voti, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Generi a riquadri
+
+Un riquadro per ogni tipo di musica, con l’interruttore per accenderlo.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/03-generi.png"><img src="docs/screenshots/03-generi.png" alt="Generi a riquadri, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/03-generi.png"><img src="docs/screenshots/scuro/03-generi.png" alt="Generi a riquadri, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Generi in elenco
+
+Gli stessi generi in tabella, con le specifiche di una riga.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/44-generi-elenco.png"><img src="docs/screenshots/44-generi-elenco.png" alt="Generi in elenco, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/44-generi-elenco.png"><img src="docs/screenshots/scuro/44-generi-elenco.png" alt="Generi in elenco, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Modifica di un genere
+
+La scheda completa: strumenti, velocità, voce, copertina.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/43-genere-scheda.png"><img src="docs/screenshots/43-genere-scheda.png" alt="Modifica di un genere, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/43-genere-scheda.png"><img src="docs/screenshots/scuro/43-genere-scheda.png" alt="Modifica di un genere, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Attivazione e frequenza
+
+Quali generi escono, e quanto spesso.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/09-generi-pesi.png"><img src="docs/screenshots/09-generi-pesi.png" alt="Attivazione e frequenza, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/09-generi-pesi.png"><img src="docs/screenshots/scuro/09-generi-pesi.png" alt="Attivazione e frequenza, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Testi
+
+Le parole delle canzoni, da scrivere o approvare.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/42-testi.png"><img src="docs/screenshots/42-testi.png" alt="Testi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/42-testi.png"><img src="docs/screenshots/scuro/42-testi.png" alt="Testi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Score: archivio
+
+Gli spartiti dei brani.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/31-score-archivio.png"><img src="docs/screenshots/31-score-archivio.png" alt="Score: archivio, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/31-score-archivio.png"><img src="docs/screenshots/scuro/31-score-archivio.png" alt="Score: archivio, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Score: piano roll
+
+Le note di uno spartito, da ascoltare e modificare.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/32-score-editor.png"><img src="docs/screenshots/32-score-editor.png" alt="Score: piano roll, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/32-score-editor.png"><img src="docs/screenshots/scuro/32-score-editor.png" alt="Score: piano roll, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Score: pentagramma e confronto
+
+La notazione classica, con le differenze fra due versioni.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/45-score-pentagramma.png"><img src="docs/screenshots/45-score-pentagramma.png" alt="Score: pentagramma e confronto, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/45-score-pentagramma.png"><img src="docs/screenshots/scuro/45-score-pentagramma.png" alt="Score: pentagramma e confronto, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Score: da produrre
+
+I brani in arrivo e gli spartiti scelti da te.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/33-score-da-produrre.png"><img src="docs/screenshots/33-score-da-produrre.png" alt="Score: da produrre, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/33-score-da-produrre.png"><img src="docs/screenshots/scuro/33-score-da-produrre.png" alt="Score: da produrre, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Score: come nascono
+
+Le regole con cui si scrivono i nuovi spartiti.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/34-score-come-nascono.png"><img src="docs/screenshots/34-score-come-nascono.png" alt="Score: come nascono, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/34-score-come-nascono.png"><img src="docs/screenshots/scuro/34-score-come-nascono.png" alt="Score: come nascono, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: accordi
+
+I giri di accordi usati dal compositore.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/37-composizione-accordi.png"><img src="docs/screenshots/37-composizione-accordi.png" alt="Composizione: accordi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/37-composizione-accordi.png"><img src="docs/screenshots/scuro/37-composizione-accordi.png" alt="Composizione: accordi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: motivi
+
+I ritmi dei temi.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/47-composizione-motivi.png"><img src="docs/screenshots/47-composizione-motivi.png" alt="Composizione: motivi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/47-composizione-motivi.png"><img src="docs/screenshots/scuro/47-composizione-motivi.png" alt="Composizione: motivi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: chiusure
+
+Come finisce una frase.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/48-composizione-chiusure.png"><img src="docs/screenshots/48-composizione-chiusure.png" alt="Composizione: chiusure, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/48-composizione-chiusure.png"><img src="docs/screenshots/scuro/48-composizione-chiusure.png" alt="Composizione: chiusure, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: assoli
+
+Le frasi per gli assoli.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/49-composizione-assoli.png"><img src="docs/screenshots/49-composizione-assoli.png" alt="Composizione: assoli, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/49-composizione-assoli.png"><img src="docs/screenshots/scuro/49-composizione-assoli.png" alt="Composizione: assoli, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: riff di basso
+
+Le figure di basso.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/50-composizione-riff.png"><img src="docs/screenshots/50-composizione-riff.png" alt="Composizione: riff di basso, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/50-composizione-riff.png"><img src="docs/screenshots/scuro/50-composizione-riff.png" alt="Composizione: riff di basso, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: richiami
+
+Citazioni da temi celebri di pubblico dominio.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/38-composizione-richiami.png"><img src="docs/screenshots/38-composizione-richiami.png" alt="Composizione: richiami, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/38-composizione-richiami.png"><img src="docs/screenshots/scuro/38-composizione-richiami.png" alt="Composizione: richiami, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Composizione: forme
+
+La successione delle parti di un brano.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/51-composizione-forme.png"><img src="docs/screenshots/51-composizione-forme.png" alt="Composizione: forme, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/51-composizione-forme.png"><img src="docs/screenshots/scuro/51-composizione-forme.png" alt="Composizione: forme, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Modifica degli accordi
+
+Il banco di lavoro per un giro di accordi.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/39-composizione-modifica.png"><img src="docs/screenshots/39-composizione-modifica.png" alt="Modifica degli accordi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/39-composizione-modifica.png"><img src="docs/screenshots/scuro/39-composizione-modifica.png" alt="Modifica degli accordi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Modifica di un richiamo
+
+Il banco di lavoro con griglia delle note e tastiera.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/40-composizione-richiamo.png"><img src="docs/screenshots/40-composizione-richiamo.png" alt="Modifica di un richiamo, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/40-composizione-richiamo.png"><img src="docs/screenshots/scuro/40-composizione-richiamo.png" alt="Modifica di un richiamo, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Ascolto di una voce
+
+Il nastro scorre mentre la tastiera si accende.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/41-composizione-ascolto.png"><img src="docs/screenshots/41-composizione-ascolto.png" alt="Ascolto di una voce, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/41-composizione-ascolto.png"><img src="docs/screenshots/scuro/41-composizione-ascolto.png" alt="Ascolto di una voce, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Ricerca
+
+Idee trovate in rete, che applichi solo se approvi.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/46-ricerca.png"><img src="docs/screenshots/46-ricerca.png" alt="Ricerca, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/46-ricerca.png"><img src="docs/screenshots/scuro/46-ricerca.png" alt="Ricerca, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Produzione
+
+Pausa, coda, copertine e richieste immediate.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/07-controllo-produzione.png"><img src="docs/screenshots/07-controllo-produzione.png" alt="Produzione, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/07-controllo-produzione.png"><img src="docs/screenshots/scuro/07-controllo-produzione.png" alt="Produzione, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Parametri
+
+Durata, tentativi, apprendimento e soglie di qualità.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/08-controllo-parametri.png"><img src="docs/screenshots/08-controllo-parametri.png" alt="Parametri, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/08-controllo-parametri.png"><img src="docs/screenshots/scuro/08-controllo-parametri.png" alt="Parametri, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Linee guida generali
+
+Le parole di stile valide per tutti i generi.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/10-controllo-guida.png"><img src="docs/screenshots/10-controllo-guida.png" alt="Linee guida generali, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/10-controllo-guida.png"><img src="docs/screenshots/scuro/10-controllo-guida.png" alt="Linee guida generali, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Linee guida di un genere
+
+Le parole di stile di un solo genere.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/15-controllo-guida-genere.png"><img src="docs/screenshots/15-controllo-guida-genere.png" alt="Linee guida di un genere, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/15-controllo-guida-genere.png"><img src="docs/screenshots/scuro/15-controllo-guida-genere.png" alt="Linee guida di un genere, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Suggerimento su un termine
+
+La spiegazione in italiano che compare passando il mouse.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/19-tooltip.png"><img src="docs/screenshots/19-tooltip.png" alt="Suggerimento su un termine, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/19-tooltip.png"><img src="docs/screenshots/scuro/19-tooltip.png" alt="Suggerimento su un termine, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Tempo e struttura
+
+Velocità, durata e forma dei generi.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/16-controllo-guida-tempo.png"><img src="docs/screenshots/16-controllo-guida-tempo.png" alt="Tempo e struttura, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/16-controllo-guida-tempo.png"><img src="docs/screenshots/scuro/16-controllo-guida-tempo.png" alt="Tempo e struttura, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Note per il sistema
+
+Indicazioni libere per chi scrive i testi.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/20-controllo-guida-note.png"><img src="docs/screenshots/20-controllo-guida-note.png" alt="Note per il sistema, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/20-controllo-guida-note.png"><img src="docs/screenshots/scuro/20-controllo-guida-note.png" alt="Note per il sistema, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Note per genere
+
+Chiedi un cambiamento in italiano.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/11-controllo-note.png"><img src="docs/screenshots/11-controllo-note.png" alt="Note per genere, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/11-controllo-note.png"><img src="docs/screenshots/scuro/11-controllo-note.png" alt="Note per genere, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Messaggi
+
+Quando e cosa ricevere su Telegram.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/17-controllo-messaggi.png"><img src="docs/screenshots/17-controllo-messaggi.png" alt="Messaggi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/17-controllo-messaggi.png"><img src="docs/screenshots/scuro/17-controllo-messaggi.png" alt="Messaggi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Chiavi
+
+I servizi di testo: chiavi, ordine e accensione.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/35-controllo-chiavi.png"><img src="docs/screenshots/35-controllo-chiavi.png" alt="Chiavi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/35-controllo-chiavi.png"><img src="docs/screenshots/scuro/35-controllo-chiavi.png" alt="Chiavi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Storico
+
+Ogni modifica, con il valore precedente.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/12-controllo-storico.png"><img src="docs/screenshots/12-controllo-storico.png" alt="Storico, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/12-controllo-storico.png"><img src="docs/screenshots/scuro/12-controllo-storico.png" alt="Storico, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Andamento
+
+Il sistema sta migliorando?
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/14-andamento.png"><img src="docs/screenshots/14-andamento.png" alt="Andamento, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/14-andamento.png"><img src="docs/screenshots/scuro/14-andamento.png" alt="Andamento, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Modelli a confronto
+
+Quale modello di testo rende di più.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/36-andamento-modelli.png"><img src="docs/screenshots/36-andamento-modelli.png" alt="Modelli a confronto, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/36-andamento-modelli.png"><img src="docs/screenshots/scuro/36-andamento-modelli.png" alt="Modelli a confronto, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Qualità e tempi
+
+Scarti, errori e tempi di creazione.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/05-qualita.png"><img src="docs/screenshots/05-qualita.png" alt="Qualità e tempi, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/05-qualita.png"><img src="docs/screenshots/scuro/05-qualita.png" alt="Qualità e tempi, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Log e sistema
+
+Servizi, ultime esecuzioni e diario.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/13-log.png"><img src="docs/screenshots/13-log.png" alt="Log e sistema, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/13-log.png"><img src="docs/screenshots/scuro/13-log.png" alt="Log e sistema, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Menu ridotto
+
+Solo le icone, per avere più spazio.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/24-menu-ridotto.png"><img src="docs/screenshots/24-menu-ridotto.png" alt="Menu ridotto, tema chiaro"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/24-menu-ridotto.png"><img src="docs/screenshots/scuro/24-menu-ridotto.png" alt="Menu ridotto, tema scuro"></a></td>
+</tr>
+</table>
+
+### Schermata: Schermo stretto
+
+La prima schermata su una larghezza da telefono.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/21-telefono.png"><img src="docs/screenshots/21-telefono.png" alt="Schermo stretto, tema chiaro" width="320"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/21-telefono.png"><img src="docs/screenshots/scuro/21-telefono.png" alt="Schermo stretto, tema scuro" width="320"></a></td>
+</tr>
+</table>
+
+### Schermata: Schermo stretto, pagina intera
+
+La stessa pagina, scorsa fino in fondo.
+
+<table>
+<tr><th width="50%">Tema chiaro</th><th width="50%">Tema scuro</th></tr>
+<tr valign="top">
+<td align="center"><a href="docs/screenshots/52-telefono-intero.png"><img src="docs/screenshots/52-telefono-intero.png" alt="Schermo stretto, pagina intera, tema chiaro" width="320"></a></td>
+<td align="center"><a href="docs/screenshots/scuro/52-telefono-intero.png"><img src="docs/screenshots/scuro/52-telefono-intero.png" alt="Schermo stretto, pagina intera, tema scuro" width="320"></a></td>
+</tr>
+</table>
